@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM8-L1 Introduction and the Six Steps of Hypothesis Testing</title>
+<meta name="description" content="บทนำ: การทดสอบสมมติฐานคืออะไร 6 ขั้นตอน การตั้ง H₀/Hₐ และเลือกสถิติทดสอบ">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l1.html">
+<link rel="alternate" type="text/markdown" href="lm8-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM8 Hypothesis Testing · <a href="lm8-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM8-L1 · Introduction and the Six Steps of Hypothesis Testing</h1>
+<p class="m">บทนำ: การทดสอบสมมติฐานคืออะไร 6 ขั้นตอน การตั้ง H₀/Hₐ และเลือกสถิติทดสอบ</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการทดสอบสมมติฐานและองค์ประกอบ ได้แก่ นัยสำคัญทางสถิติ Type I/Type II และ power</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เรื่องนี้เป็นส่วนหนึ่งของ statistical inference (ใช้ตัวอย่างตัดสินประชากร) ที่ยังมีส่วนของ estimation (point/interval estimate) ด้วย แต่ hypothesis testing เน้นว่า sample statistic บอกอะไรเกี่ยวกับ parameter ของประชากร ผลสรุปไม่เคยแน่นอน 100%</li>
+<li>กระบวนการเริ่มจากตั้งทฤษฎี แล้วดูว่าทฤษฎีทำนายข้อมูลใหม่ได้ดีหรือไม่ เมื่อมีความไม่แน่นอน (เช่นในตลาดการเงิน) การทดสอบทางสถิติช่วยให้ตัดสินใจอย่างเป็นกลางโดยใช้ความน่าจะเป็น</li>
+<li>1 State the hypotheses · 2 Identify the appropriate test statistic and its distribution · 3 Specify the level of significance · 4 State the decision rule · 5 Collect data and calculate the test statistic · 6 Make a decision (หนังสือเล่มนี้มี 6 ขั้นตอน)</li>
+<li>H₀ = ข้อความเกี่ยวกับ parameter ที่ถือว่าจริง จนกว่าตัวอย่างจะให้หลักฐานที่น่าเชื่อว่าเท็จ — H₀ คือสิ่งที่เราต้องการ “ปฏิเสธ” ถ้าหลักฐานพอ จึงปฏิเสธ H₀ เพื่อไปสนับสนุน Hₐ</li>
+<li>สมมติฐานเขียนด้วย parameter ของประชากร (μ, σ²) ไม่ใช่ค่าสถิติตัวอย่าง (x̄, s²) ซึ่งใช้เป็นเครื่องมือทดสอบ</li>
+<li>ทุกค่าที่เป็นไปได้ต้องอยู่ใน H₀ หรือ Hₐ อย่างใดอย่างหนึ่งเท่านั้น (ไม่ซ้อน ไม่ตกหล่น) และ H₀ ต้องมีเครื่องหมายเท่ากับเสมอ (=, ≤ หรือ ≥)</li>
+<li>test statistic คือค่าที่คำนวณจากตัวอย่าง ใช้ร่วมกับ decision rule เพื่อตัดสินใจ — ต้องระบุทั้งสูตรและการแจกแจง (t, χ², F …) และ degrees of freedom</li>
+<li>ค่าเฉลี่ยเดี่ยว: t, df = n−1 · ผลต่างค่าเฉลี่ย (อิสระ): t, df = n₁+n₂−2 · ผลต่างรายคู่: t, df = n−1 · ความแปรปรวนเดี่ยว: χ², df = n−1 · ความแปรปรวนสองกลุ่ม: F, df = (n₁−1, n₂−1) · สหสัมพันธ์: t, df = n−2 และ independence (ข้อมูลหมวดหมู่): χ², df = (r−1)(c−1) (สองข้อหลังเป็นของ LM9)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>t-test of a single mean</td><td>t = (x̄ − μ₀) / (s/√n),  df = n − 1</td><td>T equals x bar minus mu zero, over s divided by the square root of n.</td></tr>
+<tr><td>t-test of the mean of differences (paired)</td><td>t = (d̄ − μ_d0) / s_d̄,  df = n − 1</td><td>T equals the mean difference minus the hypothesized difference, over the standard error of the mean difference.</td></tr>
+<tr><td>Chi-square test of a single variance</td><td>χ² = (n − 1)s² / σ₀²,  df = n − 1</td><td>Chi-square equals n minus one times s squared, over sigma zero squared.</td></tr>
+<tr><td>F-test of the difference in variances</td><td>F = s²_before / s²_after,  df = (n₁ − 1, n₂ − 1)</td><td>F equals the first sample variance over the second sample variance.</td></tr>
+<tr><td>t-test of a correlation (preview of LM9)</td><td>t = r√(n−2) / √(1−r²),  df = n − 2</td><td>T equals r times the square root of n minus two, over the square root of one minus r squared.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: หนังสือเล่มนี้นับ 6 ขั้นตอน (รวม collect data + calculate เป็นข้อ 5) ไม่ใช่ 7</li>
+<li>กับดักข้อสอบ: เขียนสมมติฐานด้วย parameter (μ, σ²) ไม่ใช่ x̄ หรือ s²</li>
+<li>กับดักข้อสอบ: “สิ่งที่นักวิเคราะห์สงสัย/หวังไว้” ให้ตั้งเป็น Hₐ</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>hypothesis testing</td><td>การทดสอบสมมติฐาน</td></tr>
+<tr><td>statistical inference</td><td>การอนุมานเชิงสถิติ</td></tr>
+<tr><td>null hypothesis</td><td>สมมติฐานหลัก (H₀)</td></tr>
+<tr><td>alternative hypothesis</td><td>สมมติฐานทางเลือก (Hₐ)</td></tr>
+<tr><td>mutually exclusive</td><td>ไม่ซ้อนกัน</td></tr>
+<tr><td>collectively exhaustive</td><td>ครอบคลุมทุกกรณี</td></tr>
+<tr><td>test statistic</td><td>ค่าสถิติทดสอบ</td></tr>
+<tr><td>sampling distribution</td><td>การแจกแจงของตัวสถิติ</td></tr>
+</table></div>
+
+<p><a href="lm7-l5.html">← LM7-L5</a> <a href="lm8-l2.html">LM8-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

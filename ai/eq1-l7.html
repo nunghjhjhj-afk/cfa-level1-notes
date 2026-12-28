@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQ1-L7 Positions, Short Selling and Leveraged Positions</title>
+<meta name="description" content="ตำแหน่ง long/short, การขายชอร์ต (rebate rate, on special), leverage ratio, ผลตอบแทนจากการซื้อด้วย margin และราคาที่โดน margin call">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l7.html">
+<link rel="alternate" type="text/markdown" href="eq1-l7.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· EQ1 Market Organization and Structure · <a href="eq1-l7.md">Markdown</a></span></header>
+<main>
+<h1>EQ1-L7 · Positions, Short Selling and Leveraged Positions</h1>
+<p class="m">ตำแหน่ง long/short, การขายชอร์ต (rebate rate, on special), leverage ratio, ผลตอบแทนจากการซื้อด้วย margin และราคาที่โดน margin call</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบตำแหน่งที่ลงทุนได้ และคำนวณ leverage ratio, ผลตอบแทนจากการซื้อด้วย margin และราคาที่เกิด margin call</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>long = ถือครอง · short = ขายสิ่งที่ไม่ได้เป็นเจ้าของ</li>
+<li>ถ้าความเสี่ยงสัมพันธ์ในทางตรงข้าม จะ hedge ด้วย long</li>
+<li>long = holder · short = writer</li>
+<li>จำตาราง Exhibit 1 ให้ได้</li>
+<li>สมมาตรของคู่สกุลเงิน</li>
+<li>buy to close = cover</li>
+<li>ตัวอย่าง: short Yahoo! 100 หุ้นที่ $20 ขาดทุน $148,000 จากเงินตั้งต้น $2,000</li>
+<li>payments-in-lieu อาจถูกเก็บภาษีต่างจากเงินปันผลจริง</li>
+<li>rebate rate ต่ำ = ยืมยาก ค่าธรรมเนียมแฝงสูง</li>
+<li>ตัวอย่าง 18</li>
+<li>brokers มักเรียกสูงกว่าขั้นต่ำของทางการ</li>
+<li>1 ÷ 0.40 = 2.5</li>
+<li>return on equity = leverage × price return (โดยประมาณ)</li>
+<li>ขาดทุนมากกว่า −62.5% เพราะดอกเบี้ย (600) และค่าคอมมิชชัน</li>
+<li>สำหรับ short ก็มี margin requirement เช่นกัน</li>
+<li>สมการ: (8 + P − 20) / P = 0.25 → P = 16</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Maximum leverage ratio</td><td>Leverage ratio = position value ÷ equity · Max = 1 ÷ minimum margin requirement</td><td>The maximum leverage ratio is one divided by the margin requirement.</td></tr>
+<tr><td>Return on a margin purchase</td><td>(Remaining equity − initial investment) ÷ initial investment</td><td>Return is remaining equity minus initial investment, over initial investment.</td></tr>
+<tr><td>Example 19 result</td><td>Initial investment $8,010 → remaining equity $2,490 → return = (2,490 − 8,010) ÷ 8,010 = −68.9%</td><td>The return on the leveraged purchase is minus sixty eight point nine percent.</td></tr>
+<tr><td>Margin call price (long)</td><td>Equity per share = P₀(1 − m) + (P − P₀) · Call when equity ÷ P &lt; maintenance margin</td><td>Solve equity over price equal to the maintenance margin.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: leverage ratio สูงสุด = 1 ÷ margin ไม่ใช่ margin เอง และผลตอบแทนจริงต่ำกว่า leverage × ราคาเพราะดอกเบี้ยและค่าคอมมิชชัน</li>
+<li>กับดักข้อสอบ: ในการคำนวณเงินตั้งต้นต้องรวมค่าคอมมิชชันซื้อ ($8,000 + $10 = $8,010)</li>
+<li>กับดักข้อสอบ: long put มี short exposure ต่อสินทรัพย์อ้างอิง อย่าเข้าใจผิดว่าเป็น long</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>long position</td><td>สถานะซื้อ (ถือครอง)</td></tr>
+<tr><td>short position</td><td>สถานะขาย (ชอร์ต)</td></tr>
+<tr><td>cover</td><td>ซื้อคืนเพื่อปิดสถานะชอร์ต</td></tr>
+<tr><td>rebate rate</td><td>อัตราคืนดอกเบี้ย (ชอร์ต)</td></tr>
+<tr><td>on special</td><td>(หลักทรัพย์) ยืมยาก</td></tr>
+<tr><td>margin call</td><td>การเรียกวางหลักประกันเพิ่ม</td></tr>
+<tr><td>leverage ratio</td><td>อัตราทด</td></tr>
+<tr><td>call money rate</td><td>อัตราดอกเบี้ยเงินกู้ margin</td></tr>
+</table></div>
+
+<p><a href="eq1-l6.html">← EQ1-L6</a> <a href="eq1-l8.html">EQ1-L8 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQ1-L4 Contracts: Forwards, Futures, Swaps, Options and Insurance</title>
+<meta name="description" content="สัญญา forward, futures (clearinghouse และ margin), swap, option, CFD, insurance และ CDS พร้อมตัวอย่างคำนวณ margin call ของ futures">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l4.html">
+<link rel="alternate" type="text/markdown" href="eq1-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· EQ1 Market Organization and Structure · <a href="eq1-l4.md">Markdown</a></span></header>
+<main>
+<h1>EQ1-L4 · Contracts: Forwards, Futures, Swaps, Options and Insurance</h1>
+<p class="m">สัญญา forward, futures (clearinghouse และ margin), swap, option, CFD, insurance และ CDS พร้อมตัวอย่างคำนวณ margin call ของ futures</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายประเภทหลักของสัญญาที่ซื้อขายในตลาด พร้อมลักษณะเด่นและประเภทย่อย</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>underlying = สินทรัพย์อ้างอิง</li>
+<li>physical settlement vs cash settlement</li>
+<li>ดูที่สินทรัพย์อ้างอิง</li>
+<li>futurity = มูลค่าขึ้นกับเหตุการณ์ในอนาคต</li>
+<li>ตัวอย่าง 8</li>
+<li>ตัวอย่างอะโวคาโด: 15,000 กก. ราคาตก 10 เปโซ เสีย 150,000 เปโซถ้าไม่ hedge</li>
+<li>ตัวอย่าง 9</li>
+<li>จึงเกิด futures เพื่อแก้สองปัญหานี้</li>
+<li>buyer = ฝั่งรับมอบ · seller = ฝั่งส่งมอบ</li>
+<li>ทำให้หนี้สินสะสมไม่ใหญ่</li>
+<li>การเติมคือกลับไปที่ initial margin ไม่ใช่แค่ถึง maintenance</li>
+<li>ใช้แปลงกระแสเงินสดคงที่เป็นลอยตัว หรือกลับกัน</li>
+<li>ตัวอย่าง 12</li>
+<li>exercise call เมื่อราคาตลาดสูงกว่า strike · put เมื่อต่ำกว่า</li>
+<li>CDS ใช้ทั้ง hedge และเก็งกำไร</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Futures margin loss</td><td>Loss = price change × contract size × number of contracts</td><td>The loss is the price change times the contract size times the number of contracts.</td></tr>
+<tr><td>Example 10 calculation</td><td>3 × 1,000 × 10 = $30,000 · $77,630 − $30,000 = $47,630 &lt; $57,500 → add $30,000</td><td>The client must add thirty thousand dollars of margin.</td></tr>
+<tr><td>Option exercise rule</td><td>Call: exercise if market price &gt; strike · Put: exercise if market price &lt; strike</td><td>Holders exercise a call when the market price is above the strike.</td></tr>
+<tr><td>Forward versus futures</td><td>Futures = standardized forward + clearinghouse guarantee</td><td>A futures contract is a standardized forward guaranteed by a clearinghouse.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: forward มี counterparty risk และขาดสภาพคล่อง · futures ลดทั้งสองด้านด้วย clearinghouse และความเป็นมาตรฐาน (ข้อ 13–14)</li>
+<li>กับดักข้อสอบ: margin call เติมกลับไปเท่า initial margin ไม่ใช่ถึงแค่ maintenance</li>
+<li>กับดักข้อสอบ: option ให้สิทธิ์ไม่ใช่ข้อผูกพันแก่ผู้ถือ แต่ผู้ขาย (writer) ต้องปฏิบัติตามถ้าถูกใช้สิทธิ · ทำเครื่องหมายว่า call/put ใช้สิทธิตามเงื่อนไข strike ให้ถูก</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>counterparty risk</td><td>ความเสี่ยงที่คู่สัญญาผิดนัด</td></tr>
+<tr><td>clearinghouse</td><td>สำนักหักบัญชี</td></tr>
+<tr><td>initial margin</td><td>หลักประกันเริ่มต้น</td></tr>
+<tr><td>maintenance margin</td><td>หลักประกันขั้นต่ำที่ต้องรักษา</td></tr>
+<tr><td>strike price</td><td>ราคาใช้สิทธิ</td></tr>
+<tr><td>option premium</td><td>เบี้ยออปชัน</td></tr>
+<tr><td>credit default swap</td><td>สัญญาแลกเปลี่ยนความเสี่ยงผิดนัดชำระหนี้ (CDS)</td></tr>
+<tr><td>writer</td><td>ผู้ขายออปชัน</td></tr>
+</table></div>
+
+<p><a href="eq1-l3.html">← EQ1-L3</a> <a href="eq1-l5.html">EQ1-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

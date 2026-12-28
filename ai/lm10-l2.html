@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L2 Estimating the Regression Line: Least Squares</title>
+<meta name="description" content="ประมาณเส้นถดถอยด้วยกำลังสองน้อยที่สุด (OLS): slope, intercept, residual, r และตัวอย่าง ROA / NPM">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l2.html">
+<link rel="alternate" type="text/markdown" href="lm10-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L2 · Estimating the Regression Line: Least Squares</h1>
+<p class="m">ประมาณเส้นถดถอยด้วยกำลังสองน้อยที่สุด (OLS): slope, intercept, residual, r และตัวอย่าง ROA / NPM</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบาย simple linear regression และเกณฑ์ least squares ประมาณ intercept กับ slope และตีความค่าสัมประสิทธิ์</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>วิธีนี้เรียก ordinary least squares (OLS) เส้นที่ได้ผ่านกลางข้อมูลและเป็นค่าเฉลี่ยของความสัมพันธ์ระหว่าง X กับ Y</li>
+<li>เส้นที่ประมาณได้คือ Ŷᵢ = b̂₀ + b̂₁Xᵢ (fitted line) ค่า Ŷ คือค่าทำนายจากเส้น</li>
+<li>error term ε เป็นของโมเดลประชากร ส่วน residual e เป็นของเส้นที่ประมาณจากตัวอย่าง หน่วยเดียวกับตัวแปรตาม</li>
+<li>SSE เรียกว่า residual sum of squares ด้วย ถ้ายิ่งเล็ก เส้นยิ่งพอดีกับข้อมูล</li>
+<li>ตัวเศษคือผลรวมผลคูณของการเบี่ยงเบนของ Y และ X ตัวส่วนคือความแปรผันของ X</li>
+<li>ใส่ค่าเฉลี่ยของ X ลงในเส้นจะได้ค่าเฉลี่ยของ Y พอดี</li>
+<li>เส้นที่ได้ Ŷ = 4.875 + 1.25X แสดงว่าเมื่อ CAPEX เพิ่ม 1 หน่วย ROA เพิ่มเฉลี่ย 1.25 หน่วย</li>
+<li>เพราะทั้งคู่มี covariance เป็นตัวเศษ Cov = 153.30 ÷ 5 = 30.66 ส่วน s_Y = √(239.50/5), s_X = √(122.64/5) (หน้า 271)</li>
+<li>หนังสือยกตัวอย่าง: ถ้า slope = 1.2 เมื่อ USD 1 ล้านเพิ่มขึ้น EUR เพิ่ม 1.2 ล้าน ถ้า slope = −1.2 จะเป็นทิศตรงข้าม</li>
+<li>ตารางหน้า 273: Ŷ รวม 75.000 และ residual รวม 0.000 บริษัท C: Ŷ = 4.875 + 1.25 × 5.0 = 11.125 ได้ residual 15 − 11.125 = 3.875</li>
+<li>ตัวอย่าง cross-sectional: EPS growth อธิบาย P/E ส่วน time-series: เงินเฟ้อกับดอกเบี้ยระยะสั้นในหลายปี</li>
+<li>ตัวอย่างที่ slope ติดลบ: R&amp;D สูงสัมพันธ์กับ net profit margin ต่ำ ค่า r ก็ติดลบตาม</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Fitted line</td><td>Ŷᵢ = b̂₀ + b̂₁Xᵢ</td><td>Y hat i equals b zero hat plus b one hat X i.</td></tr>
+<tr><td>Residual</td><td>eᵢ = Yᵢ − Ŷᵢ</td><td>e i equals Y i minus Y hat i.</td></tr>
+<tr><td>Sum of squared errors</td><td>SSE = Σ(Yᵢ − Ŷᵢ)² = Σeᵢ²</td><td>S S E equals the sum of squared residuals.</td></tr>
+<tr><td>Slope estimate</td><td>b̂₁ = Σ(Yᵢ − Ȳ)(Xᵢ − X̄) / Σ(Xᵢ − X̄)² = Cov(Y,X) / Var(X)</td><td>Slope equals covariance over variance of X.</td></tr>
+<tr><td>Intercept estimate</td><td>b̂₀ = Ȳ − b̂₁X̄</td><td>Intercept equals Y bar minus slope times X bar.</td></tr>
+<tr><td>Sample correlation</td><td>r = Cov(Y,X) / (s_Y · s_X)</td><td>r equals covariance divided by the product of the standard deviations.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: slope = Cov/Var(X) ไม่ใช่ Cov/(s_Y s_X) ซึ่งเป็นสูตรของ r</li>
+<li>กับดักข้อสอบ: intercept ตีความเป็นค่า Y เมื่อ X = 0 ซึ่งอาจไม่มีความหมายทางเศรษฐศาสตร์ อย่าตีความเกินจริง</li>
+<li>กับดักข้อสอบ: residual รวมเป็นศูนย์เสมอ จึงใช้ 'ผลรวมกำลังสอง' (SSE) วัดความพอดี ไม่ใช่ผลรวมธรรมดา</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>least squares</td><td>กำลังสองน้อยที่สุด</td></tr>
+<tr><td>fitted value</td><td>ค่าที่ประมาณได้จากเส้น (Ŷ)</td></tr>
+<tr><td>residual</td><td>ส่วนเหลือ (e)</td></tr>
+<tr><td>covariance</td><td>ความแปรปรวนร่วม</td></tr>
+<tr><td>cross-sectional</td><td>ข้อมูลภาคตัดขวาง</td></tr>
+<tr><td>time series</td><td>อนุกรมเวลา</td></tr>
+<tr><td>interpret</td><td>ตีความ</td></tr>
+<tr><td>estimate</td><td>ประมาณค่า</td></tr>
+</table></div>
+
+<p><a href="lm10-l1.html">← LM10-L1</a> <a href="lm10-l3.html">LM10-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

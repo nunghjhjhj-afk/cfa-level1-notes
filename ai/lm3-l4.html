@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L4 Downside Deviation &amp; CV</title>
+<meta name="description" content="ความเสี่ยงด้านลบ (target semideviation) และ coefficient of variation">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l4.html">
+<link rel="alternate" type="text/markdown" href="lm3-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L4 · Downside Deviation &amp; CV</h1>
+<p class="m">ความเสี่ยงด้านลบ (target semideviation) และ coefficient of variation</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เลือกใช้ semideviation เมื่อสนใจความเสี่ยงด้านลบ และใช้ CV เมื่อต้องเทียบความเสี่ยงต่อหน่วยผลตอบแทน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>นักลงทุนมักกังวลเฉพาะ downside risk คือผลตอบแทนต่ำกว่าค่าเฉลี่ยหรือต่ำกว่าผลตอบแทนขั้นต่ำที่ยอมรับได้ ส่วน SD นับทั้งด้านบนและด้านล่าง</li>
+<li>Target downside deviation (target semideviation) = รากที่สองของ [ผลรวมกำลังสองของส่วนที่ต่ำกว่าเป้า / (n − 1)] โดย n คือจำนวนข้อมูลทั้งหมด ไม่ใช่เฉพาะที่ต่ำกว่าเป้า</li>
+<li>Example 3 (ผลตอบแทนรายเดือน 12 ค่า: 5, 3, −1, −4, 4, 2, 0, 4, 3, 0, 6, 5): เป้า 3% มี 5 ค่าต่ำกว่าเป้า ผลรวมกำลังสอง 84 → √(84/11) = 2.7634% | เป้า 2% มี 4 ค่า ผลรวม 53 → √(53/11) = 2.195% | SD ปกติ = √(96.25/11) = 2.958%</li>
+<li>Coefficient of variation (CV) = SD / mean เป็นความเสี่ยงต่อหน่วยของผลตอบแทน ไร้หน่วย (scale-free) จึงเทียบข้อมูลที่ mean ต่างกันมากหรือหน่วยต่างกันได้ ถ้า mean ติดลบ CV ไม่มีความหมาย</li>
+<li>Example 5 (ROA ของ 10 บริษัทต่ออุตสาหกรรม): ทั้งสองมี mean 4% แต่ SD = 5.60 (A) และ 12.12 (B) → CV = 1.40 และ 3.03 ความเสี่ยงต่อหน่วยผลตอบแทนของ B มากกว่า A เกิน 2 เท่า (3.03/1.40 = 2.16)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Target semideviation (6)</td><td>s_target = √[ Σ_{Xᵢ ≤ B} (Xᵢ − B)² / (n − 1) ]</td><td>s sub target equals the square root of the sum, over all X sub i less than or equal to B, of X sub i minus B squared, divided by n minus one.</td></tr>
+<tr><td>Coefficient of variation (7)</td><td>CV = s / X̄</td><td>CV equals s over X-bar.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ตัวหารของ target semideviation คือ n − 1 โดย n = จำนวนข้อมูลทั้งหมด (12) ไม่ใช่จำนวนค่าที่ต่ำกว่าเป้า</li>
+<li>กับดักข้อสอบ: CV ใช้ได้เมื่อ mean เป็นบวก ถ้า mean ติดลบ ผลไร้ความหมาย</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>downside risk</td><td>ความเสี่ยงด้านลบ</td></tr>
+<tr><td>target downside deviation (target semideviation)</td><td>ส่วนเบี่ยงเบนด้านลบเทียบเป้า</td></tr>
+<tr><td>minimum acceptable return</td><td>ผลตอบแทนขั้นต่ำที่ยอมรับได้</td></tr>
+<tr><td>coefficient of variation (CV)</td><td>สัมประสิทธิ์ความแปรผัน</td></tr>
+<tr><td>relative dispersion</td><td>การกระจายสัมพัทธ์</td></tr>
+<tr><td>scale-free</td><td>ไร้หน่วย / ไม่ขึ้นกับสเกล</td></tr>
+<tr><td>per unit of reward</td><td>ต่อหน่วยของผลตอบแทน</td></tr>
+<tr><td>meaningless</td><td>ไร้ความหมาย</td></tr>
+</table></div>
+
+<p><a href="lm3-l3.html">← LM3-L3</a> <a href="lm3-l5.html">LM3-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

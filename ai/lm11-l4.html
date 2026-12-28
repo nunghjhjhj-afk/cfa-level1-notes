@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM11-L4 Artificial Intelligence, Machine Learning and Model Fit</title>
+<meta name="description" content="AI และ machine learning คืออะไร การแบ่งข้อมูลเป็น training, validation, test และปัญหา overfitting, underfitting กับโมเดลแบบ black box">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l4.html">
+<link rel="alternate" type="text/markdown" href="lm11-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM11 Introduction to Big Data Techniques · <a href="lm11-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM11-L4 · Artificial Intelligence, Machine Learning and Model Fit</h1>
+<p class="m">AI และ machine learning คืออะไร การแบ่งข้อมูลเป็น training, validation, test และปัญหา overfitting, underfitting กับโมเดลแบบ black box</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบาย Big Data, AI และ machine learning: นิยาม ชุดข้อมูล training, validation, test และ overfitting กับ underfitting</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>AI คือระบบคอมพิวเตอร์ที่ทำงานซึ่งเคยต้องใช้ปัญญามนุษย์ ในระดับเทียบเท่าหรือเหนือกว่า</li>
+<li>ตัวอย่างยุคแรกคือกฎ if–then</li>
+<li>ตัวอย่างการใช้งานจริงด้านการเงิน</li>
+<li>ML ไม่ต้องสมมติการแจกแจงความน่าจะเป็นของข้อมูล ต่างจากวิธีสถิติที่เรียนมาก่อนหน้านี้</li>
+<li>ML สร้างโครงสร้างหรือคำพยากรณ์ได้โดยไม่ต้องมีมนุษย์ช่วยในขั้นตอนนั้น</li>
+<li>เหตุผลที่ ML ใช้ได้กว้างขึ้นในปัจจุบัน</li>
+<li>ถ้ามี output = มีเป้าหมายให้เรียนรู้ (supervised) ถ้าไม่มี = หาโครงสร้างเอง (unsupervised)</li>
+<li>ลำดับ: train → validate → test แล้วจึงนำโมเดลไปทำนายกับชุดข้อมูลอื่น</li>
+<li>ข้อมูลไม่พอทำให้โมเดลทำงานไม่ดี</li>
+<li>overfit = จำข้อมูลเก่าแม่นเกินไป</li>
+<li>underfit = เรียบง่ายเกินไป</li>
+<li>ข้อกังวลเรื่องความโปร่งใสของโมเดล</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Artificial intelligence</td><td>Computer systems performing tasks that traditionally required human intelligence</td><td>A I is computer systems that perform tasks which used to require human intelligence.</td></tr>
+<tr><td>Aim of machine learning</td><td>Find the pattern, then apply the pattern</td><td>Machine learning aims to find the pattern and apply the pattern.</td></tr>
+<tr><td>ML dataset split</td><td>Training → Validation → Test</td><td>The data are split into training, validation and test sets.</td></tr>
+<tr><td>Overfitting versus underfitting</td><td>Overfit: learns noise as truth (too complex) · Underfit: treats truth as noise (too simple)</td><td>An overfitted model is too complex and an underfitted model is too simple.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: training = หาความสัมพันธ์ · validation = ตรวจและปรับ · test = วัดกับข้อมูลใหม่ อย่าสลับสามชุด</li>
+<li>กับดักข้อสอบ: overfit = ซับซ้อนเกิน ถือ noise เป็นจริง · underfit = ง่ายเกิน ถือของจริงเป็น noise</li>
+<li>กับดักข้อสอบ: ML ยังต้องใช้วิจารณญาณมนุษย์ ตัวเลือกที่บอกว่าไม่ต้องใช้ผิด และ black box เกิดจากการไม่ได้เขียนโปรแกรมตรง ๆ ไม่ใช่จากอคติของข้อมูล</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>neural network</td><td>โครงข่ายประสาทเทียม</td></tr>
+<tr><td>training dataset</td><td>ชุดข้อมูลสำหรับฝึก</td></tr>
+<tr><td>validation dataset</td><td>ชุดข้อมูลสำหรับตรวจสอบและปรับโมเดล</td></tr>
+<tr><td>test dataset</td><td>ชุดข้อมูลทดสอบ</td></tr>
+<tr><td>overfitting</td><td>การเรียนรู้เกินพอดี</td></tr>
+<tr><td>underfitting</td><td>การเรียนรู้น้อยเกินไป</td></tr>
+<tr><td>noise</td><td>สัญญาณรบกวนในข้อมูล</td></tr>
+<tr><td>black box</td><td>กล่องดำ (อธิบายไม่ได้)</td></tr>
+</table></div>
+
+<p><a href="lm11-l3.html">← LM11-L3</a> <a href="lm11-l5.html">LM11-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

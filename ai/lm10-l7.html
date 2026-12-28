@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L7 Functional Forms: Log-Lin, Lin-Log, and Log-Log</title>
+<meta name="description" content="รูปแบบฟังก์ชันเมื่อความสัมพันธ์ไม่เป็นเส้นตรง: log-lin, lin-log, log-log และการเลือกรูปแบบที่ดีที่สุด">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l7.html">
+<link rel="alternate" type="text/markdown" href="lm10-l7.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l7.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L7 · Functional Forms: Log-Lin, Lin-Log, and Log-Log</h1>
+<p class="m">รูปแบบฟังก์ชันเมื่อความสัมพันธ์ไม่เป็นเส้นตรง: log-lin, lin-log, log-log และการเลือกรูปแบบที่ดีที่สุด</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายรูปแบบฟังก์ชันต่าง ๆ ของ simple linear regression</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เราแก้ได้โดยแปลงตัวแปรตามหรือตัวแปรอิสระ แล้วยังใช้ simple linear regression ต่อได้</li>
+<li>ในบทนี้ log คือ natural logarithm (ln)</li>
+<li>slope = การเปลี่ยนแปลง 'สัมพัทธ์' ของ Y ต่อการเปลี่ยนแปลงแบบสัมบูรณ์ของ X</li>
+<li>รายได้ที่โตแบบทบต้นเหมาะกับ log-lin ค่า slope 0.1087 หมายถึงโต ~10.9% ต่อช่วงเวลา</li>
+<li>และเราเปรียบเทียบ R² หรือ F ของ log-lin กับโมเดลเชิงเส้นตรง ๆ ไม่ได้เพราะตัวแปรตามคนละรูป ให้ดู residual แทน</li>
+<li>slope = การเปลี่ยนแปลงสัมบูรณ์ของ Y ต่อการเปลี่ยนแปลงสัมพัทธ์ของ X</li>
+<li>Y เหมือนกันทั้งสองโมเดล จึงเทียบ s_e ตรง ๆ ได้ (ในหนังสือเนื้อความพิมพ์ 0.5629 แต่ Exhibit 41 แสดง 0.5659)</li>
+<li>ใช้เมื่อสนใจ elasticity เช่น รายได้ตอบสนองต่อสัดส่วนค่าโฆษณาเท่าใด</li>
+<li>R² เพิ่มขึ้นมากกว่าสี่เท่า slope เป็นบวกอย่างมีนัยสำคัญ</li>
+<li>ถ้า residual ยังมีรูปแบบ แปลว่ารูปแบบฟังก์ชันยังไม่เหมาะ</li>
+<li>ใช้ normal probability plot หรือการทดสอบทางสถิติตรวจ normality ต่อได้</li>
+<li>Y เหมือนกัน จึงเทียบ R², F หรือ s_e ได้ — Model 2 R² และ F สูงกว่า s_e ต่ำกว่า</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Log-lin</td><td>ln Yᵢ = b₀ + b₁Xᵢ + εᵢ</td><td>Natural log of Y i equals b zero plus b one X i plus epsilon i.</td></tr>
+<tr><td>Lin-log</td><td>Yᵢ = b₀ + b₁ ln Xᵢ + εᵢ</td><td>Y i equals b zero plus b one times the natural log of X i plus epsilon i.</td></tr>
+<tr><td>Log-log (double-log)</td><td>ln Yᵢ = b₀ + b₁ ln Xᵢ + εᵢ</td><td>Natural log of Y i equals b zero plus b one times the natural log of X i plus epsilon i.</td></tr>
+<tr><td>Back-transform a log-lin forecast</td><td>Ŷ = e^(ln Ŷ)</td><td>Y hat equals e to the power of the forecast of the natural log of Y.</td></tr>
+<tr><td>Revenue example (log-lin)</td><td>ln Y = 4.7932 + 0.1087X</td><td>Natural log of revenue equals four point seven nine three two plus zero point one zero eight seven X.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ชื่อโมเดลอ่านจากซ้าย (ตัวแปรตาม) ไปขวา (ตัวแปรอิสระ): log-lin = Y เป็น log · lin-log = X เป็น log</li>
+<li>กับดักข้อสอบ: ทำนายจาก log-lin/log-log ต้อง antilog ก่อนรายงาน Y (เช่น e^1.1889 = 3.2835%) · เทียบ R² ข้ามโมเดลได้เมื่อ Y เหมือนกัน</li>
+<li>กับดักข้อสอบ: หนังสือหน้า 305 พิมพ์ s_e ของ Exhibit 41 ต่างกัน (0.5629 ในเนื้อความ, 0.5659 ใน Exhibit) ใช้ข้อสรุปเดียวกัน คือ s_e ต่ำลงมาก</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>functional form</td><td>รูปแบบฟังก์ชัน</td></tr>
+<tr><td>natural logarithm</td><td>ลอการิทึมธรรมชาติ</td></tr>
+<tr><td>transform</td><td>แปลงตัวแปร</td></tr>
+<tr><td>elasticity</td><td>ความยืดหยุ่น</td></tr>
+<tr><td>nonlinear</td><td>ไม่เป็นเส้นตรง</td></tr>
+<tr><td>antilog</td><td>แอนติลอการิทึม (e ยกกำลัง)</td></tr>
+<tr><td>compare</td><td>เปรียบเทียบ</td></tr>
+<tr><td>improve</td><td>ปรับปรุงให้ดีขึ้น</td></tr>
+</table></div>
+
+<p><a href="lm10-l6.html">← LM10-L6</a> <a href="lm10-l8.html">LM10-L8 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

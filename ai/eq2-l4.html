@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQ2-L4 Float-Adjusted Market-Cap Weighting and Fundamental Weighting</title>
+<meta name="description" content="การถ่วงน้ำหนักแบบ float-adjusted market cap (Exhibit 5) และแบบ fundamental พร้อมผลต่อ momentum/value tilt">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l4.html">
+<link rel="alternate" type="text/markdown" href="eq2-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· EQ2 Security Market Indexes · <a href="eq2-l4.md">Markdown</a></span></header>
+<main>
+<h1>EQ2-L4 · Float-Adjusted Market-Cap Weighting and Fundamental Weighting</h1>
+<p class="m">การถ่วงน้ำหนักแบบ float-adjusted market cap (Exhibit 5) และแบบ fundamental พร้อมผลต่อ momentum/value tilt</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบวิธีถ่วงน้ำหนัก และคำนวณมูลค่า/ผลตอบแทนดัชนี</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>float = จำนวนหุ้นที่นักลงทุนซื้อได้</li>
+<li>ตัดหุ้นที่ถืออยู่นาน/ถูกถือโดยผู้ควบคุม</li>
+<li>สูตร (15)</li>
+<li>ค่าเริ่มต้นในปัจจุบัน</li>
+<li>423,650 ÷ 423.65 = 1,000</li>
+<li>ผลตอบแทนเปลี่ยนตามวิธี</li>
+<li>ข้อ 17: ราคา × จำนวนหุ้นที่มีให้นักลงทุนซื้อ</li>
+<li>น้ำหนักสะท้อนมูลค่า</li>
+<li>momentum effect</li>
+<li>แก้ข้อเสียของ market cap</li>
+<li>สูตร (16)</li>
+<li>ตัวอย่าง earnings-weighted</li>
+<li>ข้อ 18 · contrarian ตรงข้าม momentum</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Float-adjusted weight</td><td>wᵢ = (fᵢ × Qᵢ × Pᵢ) ÷ Σ (fⱼ × Qⱼ × Pⱼ)</td><td>Each weight uses float adjusted shares times price over the total.</td></tr>
+<tr><td>Fundamental weight</td><td>wᵢ = Fᵢ ÷ Σ Fⱼ</td><td>The weight is the fundamental measure over the sum of measures.</td></tr>
+<tr><td>Example: earnings weights</td><td>A: 20 ÷ 40 = 50% · B: 20 ÷ 40 = 50% (vs cap 20%, 80%)</td><td>Earnings weights are fifty and fifty percent.</td></tr>
+<tr><td>Exhibit 5 results</td><td>Divisor = 423.65 · Price return −1.66% · Total return −0.94%</td><td>The float adjusted index has a price return of minus one point six six percent.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: float-adjusted ใช้หุ้นที่ประชาชนซื้อได้ ไม่ใช่หุ้นที่ออกทั้งหมด</li>
+<li>กับดักข้อสอบ: market-cap = momentum · fundamental = value tilt/contrarian อย่าสลับ</li>
+<li>กับดักข้อสอบ: fundamental weights ไม่ใช้ราคา จึงต่างจาก market cap ในตัวอย่างหุ้น A/B</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>market float</td><td>หุ้นที่ซื้อขายได้ในตลาด (float)</td></tr>
+<tr><td>closely held</td><td>ถือครองโดยกลุ่มเล็ก</td></tr>
+<tr><td>free-float-adjusted</td><td>ปรับตาม free float</td></tr>
+<tr><td>momentum</td><td>โมเมนตัม (แนวโน้มราคา)</td></tr>
+<tr><td>fundamental weighting</td><td>การถ่วงน้ำหนักด้วยปัจจัยพื้นฐาน</td></tr>
+<tr><td>value tilt</td><td>ความเอนเอียงไปทางหุ้นคุณค่า</td></tr>
+<tr><td>contrarian</td><td>สวนกระแส</td></tr>
+<tr><td>earnings yield</td><td>ผลตอบแทนจากกำไร (กำไร ÷ ราคา)</td></tr>
+</table></div>
+
+<p><a href="eq2-l3.html">← EQ2-L3</a> <a href="eq2-l5.html">EQ2-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

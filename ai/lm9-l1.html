@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM9-L1 Introduction: Correlation, Independence, and Types of Tests</title>
+<meta name="description" content="บทนำ: ทดสอบสหสัมพันธ์และความเป็นอิสระ รูปแบบสมมติฐาน และ parametric vs nonparametric">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l1.html">
+<link rel="alternate" type="text/markdown" href="lm9-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM9 Parametric and Non-Parametric Tests of Independence · <a href="lm9-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM9-L1 · Introduction: Correlation, Independence, and Types of Tests</h1>
+<p class="m">บทนำ: ทดสอบสหสัมพันธ์และความเป็นอิสระ รูปแบบสมมติฐาน และ parametric vs nonparametric</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการทดสอบ parametric และ nonparametric ว่าสหสัมพันธ์ของประชากรเท่ากับศูนย์หรือไม่ และอธิบายการทดสอบความเป็นอิสระด้วยตาราง contingency</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>correlation บอกความแรงของความสัมพันธ์เชิงเส้นระหว่างสองตัวแปร การทดสอบนัยสำคัญช่วยตัดสินว่าความสัมพันธ์ที่เห็นเกิดจากโอกาส (chance) หรือเปล่า</li>
+<li>ถ้าสรุปได้ว่าไม่ใช่เรื่องบังเอิญ ค่อยเอาข้อมูลนี้ไปทำ regression หรือ machine learning ใน Learning Module ถัด ๆ ไป</li>
+<li>ส่วนแรกใช้ตัวแปรต่อเนื่อง ส่วนที่สองใช้ข้อมูลประเภทหมวดหมู่หรือข้อมูลนับ (categorical/discrete) ที่หา correlation ไม่ได้ จึงใช้ chi-square กับตาราง contingency</li>
+<li>(1) สองด้าน H₀: θ = θ₀ vs Hₐ: θ ≠ θ₀ · (2) ด้านขวา H₀: θ ≤ θ₀ vs Hₐ: θ &gt; θ₀ · (3) ด้านซ้าย H₀: θ ≥ θ₀ vs Hₐ: θ &lt; θ₀</li>
+<li>ตัวอย่างคือ t-test ของค่าเฉลี่ยหรือของสหสัมพันธ์ Pearson ที่ต้องสมมติว่าตัวแปรแจกแจงปกติ</li>
+<li>ใช้เมื่อข้อมูลไม่ตรงตามสมมติของการแจกแจง มี outlier ข้อมูลอยู่ในรูปอันดับ (ranks) หรือสมมติฐานไม่ได้เกี่ยวกับ parameter</li>
+<li>ถ้ามี n คู่ข้อมูล df = n − 2 ส่วน Spearman rank correlation คำนวณจากอันดับของแต่ละตัวแปรในตัวอย่างของมันเอง</li>
+<li>r = จำนวนหมวดของตัวแปรแรก c = จำนวนหมวดของตัวแปรที่สอง ในหน้านี้หนังสือพิมพ์ (c − 2) ซึ่งเป็นการพิมพ์ผิด สูตรถูกต้องคือ (c − 1) ตามหน้า 254</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Hypotheses (two-sided)</td><td>H₀: θ = θ₀  versus  Hₐ: θ ≠ θ₀</td><td>H zero: theta equals theta zero, versus H a: theta does not equal theta zero.</td></tr>
+<tr><td>Hypotheses (right-sided)</td><td>H₀: θ ≤ θ₀  versus  Hₐ: θ &gt; θ₀</td><td>H zero: theta is less than or equal to theta zero, versus H a: theta is greater than theta zero.</td></tr>
+<tr><td>Hypotheses (left-sided)</td><td>H₀: θ ≥ θ₀  versus  Hₐ: θ &lt; θ₀</td><td>H zero: theta is greater than or equal to theta zero, versus H a: theta is less than theta zero.</td></tr>
+<tr><td>Degrees of freedom of the correlation t-test</td><td>df = n − 2</td><td>Degrees of freedom equal n minus two.</td></tr>
+<tr><td>Degrees of freedom of the independence test</td><td>df = (r − 1)(c − 1)</td><td>Degrees of freedom equal r minus one times c minus one.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: df ของ correlation test คือ n − 2 (ไม่ใช่ n − 1) ส่วน df ของ independence test คือ (r − 1)(c − 1)</li>
+<li>กับดักข้อสอบ: หน้า 244 ของหนังสือพิมพ์ (r − 1)(c − 2) ซึ่งผิด ใช้ (c − 1) ตามหน้า 254 และเฉลยหน้า 262</li>
+<li>กับดักข้อสอบ: ข้อมูลหมวดหมู่ใช้ chi-square ไม่ใช่ correlation</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>correlation</td><td>สหสัมพันธ์</td></tr>
+<tr><td>linear relationship</td><td>ความสัมพันธ์เชิงเส้น</td></tr>
+<tr><td>parametric test</td><td>การทดสอบแบบมีพารามิเตอร์</td></tr>
+<tr><td>nonparametric test</td><td>การทดสอบแบบไม่มีพารามิเตอร์</td></tr>
+<tr><td>categorical data</td><td>ข้อมูลหมวดหมู่</td></tr>
+<tr><td>independent</td><td>เป็นอิสระต่อกัน</td></tr>
+<tr><td>result from chance</td><td>เกิดจากโอกาส/บังเอิญ</td></tr>
+<tr><td>degrees of freedom</td><td>องศาอิสระ</td></tr>
+</table></div>
+
+<p><a href="lm8-l6.html">← LM8-L6</a> <a href="lm9-l2.html">LM9-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

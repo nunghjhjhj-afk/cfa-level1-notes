@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L2 Quantiles, IQR &amp; Box Plots</title>
+<meta name="description" content="ควอนไทล์ ช่วงระหว่างควอร์ไทล์ และ box plot">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l2.html">
+<link rel="alternate" type="text/markdown" href="lm3-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L2 · Quantiles, IQR &amp; Box Plots</h1>
+<p class="m">ควอนไทล์ ช่วงระหว่างควอร์ไทล์ และ box plot</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ใช้ quantile เพื่ออธิบายตำแหน่งของข้อมูลและจัดอันดับผลการดำเนินงาน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Quantile = ค่าที่ “เท่ากับหรือต่ำกว่า” สัดส่วนที่กำหนดของข้อมูลอยู่ใต้ค่านั้น quartile แบ่ง 4 ส่วน, quintile 5 ส่วน, decile 10 ส่วน, percentile 100 ส่วน และ median แบ่งครึ่ง</li>
+<li>Interquartile range (IQR) = Q3 − Q1 เป็นตัวบอกความกว้างของข้อมูลกลาง 50%</li>
+<li>ตัวอย่าง EAA แบ่ง 20 ถัง ถังละ 5% (ประมาณ 63 วัน): percentile ที่ 10 = −0.876%, ที่ 90 = 0.991%; quintile ที่ 1/2/3 = −0.432 / −0.070 / 0.173; Q1 = −0.293, Q3 = 0.460, median = 0.044, IQR = 0.753</li>
+<li>Box-and-whisker: กล่องคือ Q1 ถึง Q3 (สูง = IQR) เส้นในกล่องคือ median หนวด (whiskers) ลากไปถึงค่าต่ำสุด/สูงสุด หรือถึง “fences” ที่ 1.5 × IQR ค่านอก fence ถือเป็น outlier</li>
+<li>EAA: upper fence = 1.5 × 0.753 + 0.460 = 1.589; lower fence = −1.5 × 0.753 + (−0.293) = −1.422; max 5.001 และ min −4.108 อยู่นอก fence ทั้งสองข้าง</li>
+<li>ใช้ในงานจริง: จัดอันดับกองทุนตาม percentile เทียบกลุ่มเพื่อน (เช่นดาวของ Morningstar) และแบ่งบริษัทเป็น decile ตาม market cap — decile 1 = small cap, decile 10 = large cap</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>IQR</td><td>IQR = Q₃ − Q₁</td><td>The IQR equals Q-three minus Q-one.</td></tr>
+<tr><td>Upper fence</td><td>Q₃ + 1.5 × IQR</td><td>Upper fence equals Q-three plus one point five times the IQR.</td></tr>
+<tr><td>Lower fence</td><td>Q₁ − 1.5 × IQR</td><td>Lower fence equals Q-one minus one point five times the IQR.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: หนังสือเขียนว่า “box = lower bound ของ Q2 ถึง upper bound ของ Q3” ซึ่งหมายถึงค่า Q1 และ Q3 ตามปกติ ให้จำเป็น Q1–Q3 (Exhibit 10 หน้า 100: กล่อง 79.74–114.25 → IQR 34.51)</li>
+<li>กับดักข้อสอบ: Fence แบบ 1.5×IQR กับหนวดที่ถึง min/max เป็นคนละแบบ Exhibit 5 ใช้ min/max, Exhibit 6 ใช้ fence</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>quantile</td><td>ควอนไทล์ (ค่าตำแหน่งทั่วไป)</td></tr>
+<tr><td>quartile · quintile · decile · percentile</td><td>แบ่ง 4 · 5 · 10 · 100 ส่วน</td></tr>
+<tr><td>interquartile range (IQR)</td><td>ช่วงระหว่างควอร์ไทล์</td></tr>
+<tr><td>box-and-whisker plot</td><td>แผนภาพกล่องและหนวด</td></tr>
+<tr><td>fence</td><td>รั้ว (เส้นขอบตรวจ outlier)</td></tr>
+<tr><td>rank</td><td>จัดอันดับ</td></tr>
+<tr><td>peer group</td><td>กลุ่มเปรียบเทียบ</td></tr>
+<tr><td>market capitalization (small / large cap)</td><td>มูลค่าตามราคาตลาด</td></tr>
+</table></div>
+
+<p><a href="lm3-l1.html">← LM3-L1</a> <a href="lm3-l3.html">LM3-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

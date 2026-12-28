@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM1-L4 Money-Weighted vs Time-Weighted</title>
+<meta name="description" content="ผลตอบแทนถ่วงเงิน (IRR) กับถ่วงเวลา">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l4.html">
+<link rel="alternate" type="text/markdown" href="lm1-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM1 Rates and Returns · <a href="lm1-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM1-L4 · Money-Weighted vs Time-Weighted</h1>
+<p class="m">ผลตอบแทนถ่วงเงิน (IRR) กับถ่วงเวลา</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบผลตอบแทนแบบ money-weighted กับ time-weighted และประเมินผลงานพอร์ตด้วยทั้งสองวิธี</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Arithmetic และ geometric mean ไม่สนใจจังหวะการเติมหรือถอนเงิน ถ้าลงทุน EUR 10,000 ตอนต้นแล้วโดน −50% จะเจ็บมากกว่าลงทุนแค่ EUR 100 จึงต้องมีมาตรวัดที่คิดจำนวนเงินและเวลาด้วย</li>
+<li>MWR คือ internal rate of return (IRR) ที่ทำให้ผลรวมมูลค่าปัจจุบันของกระแสเงินสดเป็นศูนย์ มองจากฝั่งนักลงทุน: เงินที่ลงเพิ่มเป็น cash outflow (ติดลบ) เงินที่ถอนและมูลค่าปลายทางเป็น cash inflow (บวก) คล้ายการหา YTM ของพันธบัตร</li>
+<li>Exhibit 10: ลง EUR 100 ต้นปี 1, เติม EUR 950 ต้นปี 2, ถอน EUR 350 ปลายปี 2 → CF₀ = −100, CF₁ = −950, CF₂ = +350, CF₃ = +1,270 ได้ IRR = 26.11% ใช้ Excel =IRR(cash flows)</li>
+<li>หุ้นจ่ายปันผล: ซื้อ 1 หุ้นที่ 200 (t=0) ซื้อหุ้นที่สองที่ 225 (t=1) ปันผลหุ้นละ 5 ขายสองหุ้นที่ 235 (t=2) กระแสเงินสดสุทธิ −200, −220, +480 → MWR = 9.39% ปี 1 ได้ 15% ปี 2 ได้ 6.67% แต่ MWR ให้น้ำหนักปี 2 มากกว่า เพราะมีเงินลงมากกว่า</li>
+<li>ข้อจำกัดของ MWR: บอกได้ว่านักลงทุนคนนั้นได้อะไรจริงๆ แต่เทียบข้ามคนหรือข้ามผู้จัดการไม่ได้ เพราะสองคนในกองทุนเดียวกันอาจได้ MWR ต่างกัน ถ้าลงเงินคนละจังหวะ</li>
+<li>TWR วัดอัตราเติบโตแบบทบต้นของเงิน 1 หน่วยที่ลงในพอร์ตตลอดช่วงวัด ไม่ไวต่อจังหวะและจำนวนเงินเข้าออก จึงเป็นมาตรฐานประเมินผู้จัดการ เพราะเงินเข้าออกอยู่นอกการควบคุมของผู้จัดการ</li>
+<li>3 ขั้น (1) ตีราคาพอร์ตทุกวันที่มีเงินเข้าออก (2) คำนวณ HPR ของแต่ละช่วงย่อย (3) เชื่อม HPR ด้วยการคูณ ถ้ามากกว่า 1 ปี เฉลี่ยแบบ geometric เป็นรายปี · ตัวอย่าง 15% และ 6.67% → TWR = √(1.15 × 1.0667) − 1 = 10.76% เทียบกับ MWR 9.39%</li>
+<li>Example 9: in-house HPR รายไตรมาส 20%, 5%, 12%, −10% → TWR 27.01% · Super Trust 10%, 2%, 8%, 4% → 26.02% ต่างกันราว 99 bp (ผลงานจริงต้องดูความเสี่ยงด้วย)</li>
+<li>Example 10 (Walbright): TWR = 1.12 × 1.0806 − 1 = 21.03% แต่ MWR ได้ IRR 4 เดือน 6.28% → ทบต้นเป็นรายปี (1.0628)³ − 1 = 20.05% ต่ำกว่า TWR เพราะกองทุนทำผลงานแย่ในช่วง 8 เดือนหลังที่มีเงินมากกว่า</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Money-weighted return (5)</td><td>Σ CF_t / (1 + IRR)^t = 0</td><td>The sum of the cash flow at time t, divided by one plus the IRR to the power t, equals zero.</td></tr>
+<tr><td>Sub-period HPR</td><td>r = (Ending value − Amount invested) / Amount invested</td><td>r equals the ending value minus the amount invested, over the amount invested.</td></tr>
+<tr><td>Time-weighted return (6)</td><td>R_TW = [(1+R₁)(1+R₂)…(1+R_N)]^(1/N) − 1</td><td>R sub TW equals the N-th root of the product of one plus each return, minus one.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ข้อผิดพลาดในหนังสือ: Example 9 (หน้า 25) พูดถึง “Exhibit 11” แต่ตารางในตัวอย่างคือ Exhibit 14 (Exhibit 11 คือกระแสเงินสดของหุ้นจ่ายปันผล หน้า 21)</li>
+<li>ทิศของส่วนต่าง: เงินเพิ่มก่อนช่วงผลตอบแทนดี → MWR สูงกว่า TWR · เงินเพิ่มก่อนช่วงแย่ → MWR ต่ำกว่า TWR (Practice Q7)</li>
+<li>การแปลง IRR รายงวดเป็นรายปี: คูณตรงๆ ได้ค่าประมาณ (6.28% × 3 = 18.84%) แต่ถ้าถามให้ทบต้นต้องใช้ (1.0628)³ − 1 = 20.05%</li>
+<li>หนังสือตัดประเด็นความเสี่ยงของผู้จัดการออกในโมดูลนี้ จึงยังตัดสินว่า “ดีกว่า” ไม่ได้ ถ้าไม่เทียบความเสี่ยง</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>internal rate of return (IRR)</td><td>อัตราผลตอบแทนภายใน</td></tr>
+<tr><td>cash inflow / outflow</td><td>กระแสเงินสดเข้า / ออก</td></tr>
+<tr><td>money-weighted return</td><td>ผลตอบแทนถ่วงน้ำหนักเงิน</td></tr>
+<tr><td>time-weighted return</td><td>ผลตอบแทนถ่วงน้ำหนักเวลา</td></tr>
+<tr><td>sub-period</td><td>ช่วงย่อย</td></tr>
+<tr><td>link (v.)</td><td>เชื่อม/คูณต่อกัน</td></tr>
+<tr><td>withdrawal / addition</td><td>การถอน / การเติมเงิน</td></tr>
+<tr><td>basis point (bp)</td><td>จุดเบสิส (0.01%)</td></tr>
+</table></div>
+
+<p><a href="lm1-l3.html">← LM1-L3</a> <a href="lm1-l5.html">LM1-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM6-L3 Monte Carlo Simulation</title>
+<meta name="description" content="การจำลองแบบมอนติคาร์โลและการนำไปใช้ในการลงทุน">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l3.html">
+<link rel="alternate" type="text/markdown" href="lm6-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM6 Simulation Methods · <a href="lm6-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM6-L3 · Monte Carlo Simulation</h1>
+<p class="m">การจำลองแบบมอนติคาร์โลและการนำไปใช้ในการลงทุน</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบาย Monte Carlo simulation และการประยุกต์ใช้ในการลงทุน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>สร้างตัวอย่างสุ่มจำนวนมากจากการแจกแจงที่เรากำหนด เพื่อดูโอกาสของผลลัพธ์ต่างๆ และสะท้อนบทบาทของความเสี่ยง (key risk factors) ในระบบ</li>
+<li>ใช้จำลองกำไรขาดทุนของพอร์ตตามขอบเขตเวลา, กำหนดราคา securities ซับซ้อนที่ไม่มีสูตรวิเคราะห์ (เช่น contingent claims, MBS ที่มี embedded options) และทดสอบความไวต่อสมมติฐาน</li>
+<li>เช่น ปริมาณที่สนใจ = มูลค่า contingent claim; ตัวแปรพื้นฐาน = ราคาหุ้น; C_iT คือค่าของ claim ณ วันครบกำหนด T ใน trial ที่ i</li>
+<li>แบ่งเวลาเป็น K ช่วงย่อย ขนาด Δt = เวลารวม ÷ K ตัวอย่าง 1 ปี, K = 12 → Δt = 1 เดือน</li>
+<li>เลือกการแจกแจงและพารามิเตอร์ (mean, SD) ของ risk factor เช่น ผลตอบแทนหุ้นเป็น normal แบบ i.i.d.</li>
+<li>สร้าง K ค่าสุ่ม → แปลงเป็นการเปลี่ยนราคาและเส้นทางราคา → คำนวณราคาเฉลี่ย (ถ้า claim ขึ้นกับค่าเฉลี่ย) และค่า claim ที่ครบกำหนด C_iT → คิดลดเป็นมูลค่าปัจจุบัน C_i0 (นี่คือ 1 trial)</li>
+<li>ทำซ้ำจนครบ I trials (เช่น 1,000) แล้วหาค่าเฉลี่ยของ C_i0 = ค่าประมาณของ Monte Carlo ถ้า claim จ่ายตามผลต่างระหว่างราคาสุดท้ายกับราคาเฉลี่ย ก็ใช้ค่า payoff นั้นในแต่ละ trial</li>
+<li>ในแต่ละ trial หาราคาต่ำสุดตลอดเส้นทาง → payoff = ราคาที่ครบกำหนด − ราคาต่ำสุด → คิดลดแล้วเฉลี่ยทุก trial</li>
+<li>จุดแข็ง: ใช้กับ securities ซับซ้อนที่ไม่มีสูตรได้ และทำ “what if” ได้ · จุดอ่อน: ได้เพียงค่าประมาณทางสถิติ ไม่ใช่คำตอบแน่นอน และให้ความเข้าใจเรื่องเหตุและผลน้อยกว่าวิธีวิเคราะห์ (analytical) ที่มีสูตร</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Time increment</td><td>Δt = T / K</td><td>Delta t equals the horizon T divided by the number of subperiods K.</td></tr>
+<tr><td>Monte Carlo estimate</td><td>Ĉ₀ = (1/I) Σ C_i0</td><td>The estimate equals the average of the present values across the I trials.</td></tr>
+<tr><td>Standard error of the estimate</td><td>SE ≈ s / √I</td><td>The standard error is about the sample standard deviation divided by the square root of the number of trials.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: Monte Carlo ใช้ “การแจกแจงที่ผู้วิเคราะห์กำหนด” ส่วน bootstrap ใช้ “ข้อมูลที่สังเกตได้”</li>
+<li>กับดักข้อสอบ: ต้องคิดลดค่า payoff ที่ครบกำหนดเป็นมูลค่าปัจจุบันก่อนเฉลี่ย</li>
+<li>กับดักข้อสอบ: ค่าประมาณ Monte Carlo ไม่ใช่คำตอบแน่นอน (ตอบ “precise valuation” ผิด)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>Monte Carlo simulation</td><td>การจำลองมอนติคาร์โล</td></tr>
+<tr><td>simulation trial</td><td>การทดลองจำลองหนึ่งรอบ</td></tr>
+<tr><td>contingent claim</td><td>สิทธิเรียกร้องที่ขึ้นกับเหตุการณ์ (เช่น ออปชัน)</td></tr>
+<tr><td>key risk factor</td><td>ปัจจัยเสี่ยงหลัก</td></tr>
+<tr><td>time grid</td><td>ตารางแบ่งเวลา</td></tr>
+<tr><td>lookback</td><td>ออปชันที่ดูราคาย้อนหลัง</td></tr>
+<tr><td>analytical method</td><td>วิธีเชิงวิเคราะห์ (มีสูตร)</td></tr>
+<tr><td>sensitivity</td><td>ความไว</td></tr>
+</table></div>
+
+<p><a href="lm6-l2.html">← LM6-L2</a> <a href="lm6-l4.html">LM6-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

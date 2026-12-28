@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L6 ANOVA Table, Standard Error of Estimate, and Prediction Intervals</title>
+<meta name="description" content="ตาราง ANOVA, standard error of the estimate, ค่าพยากรณ์ Ŷf และช่วงพยากรณ์ (prediction interval)">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l6.html">
+<link rel="alternate" type="text/markdown" href="lm10-l6.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l6.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L6 · ANOVA Table, Standard Error of Estimate, and Prediction Intervals</h1>
+<p class="m">ตาราง ANOVA, standard error of the estimate, ค่าพยากรณ์ Ŷf และช่วงพยากรณ์ (prediction interval)</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายและตีความ ANOVA ในการถดถอย คำนวณ standard error of the estimate คำนวณและตีความค่าพยากรณ์และช่วงพยากรณ์</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ตารางนี้สรุปทุกอย่างที่ใช้ในบทที่แล้วไว้ในที่เดียว ความแปรปรวนของ Y = SST ÷ (n − 1)</li>
+<li>ยิ่งเล็กยิ่งพอดี ส่วน R² และ F เป็นตัวชี้วัดแบบสัมพัทธ์ s_e เป็นการประมาณส่วนเบี่ยงเบนมาตรฐานของ residual</li>
+<li>องศาอิสระ 1, 4 และ 5 ตามลำดับ</li>
+<li>ค่าพยากรณ์คือจุดบนเส้น regression ที่ค่า X ที่เราคาดไว้</li>
+<li>s_f ต่ำลงเมื่อ s_e ต่ำ, n มาก, X_f ใกล้ X̄ และ X แปรผันมาก</li>
+<li>ขั้นตอน: ทำนาย Ŷ_f → เลือก α → ค่าวิกฤต t → คำนวณ s_f → สร้างช่วง</li>
+<li>ช่วงกว้างมาก เพราะมีข้อมูลเพียง 6 จุดและ s_e สูง</li>
+<li>กราฟ Exhibit 35 ขอบบนและล่างของช่วง 95% โค้งออกจากกึ่งกลาง</li>
+<li>เมื่อ RDR = 15 ซึ่งห่างจากค่าเฉลี่ย 7.5 มาก: Ŷ_f = −3, s_f = 3.2249 และช่วงเป็น −10.8913 ถึง 4.8913 (กว้างกว่า)</li>
+<li>สรุป: โมเดลพอดีพอใช้ (อธิบายได้ 23.52%)</li>
+<li>F-test ตรวจว่าสัมประสิทธิ์ลาดชันทุกตัวเท่ากับศูนย์หรือไม่</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Standard error of the estimate</td><td>s_e = √MSE = √[Σ(Yᵢ − Ŷᵢ)² / (n − 2)]</td><td>The standard error of the estimate is the square root of the mean square error.</td></tr>
+<tr><td>Predicted value</td><td>Ŷ_f = b̂₀ + b̂₁X_f</td><td>Y hat f equals b zero hat plus b one hat X f.</td></tr>
+<tr><td>Standard error of the forecast</td><td>s_f = s_e √[1 + 1/n + (X_f − X̄)² / Σ(Xᵢ − X̄)²]</td><td>s f equals s e times the square root of one plus one over n plus the squared distance of X f from the mean, over the variation in X.</td></tr>
+<tr><td>Prediction interval</td><td>Ŷ_f ± t_(α/2) × s_f</td><td>The prediction interval is the forecast plus or minus the critical t times s f.</td></tr>
+<tr><td>Variance of Y from the ANOVA table</td><td>s²_Y = SST / (n − 1)</td><td>The sample variance of Y is S S T divided by n minus one.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: s_f ใหญ่กว่า s_e เสมอ (มี 1 + 1/n + …) และช่วงพยากรณ์ต้องคูณ t_c ด้วย s_f ไม่ใช่ใช้ s_f เฉยๆ</li>
+<li>กับดักข้อสอบ: df ของ t ใน prediction interval คือ n − 2 · variance ของ Y = SST/(n − 1) ส่วน MSE = SSE/(n − 2)</li>
+<li>กับดักข้อสอบ: s_e ต่ำ = พอดี แต่ s_e มีหน่วยเดียวกับ Y จึงเปรียบเทียบข้ามโมเดลได้เมื่อ Y เหมือนกันเท่านั้น</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>standard error of the estimate</td><td>ค่าคลาดเคลื่อนมาตรฐานของการประมาณ</td></tr>
+<tr><td>mean square error</td><td>ค่าเฉลี่ยกำลังสองของความคลาดเคลื่อน</td></tr>
+<tr><td>forecast</td><td>การพยากรณ์</td></tr>
+<tr><td>predicted value</td><td>ค่าพยากรณ์</td></tr>
+<tr><td>prediction interval</td><td>ช่วงพยากรณ์</td></tr>
+<tr><td>degrees of freedom</td><td>องศาอิสระ</td></tr>
+<tr><td>wider</td><td>กว้างกว่า</td></tr>
+<tr><td>distance</td><td>ระยะห่าง</td></tr>
+</table></div>
+
+<p><a href="lm10-l5.html">← LM10-L5</a> <a href="lm10-l7.html">LM10-L7 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

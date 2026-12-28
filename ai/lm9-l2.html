@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM9-L2 Parametric Test of a Correlation</title>
+<meta name="description" content="การทดสอบ correlation แบบ parametric (Pearson): สถิติ t, ขนาดตัวอย่าง, ตัวอย่างหนังสือ 1–2">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l2.html">
+<link rel="alternate" type="text/markdown" href="lm9-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM9 Parametric and Non-Parametric Tests of Independence · <a href="lm9-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM9-L2 · Parametric Test of a Correlation</h1>
+<p class="m">การทดสอบ correlation แบบ parametric (Pearson): สถิติ t, ขนาดตัวอย่าง, ตัวอย่างหนังสือ 1–2</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการทดสอบ parametric ว่า ρ = 0 หรือไม่ และตัดสินว่าปฏิเสธที่ระดับนัยสำคัญที่กำหนดหรือไม่</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>H₀: ρ = 0 vs Hₐ: ρ ≠ 0 (สองด้าน) · H₀: ρ ≤ 0 vs Hₐ: ρ &gt; 0 (ขวา) · H₀: ρ ≥ 0 vs Hₐ: ρ &lt; 0 (ซ้าย) ใช้ sample correlation ทดสอบ ρ ของประชากร</li>
+<li>แต่ละข้อมูลถูกเทียบกับค่าเฉลี่ยของตัวแปรของมัน ปริมาณที่ห่างจากค่าเฉลี่ยมีผล และ covariance เป็นตัวกำหนดเครื่องหมายของ r</li>
+<li>เป็นการทดสอบ parametric จึงต้องสมมติว่าตัวแปรทั้งสองแจกแจงปกติ ค่า t ที่คำนวณได้เทียบกับค่าวิกฤตของ t ที่ df = n − 2</li>
+<li>เพราะ df เพิ่ม ค่าวิกฤต |t| ลดลง และ √(n−2) ในตัวเศษเพิ่ม ทำให้ |t| ที่คำนวณได้ใหญ่ขึ้น (power ของการทดสอบเพิ่ม)</li>
+<li>ค่า r เท่ากันแต่ผลสรุปต่างกันเพราะ n ต่างกัน (ตรวจด้วยโปรแกรม: 1.1815 และ 2.0465)</li>
+<li>กราฟ t-statistic ของ r = 0.2/0.4/0.6 เทียบกับเส้นค่าวิกฤตที่ 5% สองด้าน ยิ่ง r สูง ยิ่งผ่านเส้นเร็ว เมื่อ n ใหญ่มาก เกือบทุกครั้งจะปฏิเสธ H₀ จึงต้องใช้เครื่องมือวิเคราะห์อื่นประกอบ</li>
+<li>H₀: ρ ≤ 0 vs Hₐ: ρ &gt; 0, df = 31 สรุปว่าสหสัมพันธ์ของผลตอบแทนรายปีของสองการลงทุนเป็นบวก (หน้า 247)</li>
+<li>Fund 1 large-cap, Fund 2 mid-cap, Fund 3 large-cap value, Fund 4 emerging market และ S&amp;P 500 · ตัวอย่างค่า p: t = 2.664 ให้ p = 0.01172</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Sample correlation (Eq. 1)</td><td>r_XY = s_XY / (s_X · s_Y)</td><td>The sample correlation equals the sample covariance divided by the product of the two standard deviations.</td></tr>
+<tr><td>t-test for a correlation (Eq. 2)</td><td>t = r√(n − 2) / √(1 − r²),  df = n − 2</td><td>T equals r times the square root of n minus two, over the square root of one minus r squared.</td></tr>
+<tr><td>Decision rule (two-sided)</td><td>reject H₀ if |t| &gt; t(α/2, n−2)</td><td>Reject the null if the absolute t-statistic is greater than the critical value.</td></tr>
+<tr><td>Number of pairs among k variables</td><td>kC2 = k! / (2!(k − 2)!)</td><td>The number of unique pairs is k choose two.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ใช้ n − 2 เสมอ และเทียบ |t| กับค่าวิกฤต ไม่ใช่เทียบ r กับค่าวิกฤต</li>
+<li>กับดักข้อสอบ: n ใหญ่มาก ๆ ทำให้เกือบทุกค่า r มีนัยสำคัญ นัยสำคัญทางสถิติไม่ได้แปลว่าความสัมพันธ์แรง</li>
+<li>กับดักข้อสอบ: ถ้ามีหลายคู่ตัวแปร (เช่น 5 ตัวแปร = 10 คู่) ต้องคำนวณ t แยกทีละคู่</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>Pearson correlation</td><td>สหสัมพันธ์ของ Pearson</td></tr>
+<tr><td>sample covariance</td><td>ความแปรปรวนร่วมตัวอย่าง</td></tr>
+<tr><td>test statistic</td><td>ค่าสถิติทดสอบ</td></tr>
+<tr><td>critical value</td><td>ค่าวิกฤต</td></tr>
+<tr><td>level of significance</td><td>ระดับนัยสำคัญ</td></tr>
+<tr><td>reject the null hypothesis</td><td>ปฏิเสธสมมติฐานหลัก</td></tr>
+<tr><td>power of the test</td><td>อำนาจการทดสอบ</td></tr>
+<tr><td>p-value</td><td>ค่า p</td></tr>
+</table></div>
+
+<p><a href="lm9-l1.html">← LM9-L1</a> <a href="lm9-l3.html">LM9-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

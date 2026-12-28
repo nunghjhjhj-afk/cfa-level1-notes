@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L1 Introduction: What Simple Linear Regression Does</title>
+<meta name="description" content="บทนำ: regression คืออะไร ตัวแปรตาม/ตัวแปรอิสระ ตัวอย่าง ROA กับ CAPEX และโมเดล Yᵢ = b₀ + b₁Xᵢ + εᵢ">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l1.html">
+<link rel="alternate" type="text/markdown" href="lm10-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L1 · Introduction: What Simple Linear Regression Does</h1>
+<p class="m">บทนำ: regression คืออะไร ตัวแปรตาม/ตัวแปรอิสระ ตัวอย่าง ROA กับ CAPEX และโมเดล Yᵢ = b₀ + b₁Xᵢ + εᵢ</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายโมเดล simple linear regression และบทบาทของตัวแปรตามกับตัวแปรอิสระ (ผลลัพธ์การเรียนรู้ทั้งหกข้อของบทอยู่ที่หน้า 263 และจะครอบคลุมในบทเรียนถัด ๆ ไป)</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>regression analysis เป็นเครื่องมือดูว่าตัวแปรหนึ่งอธิบายอีกตัวแปรหนึ่งได้หรือไม่ ตัวอย่างในหนังสือคือการเติบโตของกำไรหรือกระแสเงินสดอธิบายมูลค่าตลาดของบริษัทได้ไหม</li>
+<li>คำว่า simple แปลว่ามีตัวแปรอธิบายเพียงตัวเดียว ถ้ามีหลายตัวเรียกว่า multiple regression ที่จะเรียนในบทถัดไป</li>
+<li>เป็นลำดับเดียวกับหัวข้อ 1–6 ของหนังสือ และเป็นลำดับของบทเรียน 8 บทใน hub นี้</li>
+<li>Y คือตัวแปรตาม (dependent / explained variable) อยู่แกนตั้งในกราฟ X คือตัวแปรอิสระ (independent / explanatory variable) อยู่แกนนอน</li>
+<li>SST (sum of squares total) คือความแปรผันรวมของ Y ที่เราต้องการอธิบาย ใช้ซ้ำตลอดทั้งบท ส่วน X ก็มีความแปรผันของมันเอง Σ(Xᵢ − X̄)² ใช้ในสูตร slope</li>
+<li>ROA = 6, 4, 15, 20, 10, 20 และ CAPEX = 0.7, 0.4, 5.0, 10.0, 8.0, 12.5 CAPEX ถูกปรับสัดส่วน (capital expenditure ของงวดก่อน หารด้วย PP&amp;E)</li>
+<li>ในตัวอย่างจุดทั้งหกเรียงเป็นแนวขึ้น แสดงว่า CAPEX สูงมักไปคู่กับ ROA สูง (ความสัมพันธ์เชิงบวก) regression ทำให้ความสัมพันธ์นี้เป็นตัวเลข</li>
+<li>สองประโยชน์หลักคือวัดความแรงของความสัมพันธ์ และพยากรณ์ค่า Y เมื่อรู้ค่า X</li>
+<li>ถามตัวเองเสมอว่า 'อะไรที่เราอยากอธิบาย' คำตอบคือ Y ในตัวอย่างหนังสือใช้ข้อมูล 100 บริษัท รายเดือนห้าปี</li>
+<li>ε คือส่วนต่างระหว่างค่า Y ที่สังเกตได้กับค่าที่ความสัมพันธ์จริงของประชากรคาดไว้ เรียกว่า 'Y is regressed on X' (Y ถูก regress บน X)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Variation of Y (sum of squares total)</td><td>SST = Σ(Yᵢ − Ȳ)²</td><td>S S T equals the sum of Y i minus Y bar, squared.</td></tr>
+<tr><td>Variation of X</td><td>Σ(Xᵢ − X̄)²</td><td>The sum of X i minus X bar, squared.</td></tr>
+<tr><td>Population simple linear regression model</td><td>Yᵢ = b₀ + b₁Xᵢ + εᵢ,  i = 1, …, n</td><td>Y i equals b zero plus b one X i plus epsilon i.</td></tr>
+<tr><td>ROA example: mean ROA</td><td>Ȳ = (6 + 4 + 15 + 20 + 10 + 20) / 6 = 12.5</td><td>The mean ROA is twelve point five percent.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ถามเสมอว่าอะไรคือ 'สิ่งที่ต้องการอธิบาย' คำตอบคือ Y (dependent) ไม่ใช่ตัวที่ดูเหตุมากกว่า</li>
+<li>กับดักข้อสอบ: ε (error term) เป็นของโมเดลประชากร ส่วนค่าที่ประมาณได้จากตัวอย่างเรียกว่า residual (บทเรียนถัดไป)</li>
+<li>กับดักข้อสอบ: regression บอกความสัมพันธ์/การอธิบาย ไม่ได้พิสูจน์ว่า X เป็นสาเหตุของ Y</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>regression analysis</td><td>การวิเคราะห์ถดถอย</td></tr>
+<tr><td>dependent variable</td><td>ตัวแปรตาม</td></tr>
+<tr><td>independent variable</td><td>ตัวแปรอิสระ</td></tr>
+<tr><td>explanatory variable</td><td>ตัวแปรอธิบาย</td></tr>
+<tr><td>scatter plot</td><td>แผนภาพการกระจาย</td></tr>
+<tr><td>intercept</td><td>ค่าตัดแกน (b₀)</td></tr>
+<tr><td>slope</td><td>ความชัน (b₁)</td></tr>
+<tr><td>error term</td><td>ค่าความคลาดเคลื่อน (ε)</td></tr>
+</table></div>
+
+<p><a href="lm9-l6.html">← LM9-L6</a> <a href="lm10-l2.html">LM10-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

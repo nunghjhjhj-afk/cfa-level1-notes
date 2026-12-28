@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM4-L1 Expected Value, Variance &amp; SD</title>
+<meta name="description" content="ค่าคาดหวัง ความแปรปรวน และส่วนเบี่ยงเบนมาตรฐานของตัวแปรสุ่ม">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l1.html">
+<link rel="alternate" type="text/markdown" href="lm4-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM4 Probability Trees and Conditional Expectations · <a href="lm4-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM4-L1 · Expected Value, Variance &amp; SD</h1>
+<p class="m">ค่าคาดหวัง ความแปรปรวน และส่วนเบี่ยงเบนมาตรฐานของตัวแปรสุ่ม</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณค่าคาดหวัง ความแปรปรวน และส่วนเบี่ยงเบนมาตรฐาน และนำไปใช้กับโจทย์การลงทุน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Expected value E(X) = ผลรวมของ (ความน่าจะเป็น × ผลลัพธ์) ทุกกรณี นักลงทุนใช้ประมาณผลตอบแทน กำไรต่อหุ้น (EPS) อัตราส่วนทางการเงิน และฐานะการเงินในอนาคต</li>
+<li>E(X) เป็นการมองไปข้างหน้า (forecast หรือ “ค่าเฉลี่ยประชากรที่แท้จริง”) ส่วน sample mean มาจากข้อมูลในอดีตและเป็นค่าเดียวที่สรุปข้อมูลชุดนั้น จึงต้องแยกสองอย่างนี้ให้ออก</li>
+<li>σ²(X) = E{[X − E(X)]²} = ผลรวมของ P(Xᵢ)[Xᵢ − E(X)]² ต้องมากกว่าหรือเท่ากับ 0 เสมอ ถ้าเป็น 0 แปลว่าผลลัพธ์แน่นอน (ไม่มีความเสี่ยง) ยิ่งมากยิ่งกระจาย</li>
+<li>variance อยู่ในหน่วยยกกำลังสอง (เช่น percent²) ส่วน SD = รากที่สองบวกของ variance อยู่ในหน่วยเดียวกับตัวแปร เช่น % หรือ USD จึงตีความง่ายกว่า</li>
+<li>ลำดับคำนวณ: (1) หา E(X) (2) หาส่วนเบี่ยงเบนของแต่ละผลลัพธ์จากค่าคาดหวัง ยกกำลังสอง คูณความน่าจะเป็น แล้วบวก (3) ถอดรากที่สอง</li>
+<li>การแจกแจงของ EPS: 2.60 (0.15), 2.45 (0.45), 2.20 (0.24), 2.00 (0.16) → E(EPS) = 0.15×2.60 + 0.45×2.45 + 0.24×2.20 + 0.16×2.00 = USD2.3405 ≈ 2.34</li>
+<li>ผลรวมของ 0.15(2.60−2.34)² + 0.45(2.45−2.34)² + 0.24(2.20−2.34)² + 0.16(2.00−2.34)² = 0.01014 + 0.005445 + 0.004704 + 0.018496 = 0.038785 → SD = √0.038785 = 0.1969 ≈ 0.20</li>
+<li>ยอดขาย 70 (0.05), 40 (0.70), 25 (0.25) ล้านดอลลาร์: E = 3.50 + 28.00 + 6.25 = 37.75 · variance = 0.05(70−37.75)² + 0.70(40−37.75)² + 0.25(25−37.75)² = 52.00 + 3.54 + 40.64 = 96.19 · SD = 9.81</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Expected value</td><td>E(X) = Σ P(Xᵢ) Xᵢ</td><td>E of X equals the sum of P of X sub i, times X sub i, from i equals one to n.</td></tr>
+<tr><td>Variance</td><td>σ²(X) = Σ P(Xᵢ) [Xᵢ − E(X)]²</td><td>Sigma squared of X equals the sum of P of X sub i, times X sub i minus E of X, all squared.</td></tr>
+<tr><td>Standard deviation</td><td>σ(X) = √σ²(X)</td><td>Sigma of X equals the positive square root of the variance.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: expected value ถ่วงด้วย “ความน่าจะเป็น” ไม่ใช่ค่าเฉลี่ยธรรมดา และเป็นการมองไปข้างหน้า ต่างจาก sample mean ที่มาจากข้อมูลในอดีต</li>
+<li>กับดักข้อสอบ: คำนวณ variance ด้วยส่วนเบี่ยงเบนจาก E(X) แล้ว “คูณความน่าจะเป็น” ไม่หารด้วย n หรือ n − 1 (นี่คือ variance ของการแจกแจง ไม่ใช่ sample variance)</li>
+<li>ความเสี่ยงที่ตัดเลข: อย่าลืมถอดรากเมื่อโจทย์ถาม standard deviation (variance 96.19 → SD 9.81)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>random variable</td><td>ตัวแปรสุ่ม</td></tr>
+<tr><td>expected value</td><td>ค่าคาดหวัง</td></tr>
+<tr><td>probability-weighted average</td><td>ค่าเฉลี่ยถ่วงด้วยความน่าจะเป็น</td></tr>
+<tr><td>outcome</td><td>ผลลัพธ์ที่เป็นไปได้</td></tr>
+<tr><td>population mean</td><td>ค่าเฉลี่ยประชากร</td></tr>
+<tr><td>sample mean</td><td>ค่าเฉลี่ยของตัวอย่าง</td></tr>
+<tr><td>squared deviation</td><td>ส่วนเบี่ยงเบนยกกำลังสอง</td></tr>
+<tr><td>to conserve space</td><td>เพื่อประหยัดพื้นที่</td></tr>
+</table></div>
+
+<p><a href="lm3-l8.html">← LM3-L8</a> <a href="lm4-l2.html">LM4-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

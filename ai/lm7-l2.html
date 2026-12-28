@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM7-L2 Simple Random, Stratified, Cluster, Convenience &amp; Judgmental Sampling</title>
+<meta name="description" content="วิธีการสุ่มตัวอย่าง 5 แบบ และการเลือกใช้">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l2.html">
+<link rel="alternate" type="text/markdown" href="lm7-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM7 Estimation and Inference · <a href="lm7-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM7-L2 · Simple Random, Stratified, Cluster, Convenience &amp; Judgmental Sampling</h1>
+<p class="m">วิธีการสุ่มตัวอย่าง 5 แบบ และการเลือกใช้</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบ simple random, stratified random, cluster, convenience และ judgmental sampling</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ทุกสมาชิกมีโอกาสถูกเลือกเท่ากัน เช่น ใช้ตัวสร้างเลขสุ่ม ได้ตัวอย่างเป็นตัวแทน แต่ต้องมีรายชื่อประชากรครบ</li>
+<li>เช่น เลือกทุกบริษัทลำดับที่ 5 จากรายชื่อของ data vendor (k = 5) ง่าย แต่ถ้ารายการเรียงเป็นรูปแบบเฉพาะอาจเกิดอคติ</li>
+<li>แบ่งประชากรตามเกณฑ์ (เช่น ภูมิภาค ขนาด) แล้วสุ่มจากแต่ละ stratum ตามสัดส่วนของ stratum นั้นในประชากร แล้วรวมเป็นตัวอย่างเดียว ลด sampling error เมื่อเทียบกับ simple random</li>
+<li>จำนวน strata = 3 × 10 × 2 = 60 → ต้องมีอย่างน้อย 1 หลักทรัพย์ต่อ stratum จึงต้องมีอย่างน้อย 60 ตัวในพอร์ต · ถ้ากรองต่อด้วยสภาพคล่อง ตัวอย่างไม่เป็น random อย่างสมบูรณ์</li>
+<li>แต่ละ cluster ควรเป็นภาพย่อของประชากร (เช่น แยกตามรัฐหรือภูมิศาสตร์) · one-stage: ใช้ทุกสมาชิกของ cluster ที่ถูกเลือก · two-stage: สุ่มบางสมาชิกใน cluster ที่เลือก</li>
+<li>stratified: ทุก stratum ถูกรวม แล้วสุ่มสมาชิกในแต่ละ stratum · cluster: สุ่มเลือก “บาง cluster” แล้วใช้ทั้ง cluster (หรือสุ่มภายใน) cluster จึงถูกกว่าแต่แม่นยำน้อยกว่า</li>
+<li>เร็วและถูก เหมาะการศึกษานำร่อง แต่ความแม่นยำจำกัดและเสี่ยงไม่เป็นตัวแทน</li>
+<li>ผู้วิจัยเลือกเองตามความเชี่ยวชาญ (เช่น ผู้ตรวจสอบบัญชีเลือกรายการที่เสี่ยง) ใช้เมื่อความเชี่ยวชาญสำคัญ แต่อาจมีอคติของผู้เลือก</li>
+<li>mean absolute error ลดลงเร็วเมื่อเพิ่มขนาดตัวอย่าง และ stratified มี error น้อยกว่า simple random ในตัวอย่างเล็ก · หลังจุดหนึ่ง (เช่น 200 → 400) ประโยชน์ที่ได้เพิ่มน้อยมาก</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Number of strata</td><td>Strata = Π (categories per criterion)</td><td>The number of strata equals the product of the number of categories in each classification.</td></tr>
+<tr><td>Proportional allocation</td><td>nₕ = n × (Nₕ / N)</td><td>The sample size in stratum h equals n times the stratum's share of the population.</td></tr>
+<tr><td>Systematic interval</td><td>k = N / n</td><td>The interval k equals the population size divided by the sample size.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: stratified รวม “ทุก stratum” ส่วน cluster เลือก “บาง cluster”</li>
+<li>กับดักข้อสอบ: strata = ผลคูณของจำนวนหมวดในแต่ละเกณฑ์ (3 × 10 × 2 = 60 ไม่ใช่ 15)</li>
+<li>กับดักข้อสอบ: เลือกด้วยเกณฑ์สภาพคล่องทำให้ตัวอย่าง “ไม่ใช่ random” อย่างสมบูรณ์</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>simple random sampling</td><td>การสุ่มตัวอย่างอย่างง่าย</td></tr>
+<tr><td>systematic sampling</td><td>การสุ่มตัวอย่างอย่างเป็นระบบ (ทุก k ตัว)</td></tr>
+<tr><td>stratified random sampling</td><td>การสุ่มแบบแบ่งชั้นภูมิ</td></tr>
+<tr><td>stratum / strata</td><td>ชั้นภูมิ</td></tr>
+<tr><td>cluster sampling</td><td>การสุ่มแบบกลุ่ม</td></tr>
+<tr><td>convenience sampling</td><td>การสุ่มแบบสะดวก</td></tr>
+<tr><td>judgmental sampling</td><td>การสุ่มแบบใช้วิจารณญาณ</td></tr>
+<tr><td>proportional</td><td>ตามสัดส่วน</td></tr>
+</table></div>
+
+<p><a href="lm7-l1.html">← LM7-L1</a> <a href="lm7-l3.html">LM7-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

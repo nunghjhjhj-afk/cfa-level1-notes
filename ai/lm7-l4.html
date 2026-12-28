@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM7-L4 Resampling: Bootstrap &amp; Jackknife</title>
+<meta name="description" content="การสุ่มซ้ำ: bootstrap, standard error จาก resample และ jackknife">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l4.html">
+<link rel="alternate" type="text/markdown" href="lm7-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM7 Estimation and Inference · <a href="lm7-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM7-L4 · Resampling: Bootstrap &amp; Jackknife</h1>
+<p class="m">การสุ่มซ้ำ: bootstrap, standard error จาก resample และ jackknife</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการใช้ resampling (bootstrap, jackknife) เพื่อประมาณการแจกแจงของสถิติ</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เมื่อไม่มีสูตร (เช่น SE ของ median) หรือสูตรซับซ้อน เราใช้การสุ่มซ้ำจากตัวอย่างเดิมเพื่อประมาณการแจกแจงของสถิติ</li>
+<li>ทำซ้ำ B ครั้ง แต่ละ resample มี n ค่า (บางค่าซ้ำ บางค่าหาย) แล้วคำนวณสถิติ θ̂_b จากทุก resample</li>
+<li>s = √{ [1/(B − 1)] Σ (θ̂_b − θ̄)² } โดย θ̄ คือค่าเฉลี่ยของ B ค่าประมาณ (นี่คือ Equation 4)</li>
+<li>SE = √(1.94143/999) = √0.0019434 = 0.04408 · mean ของ resample means = −0.01367</li>
+<li>mean ของ 200 resample means = 0.0261 · ผลรวมกำลังสองของส่วนต่าง = 0.835 → SE = √(0.835/199) = 0.0648</li>
+<li>สูตร s/√n ใช้ได้กับ “ค่าเฉลี่ย” เท่านั้น สำหรับ median ให้ใช้ bootstrap ซึ่งใช้ได้กับ estimator ที่ซับซ้อนและช่วยสร้าง confidence interval</li>
+<li>ตัวอย่างขนาด n → สร้าง n jackknife samples แต่ละชุดมี n − 1 ค่า (ตัดออกทีละค่า) ได้ผลเดียวกันทุกครั้ง (ไม่สุ่ม) และมักใช้ลด bias ของ estimator ตลอดจนหา SE และ CI</li>
+<li>jackknife ทำซ้ำ n ครั้งแน่นอน · bootstrap ต้องตัดสินใจเลือกจำนวน resample B เอง (เช่น 200 หรือ 1,000) และผลต่างกันในแต่ละรอบเพราะสุ่ม</li>
+<li>ไม่ต้องสมมติรูปการแจกแจงของประชากร ใช้ในการเงิน เช่น historical simulation ในการจัดสรรสินทรัพย์ และการเทียบผลงานกับ benchmark</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Bootstrap standard error</td><td>s_θ̂ = √{ [1/(B − 1)] Σ (θ̂_b − θ̄)² }</td><td>The standard error equals the square root of the sum of squared deviations of the B estimates from their mean, divided by B minus one.</td></tr>
+<tr><td>Number of jackknife samples</td><td>n samples of size n − 1</td><td>A jackknife of a sample of size n has n samples of size n minus one.</td></tr>
+<tr><td>Bootstrap mean of means</td><td>θ̄ = (1/B) Σ θ̂_b</td><td>The mean of the resample estimates equals the sum divided by B.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ตัวหารของ SE แบบ bootstrap คือ B − 1 (199 เมื่อ B = 200) และต้องถอดรากท้ายสุด</li>
+<li>กับดักข้อสอบ: bootstrap ใส่คืน, jackknife ไม่ใส่คืน (ตัดออกทีละค่า)</li>
+<li>กับดักข้อสอบ: s/√n ใช้กับ x̄ เท่านั้น ไม่ใช่ median</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>resampling</td><td>การสุ่มซ้ำ</td></tr>
+<tr><td>bootstrap</td><td>บูตสแตรป</td></tr>
+<tr><td>jackknife</td><td>แจ็กไนฟ์ (ตัดออกทีละค่า)</td></tr>
+<tr><td>non-parametric</td><td>ไม่ระบุรูปการแจกแจง</td></tr>
+<tr><td>estimator</td><td>ตัวประมาณค่า</td></tr>
+<tr><td>bias</td><td>ความเอนเอียง</td></tr>
+<tr><td>confidence interval</td><td>ช่วงความเชื่อมั่น</td></tr>
+<tr><td>analytical formula</td><td>สูตรเชิงวิเคราะห์</td></tr>
+</table></div>
+
+<p><a href="lm7-l3.html">← LM7-L3</a> <a href="lm7-l5.html">LM7-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

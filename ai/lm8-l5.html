@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM8-L5 Testing the Equality of Two Variances: the F-Test</title>
+<meta name="description" content="การทดสอบความแปรปรวนสองกลุ่มด้วย F: Volatility and Regulation">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l5.html">
+<link rel="alternate" type="text/markdown" href="lm8-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM8 Hypothesis Testing · <a href="lm8-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM8-L5 · Testing the Equality of Two Variances: the F-Test</h1>
+<p class="m">การทดสอบความแปรปรวนสองกลุ่มด้วย F: Volatility and Regulation</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>สร้างและตีความการทดสอบความเท่ากันของความแปรปรวนสองกลุ่ม</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เช่นเปรียบเทียบกลุ่มหลักทรัพย์กับดัชนี/เกณฑ์ชี้วัด หรือเทียบความผันผวนต่างช่วงเวลา ใช้ F = อัตราส่วนของความแปรปรวนตัวอย่าง</li>
+<li>ความแปรปรวนของผลตอบแทน: ก่อน = 4.644, หลัง = 3.919 · ค่าเฉลี่ยรายสัปดาห์ 0.250% และ 0.110%</li>
+<li>F = 4.644/3.919 = 1.18500 · df = 417 และ 417 · ค่าวิกฤติสองหาง (2.5% แต่ละหาง) = 0.82512 และ 1.21194 · F อยู่ระหว่างสองค่า → fail to reject</li>
+<li>ค่าวิกฤติหางขวา 5% = F.INV(0.95, 417, 417) = 1.17502 · 1.18500 &gt; 1.17502 → reject (มีหลักฐานว่าความแปรปรวนก่อนการเปลี่ยนกฎสูงกว่าหลังเปลี่ยน) p ≈ 0.042</li>
+<li>สองหางใช้ 2.5% ต่อหาง ค่าวิกฤติขวา 1.21194 สูงกว่า 1.17502 ของหางเดียว จึงปฏิเสธได้ยากกว่า ต้องตั้งทิศของ Hₐ ก่อนดูข้อมูล</li>
+<li>H₀: σ²_before = σ²_after vs ≠ · F = 22.367/15.795 = 1.416 · df = (119, 119)</li>
+<li>1.416 อยู่ระหว่าง 0.6969 และ 1.4349 → fail to reject · กลับสูตรเป็น 15.796/22.367 = 0.706 ได้ข้อสรุปเดียวกัน</li>
+<li>p = 5.896% (&gt; 5%) → ไม่ปฏิเสธ — Excel: (1 − F.DIST(22.367/15.796, 119, 119, TRUE)) × 2 และเขียนคำนวณเดียวกันใน R/Python ได้</li>
+<li>F = อัตราส่วนของความแปรปรวนจึงต้องไม่เป็นลบ และเบ้ขวา (ไม่สมมาตร) ทำให้มีค่าวิกฤติซ้ายและขวาแตกต่างกัน</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>F-test of two variances</td><td>F = s₁² / s₂²,  df = (n₁ − 1, n₂ − 1)</td><td>F equals the first sample variance divided by the second sample variance.</td></tr>
+<tr><td>Two-tailed decision rule</td><td>Reject if F &lt; F_lower or F &gt; F_upper (α/2 in each tail)</td><td>Reject the null if F is below the lower critical value or above the upper critical value.</td></tr>
+<tr><td>Two-tailed p-value</td><td>p = 2 × (tail area beyond F)</td><td>The two-tailed p-value is twice the area in the tail beyond the calculated F.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: สองหางใช้ α/2 ต่อหาง; หางเดียวใช้ α ทั้งหมดในหางเดียว</li>
+<li>กับดักข้อสอบ: df ของ F เรียงตัวเศษก่อน (n₁ − 1, n₂ − 1)</li>
+<li>กับดักข้อสอบ: F ไม่เป็นลบและเบ้ขวา จึงมีค่าวิกฤติซ้ายและขวาไม่สมมาตร</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>volatility</td><td>ความผันผวน</td></tr>
+<tr><td>regulation change</td><td>การเปลี่ยนแปลงกฎระเบียบ</td></tr>
+<tr><td>ratio of variances</td><td>อัตราส่วนความแปรปรวน</td></tr>
+<tr><td>numerator degrees of freedom</td><td>องศาอิสระของตัวเศษ</td></tr>
+<tr><td>denominator degrees of freedom</td><td>องศาอิสระของตัวส่วน</td></tr>
+<tr><td>rejection point</td><td>จุดปฏิเสธ</td></tr>
+<tr><td>right-side</td><td>ด้านขวา</td></tr>
+<tr><td>disruption</td><td>การหยุดชะงัก (ของตลาด)</td></tr>
+</table></div>
+
+<p><a href="lm8-l4.html">← LM8-L4</a> <a href="lm8-l6.html">LM8-L6 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

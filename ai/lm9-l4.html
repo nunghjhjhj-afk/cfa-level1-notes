@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM9-L4 Tests of Independence Using Contingency Table Data</title>
+<meta name="description" content="ตาราง contingency และ chi-square test of independence: ค่าคาดหวัง สถิติ χ² และ standardized residual">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l4.html">
+<link rel="alternate" type="text/markdown" href="lm9-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM9 Parametric and Non-Parametric Tests of Independence · <a href="lm9-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM9-L4 · Tests of Independence Using Contingency Table Data</h1>
+<p class="m">ตาราง contingency และ chi-square test of independence: ค่าคาดหวัง สถิติ χ² และ standardized residual</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการทดสอบความเป็นอิสระโดยใช้ข้อมูลตาราง contingency</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ตัวอย่างหนังสือ: ETF 1,594 กองทุนจัดตามขนาด (small/medium/large) และประเภท (value/growth/blend) ซึ่งเป็นข้อมูลไม่ต่อเนื่อง จึงใช้ correlation ไม่ได้</li>
+<li>Exhibit 7: Value 50, 110, 343 (รวม 503) · Growth 42, 122, 202 (รวม 366) · Blend 56, 149, 520 (รวม 725) · คอลัมน์รวม 148, 381, 1,065 · ทั้งหมด 1,594</li>
+<li>m = จำนวนกลุ่มของตัวแปรแรก × จำนวนกลุ่มของตัวแปรที่สอง (3 × 3 = 9) O_ij คือความถี่ที่สังเกตได้ E_ij คือความถี่ที่คาดหวังเมื่อเป็นอิสระต่อกัน</li>
+<li>ตัวอย่าง small-cap value: 503 × 148 / 1,594 = 46.703 (Exhibit 8 Panel A เป็นตาราง E_ij ทั้ง 9 ช่อง)</li>
+<li>ที่ 5% ด้านเดียว ค่าวิกฤตคือ 9.4877 (Excel: CHISQ.INV(0.95,4) · R: qchisq(.95,4) · Python: chi2.ppf(.95,4))</li>
+<li>เพราะผลต่างถูกยกกำลังสอง χ² ไม่เป็นลบ ถ้า O = E ทุกช่อง χ² = 0 ยิ่งต่างมาก χ² ยิ่งสูง</li>
+<li>Panel B (Exhibit 8) แสดง (O−E)²/E ของแต่ละช่อง เช่น medium growth = 13.620 และ large growth = 7.399</li>
+<li>ความกว้างของกล่องสะท้อนสัดส่วนขนาด ความสูงสะท้อนสัดส่วนประเภท สีเข้มหมายถึงมีมากกว่าคาด สีอ่อนหมายถึงน้อยกว่าคาด ผลคือ medium growth = +3.69 (มากกว่าคาด) large growth = −2.72 (น้อยกว่าคาด)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Chi-square test of independence (Eq. 4)</td><td>χ² = Σᵢ₌₁ᵐ (O_ij − E_ij)² / E_ij</td><td>Chi-square equals the sum of observed minus expected, squared, over expected.</td></tr>
+<tr><td>Expected frequency (Eq. 5)</td><td>E_ij = (Total row i × Total column j) / Overall total</td><td>E i j equals the row total times the column total, divided by the overall total.</td></tr>
+<tr><td>Degrees of freedom</td><td>df = (r − 1)(c − 1)</td><td>Degrees of freedom equal r minus one times c minus one.</td></tr>
+<tr><td>Standardized (Pearson) residual (Eq. 6)</td><td>(O_ij − E_ij) / √E_ij</td><td>The standardized residual equals observed minus expected, over the square root of expected.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: E_ij = แถว × คอลัมน์ ÷ ทั้งหมด (ไม่ใช่ค่าที่สังเกตได้) และ df = (r − 1)(c − 1)</li>
+<li>กับดักข้อสอบ: χ² test of independence ปฏิเสธด้านขวาเท่านั้น ไม่มีเขตปฏิเสธด้านซ้าย</li>
+<li>กับดักข้อสอบ: standardized residual บอกทิศทาง (มากกว่า/น้อยกว่าที่คาด) ส่วน χ² รวมบอกว่าไม่เป็นอิสระโดยรวม</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>contingency table</td><td>ตาราง contingency</td></tr>
+<tr><td>two-way table</td><td>ตารางสองทาง</td></tr>
+<tr><td>frequency table</td><td>ตารางความถี่</td></tr>
+<tr><td>observed frequency</td><td>ความถี่ที่สังเกตได้</td></tr>
+<tr><td>expected frequency</td><td>ความถี่ที่คาดหวัง</td></tr>
+<tr><td>chi-square distribution</td><td>การแจกแจงไคสแควร์</td></tr>
+<tr><td>rejection region</td><td>เขตปฏิเสธ</td></tr>
+<tr><td>standardized residual</td><td>ส่วนเหลือมาตรฐาน</td></tr>
+</table></div>
+
+<p><a href="lm9-l3.html">← LM9-L3</a> <a href="lm9-l5.html">LM9-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

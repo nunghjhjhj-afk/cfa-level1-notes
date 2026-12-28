@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM8-L4 Differences Between Means: Independent and Paired Samples</title>
+<meta name="description" content="ผลต่างของค่าเฉลี่ย: ตัวอย่างอิสระ (pooled) และตัวอย่างจับคู่ (paired)">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l4.html">
+<link rel="alternate" type="text/markdown" href="lm8-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM8 Hypothesis Testing · <a href="lm8-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM8-L4 · Differences Between Means: Independent and Paired Samples</h1>
+<p class="m">ผลต่างของค่าเฉลี่ย: ตัวอย่างอิสระ (pooled) และตัวอย่างจับคู่ (paired)</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>สร้างและตีความการทดสอบผลต่างค่าเฉลี่ยทั้งแบบอิสระและแบบจับคู่</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ใช้เมื่อประชากรประมาณปกติและตัวอย่างอิสระต่อกัน หนังสือเน้นกรณีสมมติความแปรปรวนเท่ากัน จึงรวม (pool) ข้อมูลสองตัวอย่างประมาณความแปรปรวนร่วม · H₀: μ₁ − μ₂ = 0 vs Hₐ: μ₁ − μ₂ ≠ 0</li>
+<li>s_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2) · t = [(x̄₁−x̄₂) − (μ₁−μ₂)] / √(s_p²/n₁ + s_p²/n₂) · df = n₁ + n₂ − 2</li>
+<li>df = 445 + 859 − 2 = 1,302 · ค่าวิกฤติ ±1.962 (T.INV(0.025/0.975, 1302)) · s_p² = 0.1330 · t = 0.0064/0.0213 = 0.3009</li>
+<li>หลักฐานไม่พอว่าผลตอบแทนเฉลี่ยรายวันของสองช่วงเวลาต่างกัน (ช่วงเวลายาวไม่เท่ากันและไม่มีการจับคู่รายวัน)</li>
+<li>จับคู่ข้อมูลหน่วยเดียวกัน แล้วทดสอบค่าเฉลี่ยของผลต่าง d̄ · t = (d̄ − μ_d0)/s_d̄, df = n − 1 · วิธี paired มี power สูงกว่า เพราะใช้ส่วนร่วม (เช่นช่วงเวลาเดียวกัน) ตัดความผันแปรระหว่างตัวอย่างที่ไม่เกี่ยวกับสิ่งที่ทดสอบ</li>
+<li>s_d̄ = 0.3622/√1,304 = 0.01003 · df = 1,303 · ค่าวิกฤติ ±1.962 · t = −0.0021/0.01003 = −0.20937 → fail to reject (ค่าเฉลี่ยของผลต่างไม่ต่างจากศูนย์)</li>
+<li>t(A) = 0.05/(0.10/√10) = 1.58114, df 9, ±2.262 → fail to reject · t(B) = 0.02/(0.09/√15) = 0.86066, df 14, ±2.145 → fail to reject</li>
+<li>ผู้วิเคราะห์ครอบคลุมต่างอุตสาหกรรม จึงสมมติตัวอย่างอิสระและความแปรปรวนเท่ากัน · df = 10 + 15 − 2 = 23 · วิกฤติหางเดียว 1.714 · s_p² = 0.0088435 · t = 0.03/0.0383916 = 0.78142 &lt; 1.714 → fail to reject</li>
+<li>t = 0.4893 ภายใน ±1.984 → fail to reject (H₀ ไม่ถูกปฏิเสธ) การสรุปว่า “ยืนยัน Hₐ” ผิด เพราะการไม่ปฏิเสธไม่ได้พิสูจน์ H₀ แต่ก็ไม่ได้ยืนยัน Hₐ</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Pooled variance</td><td>s_p² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁+n₂−2)</td><td>The pooled variance equals n one minus one times s one squared, plus n two minus one times s two squared, over n one plus n two minus two.</td></tr>
+<tr><td>t-test for the difference in means</td><td>t = (x̄₁ − x̄₂ − (μ₁ − μ₂)) / √(s_p²/n₁ + s_p²/n₂),  df = n₁ + n₂ − 2</td><td>T equals the difference in sample means minus the hypothesized difference, over the square root of the pooled variance over n one plus the pooled variance over n two.</td></tr>
+<tr><td>t-test for the mean of differences</td><td>t = (d̄ − μ_d0)/s_d̄,  s_d̄ = s_d/√n,  df = n − 1</td><td>T equals the mean difference minus the hypothesized difference, over the standard deviation of differences divided by the square root of n.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ข้อมูลหน่วยเดียวกันสองครั้ง = paired (df = n − 1) ไม่ใช่ pooled (df = n₁ + n₂ − 2)</li>
+<li>กับดักข้อสอบ: ผล fail to reject ≠ ยืนยัน Hₐ หรือพิสูจน์ H₀</li>
+<li>กับดักข้อสอบ: pooled variance ถ่วงด้วย (n − 1) ไม่ใช่เฉลี่ยธรรมดา</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>independent samples</td><td>ตัวอย่างอิสระ</td></tr>
+<tr><td>dependent samples</td><td>ตัวอย่างไม่อิสระ</td></tr>
+<tr><td>pooled estimate</td><td>ค่าประมาณรวม</td></tr>
+<tr><td>paired comparisons test</td><td>การทดสอบแบบจับคู่</td></tr>
+<tr><td>mean of the differences</td><td>ค่าเฉลี่ยของผลต่าง</td></tr>
+<tr><td>forecast error</td><td>ความคลาดเคลื่อนของการพยากรณ์</td></tr>
+<tr><td>zero-mean test</td><td>การทดสอบค่าเฉลี่ยเป็นศูนย์</td></tr>
+<tr><td>more powerful</td><td>มี power สูงกว่า</td></tr>
+</table></div>
+
+<p><a href="lm8-l3.html">← LM8-L3</a> <a href="lm8-l5.html">LM8-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

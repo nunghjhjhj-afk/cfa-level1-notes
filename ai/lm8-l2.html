@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM8-L2 Level of Significance, Errors, Power and the Decision Rule</title>
+<meta name="description" content="ระดับนัยสำคัญ Type I/II กำลังการทดสอบ ค่าวิกฤติ และ p-value">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l2.html">
+<link rel="alternate" type="text/markdown" href="lm8-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM8 Hypothesis Testing · <a href="lm8-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM8-L2 · Level of Significance, Errors, Power and the Decision Rule</h1>
+<p class="m">ระดับนัยสำคัญ Type I/II กำลังการทดสอบ ค่าวิกฤติ และ p-value</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายนัยสำคัญ Type I/II กำลังการทดสอบ และตั้งกฎตัดสินใจด้วยค่าวิกฤติและ p-value</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ระดับ (มาตรฐานการพิสูจน์) ขึ้นกับลักษณะของสมมติฐานและความร้ายแรงของความผิดพลาด</li>
+<li>ไม่ปฏิเสธ H₀ ที่จริง = ถูก · ไม่ปฏิเสธ H₀ ที่เท็จ = Type II (false negative) · ปฏิเสธ H₀ ที่จริง = Type I (false positive) · ปฏิเสธ H₀ ที่เท็จ = ถูก</li>
+<li>เช่น α = 5% หมายถึงมีโอกาส 5% ที่จะปฏิเสธ H₀ ที่จริง และตรงกับระดับความเชื่อมั่น 95% (1 − α)</li>
+<li>ถ้าลด α (เช่น จาก 5% เป็น 1%) จะปฏิเสธ H₀ ได้ยากขึ้น จึงเพิ่ม β (Type II) — เลือกยอมรับความเสี่ยงชนิดใดขึ้นกับต้นทุนของความผิดพลาด และวิธีเดียวที่ลดทั้งสองอย่างพร้อมกันคือเพิ่มขนาดตัวอย่าง n</li>
+<li>β = ความน่าจะเป็นของ Type II error · Exhibit 4: Fail to reject: H₀ จริง 1 − α, H₀ เท็จ β · Reject: H₀ จริง α, H₀ เท็จ 1 − β</li>
+<li>ค่าวิกฤติขึ้นกับระดับนัยสำคัญและการแจกแจงของสถิติ ถ้าสถิติ “สุดโต่งกว่า” ค่าวิกฤติ → ปฏิเสธ H₀ และเรียกว่า statistically significant ไม่งั้น fail to reject</li>
+<li>คือพื้นที่ในการแจกแจงนอกค่าสถิติที่คำนวณ · ถ้า p-value &lt; α → reject · เทียบเท่ากับการเทียบสถิติกับค่าวิกฤติ</li>
+<li>two-tailed: 2.5% ในแต่ละหาง = ±2.042 · one-tailed: 5% ในหางเดียว = 1.697 (ค่าสัมบูรณ์ของ one-tailed เล็กกว่าเสมอ) และ one-tailed สะท้อนความเชื่อของนักวิจัยชัดกว่า</li>
+<li>(A) t = 2.05 เทียบ ±1.984 → reject · (B) t = 2.35 เทียบ +1.679 → reject · (C) p = 4.6352% &lt; 5% → reject · (D) p = 3% &gt; 2% → fail to reject</li>
+<li>t = (30 − 24)/(10/√6) = 1.4697 · df = 5 · ค่าวิกฤติ 2.015 → 1.4697 &lt; 2.015 → fail to reject (หลักฐานไม่พอว่ากำไรเฉลี่ยเกิน USD24 ล้าน) ส่วนข้อ 2: ตั้ง α ต่ำลง → Type I ลด, Type II เพิ่ม</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Level of significance and confidence level</td><td>α = P(Type I error),  confidence level = 1 − α</td><td>Alpha is the probability of a Type I error, and the confidence level is one minus alpha.</td></tr>
+<tr><td>Power of a test</td><td>Power = 1 − β</td><td>Power equals one minus beta, where beta is the probability of a Type II error.</td></tr>
+<tr><td>p-value rule</td><td>Reject H₀ if p-value &lt; α</td><td>Reject the null if the p-value is less than alpha.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: α = P(Type I) ส่วน power = 1 − β (P(Type II) = β)</li>
+<li>กับดักข้อสอบ: ค่าวิกฤติ one-tailed (1.697) เล็กกว่า two-tailed (2.042) ที่ α เดียวกัน</li>
+<li>กับดักข้อสอบ: ลด α → Type I ลด แต่ Type II เพิ่ม (ไม่ใช่ทั้งคู่ลด)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>Type I error</td><td>ความผิดพลาดแบบที่ 1 (false positive)</td></tr>
+<tr><td>Type II error</td><td>ความผิดพลาดแบบที่ 2 (false negative)</td></tr>
+<tr><td>level of significance</td><td>ระดับนัยสำคัญ</td></tr>
+<tr><td>confidence level</td><td>ระดับความเชื่อมั่น</td></tr>
+<tr><td>power of a test</td><td>กำลังของการทดสอบ</td></tr>
+<tr><td>critical value</td><td>ค่าวิกฤติ</td></tr>
+<tr><td>statistically significant</td><td>มีนัยสำคัญทางสถิติ</td></tr>
+<tr><td>trade-off</td><td>การได้อย่างเสียอย่าง</td></tr>
+</table></div>
+
+<p><a href="lm8-l1.html">← LM8-L1</a> <a href="lm8-l3.html">LM8-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM2-L2 Coupon Bonds and Yield to Maturity</title>
+<meta name="description" content="พันธบัตรจ่ายดอกเบี้ย และ YTM">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l2.html">
+<link rel="alternate" type="text/markdown" href="lm2-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM2 Time Value of Money in Finance · <a href="lm2-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM2-L2 · Coupon Bonds and Yield to Maturity</h1>
+<p class="m">พันธบัตรจ่ายดอกเบี้ย และ YTM</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความ PV ของตราสารหนี้และตราสารทุน (ช่วงนี้เน้นพันธบัตรที่จ่ายดอกเบี้ย)</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>กระแสเงินสด: คูปอง PMT ทุกงวด และ FV ในงวดสุดท้าย จึงมีเงินเข้ามาหลายก้อน</li>
+<li>PV = PMT/(1 + r) + PMT/(1 + r)² + … + (PMT + FV)/(1 + r)^N คิดลดทุกก้อนด้วยอัตราเดียวกัน คือ YTM และใน Excel ใช้ PV(rate, nper, PMT, FV)</li>
+<li>Example 2: พันธบัตรกรีซ 7 ปี คูปอง 2% ต่อปี ออกเมื่อ YTM 2% จึงขายที่ EUR100 ต่อเงินต้น 100 ก้อนสุดท้ายคือ 102 มี PV = 102/(1.02)^7 = EUR88.80</li>
+<li>ผ่านไป 2 ปี เงินเฟ้อยูโรโซนพุ่ง ราคาตกเป็น EUR93.091 ใช้ RATE(5, 2, −93.091, 100) ได้ YTM = 3.532% ผู้ถือคูปองตายตัวขาดทุนจากราคา เมื่อตลาดต้องการผลตอบแทนสูงขึ้น</li>
+<li>พันธบัตรอินเดีย 20 ปี คูปอง 6.70% จ่ายครึ่งปี: PMT = 3.35 ต่องวด r = 3.35% ต่องวด N = 40 ได้ราคา 100 ตอนออก เพราะคูปองเท่ากับ YTM</li>
+<li>r ต่องวด = 3.85% N = 40 PMT = 3.35 → PV(0.0385, 40, 3.35, 100) = INR89.88 พันธบัตรจ่ายคูปองก็ตอบสนองต่อดอกเบี้ยแบบสวนทางเช่นกัน</li>
+<li>ถ้าคิดเงินต้นก้อนเดียวของตัวอย่าง 1 แบบครึ่งปี: 100/(1.0335)^40 = INR26.77 ต่ำกว่า 27.33 ที่คิดรายปี เพราะ 1/(1 + r)^t &gt; 1/(1 + r/2)^2t เมื่อ r &gt; 0</li>
+<li>พันธบัตรที่ราคาสูงกว่า par จะค่อยๆ ลดลงจนเท่ากับ FV ตอนครบกำหนด (amortize) ส่วนพันธบัตรส่วนลดจะเพิ่มขึ้น (accrete)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Coupon bond price (6)</td><td>PV = Σ PMT/(1+r)^t + FV/(1+r)^N</td><td>P V equals the sum of each payment divided by one plus r to the power t, plus F V divided by one plus r to the power N.</td></tr>
+<tr><td>Periodic coupon</td><td>PMT = (coupon rate × FV) / m</td><td>P M T equals the coupon rate times F V, divided by m, the number of payments per year.</td></tr>
+<tr><td>Periodic rate and periods</td><td>r = YTM / m ; N = m × years</td><td>r equals the YTM divided by m, and N equals m times the number of years.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>พันธบัตรจ่ายครึ่งปี: หาร YTM และคูปองด้วย 2 และคูณจำนวนปีด้วย 2 ข้อผิดที่พบบ่อยคือใช้ r รายปีกับ N ครึ่งปี (หรือกลับกัน)</li>
+<li>ข้อผิดพลาดที่ข้อสอบชอบ: ใช้อัตราคูปองเป็นอัตราคิดลด ต้องใช้ YTM เสมอ คูปองใช้คำนวณ PMT เท่านั้น</li>
+<li>Premium bond ราคาลดลง (amortize) ส่วน discount bond ราคาเพิ่มขึ้น (accrete) เมื่อ YTM คงที่</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>coupon</td><td>ดอกเบี้ยพันธบัตรที่จ่ายเป็นงวด</td></tr>
+<tr><td>coupon rate</td><td>อัตราคูปอง</td></tr>
+<tr><td>par value</td><td>มูลค่าหน้าตั๋ว</td></tr>
+<tr><td>yield to maturity (YTM)</td><td>อัตราผลตอบแทนจนครบกำหนด</td></tr>
+<tr><td>premium bond</td><td>พันธบัตรที่ราคาสูงกว่า par</td></tr>
+<tr><td>capital loss</td><td>ขาดทุนจากราคา</td></tr>
+<tr><td>issuance</td><td>การออกตราสาร</td></tr>
+<tr><td>semiannual</td><td>ราย 6 เดือน (ปีละ 2 ครั้ง)</td></tr>
+</table></div>
+
+<p><a href="lm2-l1.html">← LM2-L1</a> <a href="lm2-l3.html">LM2-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM7-L5 Sampling Issues in Practice &amp; Review</title>
+<meta name="description" content="ปัญหาการสุ่มในทางปฏิบัติ และโจทย์ทบทวน LM7">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l5.html">
+<link rel="alternate" type="text/markdown" href="lm7-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM7 Estimation and Inference · <a href="lm7-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM7-L5 · Sampling Issues in Practice &amp; Review</h1>
+<p class="m">ปัญหาการสุ่มในทางปฏิบัติ และโจทย์ทบทวน LM7</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ประยุกต์แนวคิด sampling และ estimation กับข้อมูลการลงทุน รวมถึงข้อควรระวังของข้อมูลการเงิน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ข้อมูลการเงินมีปัญหาเฉพาะและแผนการสุ่มมักมีอคติ (bias) อย่างน้อยหนึ่งแบบ จึงต้องตรวจก่อนสรุปผล</li>
+<li>ถ้ารวมข้อมูลที่มาจากสภาพแวดล้อมต่างกัน (เช่น กลยุทธ์เสี่ยงสูงปีแรก ต่ำปีสอง) แล้วคำนวณสถิติเดียว ผลที่ได้อาจบิดเบือน — ตัวอย่าง Sharpe ratio รายปี 0.22 และ 0.22 เทียบ benchmark 0.21 แต่เมื่อรวมสองปีอาจให้ภาพต่างออกไป</li>
+<li>data mining = ทดลองหลายแบบแล้วรายงานเฉพาะที่ได้ผล · survivorship = ใช้เฉพาะบริษัท/กองทุนที่รอด ทำให้ผลตอบแทนดูดีเกินจริง · look-ahead = ใช้ข้อมูลที่ยังไม่รู้ ณ เวลานั้น · time-period = ผลขึ้นกับช่วงเวลาที่เลือก</li>
+<li>σ รายวัน 0.021261 × √250 = 0.3362 ≈ 33.6% ต่อปี · mean รายวัน 0.022572 ปรับเป็นรายปีด้วยการคูณ 250 (E(r) ขยายตาม T)</li>
+<li>sample variance หารด้วย n − 1 · sample SD = √s² · ใช้ในการคำนวณ SE ด้วย s</li>
+<li>simple random = โอกาสเท่ากัน · systematic = ทุกตัวที่ k · stratified = สุ่มจากทุก stratum · cluster = สุ่มบาง cluster · convenience/judgmental = non-probability</li>
+<li>SE ของ x̄ = s/√n (สูตร) · SE ของ median หรือ estimator ซับซ้อน = bootstrap · ทั้งสองลดลงเมื่อ n มากขึ้น</li>
+<li>(1) ตัวอย่างเป็นตัวแทนไหม (2) ใช้วิธี probability หรือไม่ (3) n ใหญ่พอสำหรับ CLT ไหม (4) ใช้ SE ที่เหมาะกับสถิติ (5) ระวัง bias</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Annualize volatility</td><td>σ_annual = σ_daily √T</td><td>Annual volatility equals daily volatility times the square root of the number of days.</td></tr>
+<tr><td>Sample variance</td><td>s² = Σ (xᵢ − x̄)² / (n − 1)</td><td>S squared equals the sum of squared deviations, divided by n minus one.</td></tr>
+<tr><td>Standard error of the mean</td><td>SE = s / √n</td><td>The standard error equals s over the square root of n.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: n − 1 สำหรับ sample variance และถอดรากเมื่อถาม SD หรือ SE</li>
+<li>กับดักข้อสอบ: annualize σ ด้วย √T ไม่ใช่ T</li>
+<li>กับดักข้อสอบ: อคติ survivorship ทำให้ผลตอบแทนสูงเกินจริง ไม่ใช่ต่ำเกินจริง</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>bias</td><td>ความเอนเอียง</td></tr>
+<tr><td>survivorship bias</td><td>อคติจากการเลือกเฉพาะผู้รอด</td></tr>
+<tr><td>data mining</td><td>การขุดข้อมูลหาแบบที่ได้ผล</td></tr>
+<tr><td>look-ahead bias</td><td>อคติจากการใช้ข้อมูลล่วงหน้า</td></tr>
+<tr><td>volatility</td><td>ความผันผวน</td></tr>
+<tr><td>annualize</td><td>ปรับเป็นรายปี</td></tr>
+<tr><td>pooled</td><td>รวมกัน</td></tr>
+<tr><td>pitfall</td><td>ข้อควรระวัง</td></tr>
+</table></div>
+
+<p><a href="lm7-l4.html">← LM7-L4</a> <a href="lm8-l1.html">LM8-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

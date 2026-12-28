@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L8 Practice Problems: Putting It All Together</title>
+<meta name="description" content="โจทย์ฝึกของบท (ข้อ 1–38) และเฉลย: ทำนาย, indicator, R², t/F-test, ความไม่เอนเอียง, prediction interval และ log-lin">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l8.html">
+<link rel="alternate" type="text/markdown" href="lm10-l8.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l8.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L8 · Practice Problems: Putting It All Together</h1>
+<p class="m">โจทย์ฝึกของบท (ข้อ 1–38) และเฉลย: ทำนาย, indicator, R², t/F-test, ความไม่เอนเอียง, prediction interval และ log-lin</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ใช้เครื่องมือทั้งหมดของบท: ประมาณและตีความเส้น ประเมินความพอดีและผลการทดสอบ ทำนายและสร้างช่วงพยากรณ์ รวมถึงโมเดล log</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ทบทวน: ค่าพยากรณ์, ตีความ slope, residual = Y − Ŷ</li>
+<li>indicator = 0/1 · intercept = กลุ่มที่ X = 0 · slope = ผลต่างของค่าเฉลี่ย</li>
+<li>ความสัมพันธ์: r มีเครื่องหมายเดียวกับ slope</li>
+<li>t ของ intercept = 3.0275 และของ slope = −2.3014 เกินค่าวิกฤต ±1.967</li>
+<li>หนังสือเลือกตัวเลือก −0.3054 ใกล้สุดกับ −0.3055 (ปัดเศษ)</li>
+<li>และ R² = 9.33% ไม่ใช่ 30.54%</li>
+<li>Observation 1 ผิด (ระดับความเชื่อมั่นเปลี่ยนความกว้างผ่านค่าวิกฤต) Observation 2 ถูก (s_e สูง → s_f สูง)</li>
+<li>ใช้ t วิกฤต 1% สองด้าน ±2.728 (df = 34)</li>
+<li>อย่าลืม antilog (คำตอบ 3.2835% ไม่ใช่ 1.1889)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Correlation from R²</td><td>r = ±√R²  (sign of the slope)</td><td>r equals plus or minus the square root of R squared, with the sign of the slope.</td></tr>
+<tr><td>Covariance from the sums</td><td>Cov = Σ(Xᵢ − X̄)(Yᵢ − Ȳ) / (n − 1)</td><td>Covariance equals the cross-product sum divided by n minus one.</td></tr>
+<tr><td>F from t (simple regression)</td><td>F = t²  (slope)</td><td>F equals the t-statistic of the slope squared.</td></tr>
+<tr><td>Test of unbiasedness</td><td>H₀: b₀ = 0 and b₁ = 1</td><td>The forecasts are unbiased if the intercept is zero and the slope is one.</td></tr>
+<tr><td>99% prediction interval (Amtex)</td><td>0.0071 ± 2.728 × 0.0469</td><td>The interval equals the forecast plus or minus the critical t times the standard error of the forecast.</td></tr>
+<tr><td>Log-lin forecast</td><td>NPM = e^(0.5987 + 0.2951 × FATO)</td><td>NPM equals e to the power of the fitted log of NPM.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: 'Which is INCORRECT' ต้องกลับตรรกะ (เช่น Stellar ข้อ 17: ผิดเพราะ slope และ intercept มีนัยสำคัญทั้งคู่)</li>
+<li>กับดักข้อสอบ: ระวังตัวเลือกที่เป็นค่าระหว่างทาง (MSE แทน s_e, ln Y แทน Y, r แทน R²) · ตรวจ df = n − 2</li>
+<li>กับดักข้อสอบ: ข้อ 20 หนังสือปัดเป็น −0.3055 (ตัวเลือกคือ −0.3054) ข้อ 11 ตัวเลือกใกล้เคียง 4.207 ให้เลือกตามค่าที่คำนวณได้</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>unbiased</td><td>ไม่เอนเอียง</td></tr>
+<tr><td>consensus forecast</td><td>ประมาณการเฉลี่ยของตลาด</td></tr>
+<tr><td>association</td><td>ความสัมพันธ์ (ไม่ใช่เหตุผล)</td></tr>
+<tr><td>causation</td><td>ความเป็นเหตุเป็นผล</td></tr>
+<tr><td>short interest</td><td>ยอดขายชอร์ตค้างอยู่</td></tr>
+<tr><td>policy shift</td><td>การเปลี่ยนนโยบาย</td></tr>
+<tr><td>interview</td><td>สัมภาษณ์</td></tr>
+<tr><td>closest to</td><td>ใกล้เคียงที่สุดกับ</td></tr>
+</table></div>
+
+<p><a href="lm10-l7.html">← LM10-L7</a> <a href="lm11-l1.html">LM11-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

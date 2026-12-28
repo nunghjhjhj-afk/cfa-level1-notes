@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQ2-L2 Index Construction Decisions and Price Weighting</title>
+<meta name="description" content="การเลือก target market จำนวนหลักทรัพย์ กฎการคัดเลือก และวิธีถ่วงน้ำหนักแบบ price weighting (Exhibit 1–2: การแตกพาร์ divisor)">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l2.html">
+<link rel="alternate" type="text/markdown" href="eq2-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· EQ2 Security Market Indexes · <a href="eq2-l2.md">Markdown</a></span></header>
+<main>
+<h1>EQ2-L2 · Index Construction Decisions and Price Weighting</h1>
+<p class="m">การเลือก target market จำนวนหลักทรัพย์ กฎการคัดเลือก และวิธีถ่วงน้ำหนักแบบ price weighting (Exhibit 1–2: การแตกพาร์ divisor)</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายทางเลือกในการสร้างดัชนี เปรียบเทียบวิธีถ่วงน้ำหนัก และคำนวณมูลค่า/ผลตอบแทนดัชนี</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ขั้นแรก: target market (ข้อ 5 และ 11)</li>
+<li>ตัวอย่างชื่อดัชนีบอกจำนวนหุ้น</li>
+<li>เกณฑ์เชิงปริมาณ vs คณะกรรมการ</li>
+<li>4 วิธีหลัก</li>
+<li>สูตร (12) wᵢ = Pᵢ ÷ ΣPⱼ</li>
+<li>20.30 = 101.50 ÷ 5</li>
+<li>21.00 ÷ 20.30 − 1 = 3.45%</li>
+<li>divisor ไม่มีผลต่อ % ผลตอบแทน</li>
+<li>การแตกพาร์</li>
+<li>ตัวอย่าง 2-for-1</li>
+<li>ข้อดี/ข้อเสีย</li>
+<li>ข้อ 15</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Price weight</td><td>wᵢ = Pᵢ ÷ Σ Pⱼ</td><td>Each weight is its price divided by the sum of all prices.</td></tr>
+<tr><td>Price-weighted index value</td><td>Value = Σ Pᵢ ÷ Divisor  (Exhibit 1: 101.50 ÷ 5 = 20.30)</td><td>The index value is the sum of prices divided by the divisor.</td></tr>
+<tr><td>Divisor after a split</td><td>New divisor = new sum of prices ÷ index value before split  (77.50 ÷ 21.00 = 3.69)</td><td>The new divisor is the new sum of prices divided by the old index value.</td></tr>
+<tr><td>Price return (price-weighted)</td><td>(Σ P_end ÷ Σ P_begin) − 1  (Exhibit 1: 105 ÷ 101.5 − 1 = 3.45%)</td><td>The price return is the percentage change in the sum of prices.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: price weighting เท่านั้นที่ต้องปรับ divisor ตามการแตกพาร์ ส่วน market-cap weighting ไม่ต้อง</li>
+<li>กับดักข้อสอบ: ผลตอบแทน price return ของดัชนีถ่วงราคาคำนวณจากผลรวมราคา ไม่เกี่ยวกับ divisor</li>
+<li>กับดักข้อสอบ: target market มาก่อน weighting และกำหนด universe</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>target market</td><td>ตลาดเป้าหมายของดัชนี</td></tr>
+<tr><td>investment universe</td><td>กลุ่มหลักทรัพย์ที่เลือกได้</td></tr>
+<tr><td>selection committee</td><td>คณะกรรมการคัดเลือก</td></tr>
+<tr><td>price weighting</td><td>การถ่วงน้ำหนักด้วยราคา</td></tr>
+<tr><td>stock split</td><td>การแตกพาร์/แตกหุ้น</td></tr>
+<tr><td>arbitrary</td><td>โดยพลการ/ไม่มีเหตุผลรองรับ</td></tr>
+<tr><td>simplicity</td><td>ความเรียบง่าย</td></tr>
+<tr><td>weight</td><td>น้ำหนัก (สัดส่วน)</td></tr>
+</table></div>
+
+<p><a href="eq2-l1.html">← EQ2-L1</a> <a href="eq2-l3.html">EQ2-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

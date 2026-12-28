@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM4-L3 Conditional Expected Value &amp; Variance</title>
+<meta name="description" content="ค่าคาดหวังและความแปรปรวนแบบมีเงื่อนไข">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l3.html">
+<link rel="alternate" type="text/markdown" href="lm4-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM4 Probability Trees and Conditional Expectations · <a href="lm4-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM4-L3 · Conditional Expected Value &amp; Variance</h1>
+<p class="m">ค่าคาดหวังและความแปรปรวนแบบมีเงื่อนไข</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ใช้ conditional expected value ประเมินผลของข้อมูลใหม่ และใช้ total probability rule for expected value</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>E(X | S) = P(X₁|S)X₁ + P(X₂|S)X₂ + … + P(Xₙ|S)Xₙ ใช้ความน่าจะเป็นแบบมีเงื่อนไขเป็นน้ำหนัก</li>
+<li>E(X) = E(X|S₁)P(S₁) + E(X|S₂)P(S₂) + … + E(X|Sₙ)P(Sₙ) เมื่อ S₁…Sₙ ไม่ซ้อนกันและครบทุกกรณี ค่าคาดหวังแบบ unconditional คือค่าเฉลี่ยถ่วงน้ำหนักของค่าคาดหวังแบบ conditional</li>
+<li>ถ้าดอกเบี้ยลดลง: E(EPS | ลดลง) = 0.25(2.60) + 0.75(2.45) = USD2.4875 · ถ้าคงที่: E(EPS | คงที่) = 0.60(2.20) + 0.40(2.00) = USD2.12 · รวมแบบ unconditional: 2.4875(0.60) + 2.12(0.40) = USD2.34 ตรงกับ Example 1</li>
+<li>σ²(EPS | ลดลง) = 0.25(2.60 − 2.4875)² + 0.75(2.45 − 2.4875)² = 0.004219 · σ²(EPS | คงที่) = 0.60(2.20 − 2.12)² + 0.40(2.00 − 2.12)² = 0.0096 ใช้ประเมินความเสี่ยงในแต่ละสถานการณ์</li>
+<li>Y = 12.5 + 0.65X (ล้านดอลลาร์ ; X = จำนวนสาขา) ตัวคงที่ 12.5 = ต้นทุนคงที่ ส่วน 0.65 = ต้นทุนแปรผันต่อสาขา · 66 สาขา → 12.5 + 0.65(66) = USD55.4 ล้าน</li>
+<li>เติบโตสูง (0.80): 125 สาขา (0.50) → 93.75 ; 100 สาขา (0.50) → 77.50 → E = 85.625 · เติบโตต่ำ (0.20): 80 สาขา (0.85) → 64.50 ; 70 สาขา (0.15) → 58.00 → E = 63.525 · รวม 0.80(85.625) + 0.20(63.525) = USD81.205 ล้าน</li>
+<li>Scenario 1 (0.75): 0.90 ด้วย 0.45 และ 0.80 ด้วย 0.55 → E = USD0.845 · Scenario 2 (0.25): 0.50 ด้วย 0.85 และ 0.40 ด้วย 0.15 → E = USD0.485 · รวม 0.75(0.845) + 0.25(0.485) = USD0.755 ต่อ USD1 เงินต้น</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Conditional expected value</td><td>E(X | S) = Σ P(Xᵢ | S) Xᵢ</td><td>E of X given S equals the sum of P of X sub i given S, times X sub i.</td></tr>
+<tr><td>Total probability rule for expected value</td><td>E(X) = Σ E(X | Sᵢ) P(Sᵢ)</td><td>E of X equals the sum of E of X given S sub i, times P of S sub i.</td></tr>
+<tr><td>Conditional variance</td><td>σ²(X | S) = Σ P(Xᵢ | S) [Xᵢ − E(X | S)]²</td><td>Sigma squared of X given S equals the sum of P of X sub i given S, times X sub i minus E of X given S, all squared.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ค่าคาดหวังแบบ unconditional ต้องตรงกันไม่ว่าคำนวณจากการแจกแจงตรงๆ หรือจากต้นไม้ (BankCorp: 2.34 ทั้งสองทาง) ใช้เป็นตัวตรวจคำตอบ</li>
+<li>กับดักข้อสอบ: ในต้นไม้หลายชั้น อย่าคูณ conditional expected value กับความน่าจะเป็นร่วมซ้ำ (ให้ใช้ P(S) ของ scenario เท่านั้น)</li>
+<li>ตัวเลขจาก OCR: Part 3 หน้า 138 อ่านเป็น 93.79 ตัวเลขที่ถูกต้องคือ 12.5 + 0.65(125) = 93.75</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>conditional expected value</td><td>ค่าคาดหวังแบบมีเงื่อนไข</td></tr>
+<tr><td>conditional variance</td><td>ความแปรปรวนแบบมีเงื่อนไข</td></tr>
+<tr><td>scenario</td><td>สถานการณ์</td></tr>
+<tr><td>revise</td><td>ปรับ / แก้ไข</td></tr>
+<tr><td>fixed cost / variable cost</td><td>ต้นทุนคงที่ / ต้นทุนแปรผัน</td></tr>
+<tr><td>operating costs</td><td>ต้นทุนการดำเนินงาน</td></tr>
+<tr><td>recovery</td><td>การได้เงินคืน (จากหนี้ที่ผิดนัด)</td></tr>
+<tr><td>terminal box</td><td>กล่องปลายสุดของต้นไม้</td></tr>
+</table></div>
+
+<p><a href="lm4-l2.html">← LM4-L2</a> <a href="lm4-l4.html">LM4-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

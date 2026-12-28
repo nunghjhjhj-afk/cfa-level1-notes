@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM2-L5 Implied Return and Implied Growth</title>
+<meta name="description" content="ผลตอบแทนและอัตราเติบโตที่ซ่อนอยู่ในราคา">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l5.html">
+<link rel="alternate" type="text/markdown" href="lm2-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM2 Time Value of Money in Finance · <a href="lm2-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM2-L5 · Implied Return and Implied Growth</h1>
+<p class="m">ผลตอบแทนและอัตราเติบโตที่ซ่อนอยู่ในราคา</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความผลตอบแทนแฝงของตราสารหนี้ และผลตอบแทนที่ต้องการกับอัตราเติบโตแฝงของตราสารทุน เมื่อทราบ PV และกระแสเงินสด</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ในช่วงก่อนหน้าเราหา PV จาก r ตอนนี้กลับกัน: รู้ราคาและกระแสเงินสด หา r หรือ g ที่ตลาดสะท้อนอยู่ในราคา</li>
+<li>r = (FV/PV)^(1/t) − 1 (Eq 18) FV และ PV คือมูลค่าท้ายและต้นงวด และ t คือจำนวนปีที่ถือ</li>
+<li>ถือหกปีแล้วขายที่ 95.72 → r = (95.72/100.5)^(1/6) − 1 = −0.81% ต่ำกว่า YTM −0.05% ที่ได้ตอนออกขาย เพราะราคาตกจากเงินเฟ้อที่เพิ่มขึ้น</li>
+<li>(100/95.72)^(1/4) − 1 = 1.10% ผลตอบแทนสองช่วง (ผู้ซื้อคนแรกและคนที่สอง) รวมกันได้เท่ากับ YTM −0.05% ตลอดสิบปี</li>
+<li>Eq 19: PV = Σ PMT/(1 + r)^t + FV/(1 + r)^N ไม่มีสูตรปิด ต้องใช้เครื่องคิดเลขหรือ Excel (RATE, YIELD) YTM สมมติว่าถือจนครบกำหนดและนำคูปองไปลงทุนซ้ำที่ YTM เดียวกัน</li>
+<li>ซื้อพันธบัตรกรีซที่ 100 ขายหลังสองปีที่ 93.091 คูปอง 2 สองครั้งลงทุนซ้ำที่ 2%: FV = 2(1.02) + 2 + 93.091 = 97.13 → ผลตอบแทนปีละ (97.13/100)^(1/2) − 1 = −1.445%</li>
+<li>จาก PV = D₁/(r − g) จัดใหม่ได้ r = D₁/PV + g (Eq 21) คือ อัตราปันผล (dividend yield) บวกอัตราเติบโต ส่วน g = r − D₁/PV (Eq 22)</li>
+<li>D₁ = 1.76, g = 4% → r = 1.76/63 + 0.04 = 6.79% ถ้าสมมติ r = 7% จะได้ g = 0.07 − 1.76/63 = 4.21% r สูงขึ้นต้องการ g สูงขึ้นเพื่ออธิบายราคาเดิม</li>
+<li>หารสูตรโตคงที่ด้วย E₁: P/E = (D₁/E₁)/(r − g) = payout/(r − g) (Eq 24) P/E ล่วงหน้าสัมพันธ์ทางบวกกับ payout และ g และสัมพันธ์ทางลบกับ r</li>
+<li>payout 70%, g 4% → r = 6.50% ถ้า r = 6.50% → g = 4.00% ตลาดคาดว่า r สูงกว่า g อยู่ 2.50% (0.7/28)</li>
+<li>ดัชนี P/E 19 payout 60% r 8% → g = 4.84% (ส่วนต่าง r − g = 3.16%) ถ้านักวิเคราะห์เห็นว่า r = 9% g = 4.5% → P/E ที่เหมาะสม = 0.7/0.045 = 15.56 &lt; 28 → หุ้นแพง พิจารณาขายชอร์ต</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Discount bond implied return (18)</td><td>r = (FV/PV)^(1/t) − 1</td><td>r equals F V over P V, to the power one over t, minus one.</td></tr>
+<tr><td>Coupon bond YTM (19)</td><td>PV = Σ PMT/(1+r)^t + FV/(1+r)^N  (solve for r)</td><td>P V equals the sum of each coupon divided by one plus r to the power t, plus F V divided by one plus r to the power N; solve for r.</td></tr>
+<tr><td>Implied return on equity (21)</td><td>r = D₁/PV + g</td><td>r equals D one over P V, plus g.</td></tr>
+<tr><td>Implied growth on equity (22)</td><td>g = r − D₁/PV</td><td>g equals r minus D one over P V.</td></tr>
+<tr><td>Forward P/E (24)</td><td>P₀/E₁ = (D₁/E₁) / (r − g)</td><td>P over E equals the payout ratio divided by r minus g.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ใน Eq 18 FV คือราคาปลายงวด และ PV คือราคาต้นงวด และ t คือจำนวนปีที่ถือจริง ไม่ใช่อายุพันธบัตรทั้งหมด (ข้อสอบมักใส่เลขหลอก)</li>
+<li>r = D₁/PV + g ต้องใช้ปันผลปีหน้า D₁ ถ้าโจทย์ให้ D₀ ให้คูณ (1 + g) ก่อน</li>
+<li>ถ้า P/E ที่ตลาดเห็นสูงกว่า P/E จาก payout/(r − g) หุ้นแพง ถ้าต่ำกว่า หุ้นถูก ทิศของ g กลับกัน: g ที่แฝงสูงกว่าที่นักวิเคราะห์คาด → แพง</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>implied return</td><td>ผลตอบแทนที่แฝงอยู่ในราคา</td></tr>
+<tr><td>implied growth rate</td><td>อัตราเติบโตที่แฝงอยู่ในราคา</td></tr>
+<tr><td>dividend yield</td><td>อัตราปันผลต่อราคา</td></tr>
+<tr><td>payout ratio</td><td>สัดส่วนกำไรที่จ่ายเป็นปันผล</td></tr>
+<tr><td>price-to-earnings ratio</td><td>อัตราส่วนราคาต่อกำไร</td></tr>
+<tr><td>reinvestment</td><td>การนำเงินไปลงทุนซ้ำ</td></tr>
+<tr><td>overpriced / underpriced</td><td>ราคาแพงเกินไป / ถูกเกินไป</td></tr>
+<tr><td>iteration</td><td>การคำนวณวนซ้ำเพื่อหาคำตอบ</td></tr>
+</table></div>
+
+<p><a href="lm2-l4.html">← LM2-L4</a> <a href="lm2-l6.html">LM2-L6 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

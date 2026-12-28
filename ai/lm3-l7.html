@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L7 Choosing the Right Statistic</title>
+<meta name="description" content="สรุปทั้ง module: เลือกสถิติให้ตรงโจทย์ และตัวอย่าง Exhibit">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l7.html">
+<link rel="alternate" type="text/markdown" href="lm3-l7.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l7.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L7 · Choosing the Right Statistic</h1>
+<p class="m">สรุปทั้ง module: เลือกสถิติให้ตรงโจทย์ และตัวอย่าง Exhibit</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เลือกและตีความสถิติให้ตรงกับคำถามการลงทุน และอ่าน Exhibit ที่ใช้ชุดสถิติหลายตัวพร้อมกัน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Mean, median, mode บอกว่าข้อมูลกระจุกที่ไหน Quantile บอกตำแหน่ง Range/MAD/variance/SD/target semideviation/CV บอกความกระจายหรือความเสี่ยง Skewness บอกความไม่สมมาตร Kurtosis บอกน้ำหนักหาง</li>
+<li>Mean และ variance อาจอธิบายผลตอบแทนไม่พอ เพราะเมื่อยกกำลังสองแล้วไม่รู้ว่าค่าเบี่ยงเบนใหญ่เป็นบวกหรือลบ จึงต้องดู skewness และ kurtosis เพิ่ม</li>
+<li>การอ่าน Exhibit หลายสถิติพร้อมกัน: คำนวณ CV จาก SD/mean, ดูเครื่องหมาย skewness, เทียบ excess kurtosis กับ 0 (หน้า 116 ใช้รูปแบบนี้)</li>
+<li>สรุปย่อของหัวข้อ 5 (รายละเอียดอยู่ในช่วงที่ 8): correlation coefficient = covariance หารด้วยผลคูณ SD สองตัว; บวก = เคลื่อนไหวไปทางเดียวกัน, ลบ = สวนทาง; correlation ไม่ได้แปลว่า causation; ปัญหาที่พบคือ outlier และ spurious correlation</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>CV from an exhibit</td><td>CV = √variance / mean</td><td>CV equals the square root of the variance, divided by the mean.</td></tr>
+<tr><td>Excess kurtosis rule</td><td>K_E &gt; 0 fat-tailed · K_E = 0 normal · K_E &lt; 0 thin-tailed</td><td>Positive excess kurtosis means fat-tailed.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ดูรายละเอียดเรื่อง covariance, scatter plot, spurious correlation และ Anscombe ในช่วงที่ 8 (Correlation)</li>
+<li>กับดักข้อสอบ: โจทย์ Exhibit ถามคำศัพท์ + ตัวเลขพร้อมกัน เช่น “positively skewed” ต้องรู้ทั้งเครื่องหมาย และ “fat-tailed” ต้องเทียบ excess kurtosis กับ 0</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>asymmetric</td><td>ไม่สมมาตร</td></tr>
+<tr><td>probabilistic statement</td><td>ข้อความเชิงความน่าจะเป็น</td></tr>
+<tr><td>mean–variance model</td><td>แบบจำลอง mean–variance</td></tr>
+<tr><td>to describe / to characterize</td><td>อธิบายลักษณะ</td></tr>
+<tr><td>association vs causation</td><td>ความสัมพันธ์ vs เหตุและผล</td></tr>
+<tr><td>spurious correlation</td><td>สหสัมพันธ์ลวง</td></tr>
+<tr><td>to evaluate / to interpret</td><td>ประเมิน / ตีความ</td></tr>
+<tr><td>investment problem</td><td>โจทย์การลงทุน</td></tr>
+</table></div>
+
+<p><a href="lm3-l6.html">← LM3-L6</a> <a href="lm3-l8.html">LM3-L8 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

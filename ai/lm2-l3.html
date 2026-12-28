@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM2-L3 Annuity Loans and Perpetual Bonds</title>
+<meta name="description" content="สินเชื่อผ่อนเท่ากันทุกงวด และพันธบัตรไม่มีวันครบกำหนด">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l3.html">
+<link rel="alternate" type="text/markdown" href="lm2-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM2 Time Value of Money in Finance · <a href="lm2-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM2-L3 · Annuity Loans and Perpetual Bonds</h1>
+<p class="m">สินเชื่อผ่อนเท่ากันทุกงวด และพันธบัตรไม่มีวันครบกำหนด</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความ PV ของตราสารหนี้และตราสารทุน (ช่วงนี้เน้นเงินงวดเท่ากันและตราสารที่จ่ายตลอดไป)</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ไม่มีวันครบกำหนด ราคา PV = PMT/r (Eq 7) ซึ่งได้จากสูตรพันธบัตรเมื่อ N → ∞ บริษัทออกเพื่อให้เงินทุนคล้ายทุน และมักมีเงื่อนไขไถ่ถอนก่อนกำหนด</li>
+<li>คูปอง 3.30% ต่อปี จ่ายรายไตรมาส PMT = 3.30% × 100/4 = 0.825 ราคา 97.03 → r ต่อไตรมาส = 0.825/97.03 = 0.85% → YTM รายปี ≈ 3.40%</li>
+<li>เช่น สินเชื่อบ้านแบบผ่อนจนหมด (fully amortizing loan) ได้รับเงินเท่ากันทุกงวด A เป็นเงินงวด annuity ตลอดอายุ เงินต้นลดลงทุกงวดจนเหลือศูนย์ตอนงวดสุดท้าย</li>
+<li>A = r·PV/[1 − (1 + r)^(−t)] โดย r เป็นอัตราต่องวด และ t เป็นจำนวนงวดที่จ่าย</li>
+<li>กู้ 80% ของ USD1,000,000 = USD800,000 อัตรา 5.25% ต่อปี → r = 0.4375% ต่อเดือน t = 360 → A = USD4,417.63 ต่อเดือน</li>
+<li>เดือนที่ 1: ดอกเบี้ย 800,000 × 0.4375% = 3,500.00 เงินต้น 917.63 ยอดคงเหลือ 799,082.37 เดือนที่ 2: ดอกเบี้ย 3,495.99 เงินต้น 921.64</li>
+<li>ตารางผ่อนชำระ: ช่วงท้ายแทบทั้งงวดเป็นเงินต้น (เดือนที่ 360 ดอกเบี้ยเพียงไม่กี่ดอลลาร์) ยอดคงเหลือเป็น 0</li>
+<li>เมื่อหา YTM ของตราสารแบบเงินงวดเท่ากัน สมมติว่าทั้งดอกเบี้ยและเงินต้นที่ได้รับถูกนำไปลงทุนต่อที่ YTM เดียวกัน (ดูช่วงที่ 5)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Perpetual bond price (7)</td><td>PV = PMT / r</td><td>P V equals P M T divided by r.</td></tr>
+<tr><td>Level payment (8)</td><td>A = r · PV / [1 − (1 + r)^(−t)]</td><td>A equals r times P V, divided by one minus one plus r to the power minus t.</td></tr>
+<tr><td>Interest and principal in each payment</td><td>Interest = balance × r ; Principal = A − interest</td><td>Interest equals the opening balance times r, and principal equals A minus the interest.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ใช้ r ต่องวด (เช่น 5.25%/12) และ t เป็นจำนวนงวด (360) ข้อผิดที่พบบ่อย: ใช้ r รายปีกับ t รายเดือน หรือใช้ราคาทั้งหมดแทนเงินกู้ที่แท้จริง (ต้องใช้ 80% ของราคา)</li>
+<li>ดอกเบี้ยคิดจากยอดคงเหลือต้นงวด ไม่ใช่ยอดกู้เริ่มต้น เงินงวดคงที่ แต่ส่วนเงินต้นเพิ่มขึ้นทุกงวด</li>
+<li>ถ้าคูปองจ่ายรายไตรมาส ต้องแปลงเป็นรายปี (คูณ 4) ก่อนตอบ YTM รายปี และอย่าใช้ r ต่อไตรมาสโดยตรง</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>perpetuity</td><td>เงินงวดที่จ่ายตลอดไป</td></tr>
+<tr><td>perpetual bond</td><td>พันธบัตรไม่มีวันครบกำหนด</td></tr>
+<tr><td>annuity</td><td>เงินงวดที่เท่ากันในจำนวนงวดที่จำกัด</td></tr>
+<tr><td>mortgage</td><td>สินเชื่อจำนองที่อยู่อาศัย</td></tr>
+<tr><td>fully amortizing</td><td>ผ่อนชำระจนยอดเงินต้นหมด</td></tr>
+<tr><td>monthly payment</td><td>เงินงวดรายเดือน</td></tr>
+<tr><td>balance (outstanding principal)</td><td>ยอดเงินต้นคงเหลือ</td></tr>
+<tr><td>level payment</td><td>เงินงวดเท่ากัน</td></tr>
+</table></div>
+
+<p><a href="lm2-l2.html">← LM2-L2</a> <a href="lm2-l4.html">LM2-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM8-L6 Parametric Versus Nonparametric Tests and Practice Problems</title>
+<meta name="description" content="การทดสอบ parametric vs nonparametric และสรุปข้อสอบท้ายบท">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l6.html">
+<link rel="alternate" type="text/markdown" href="lm8-l6.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM8 Hypothesis Testing · <a href="lm8-l6.md">Markdown</a></span></header>
+<main>
+<h1>LM8-L6 · Parametric Versus Nonparametric Tests and Practice Problems</h1>
+<p class="m">การทดสอบ parametric vs nonparametric และสรุปข้อสอบท้ายบท</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบ parametric/nonparametric และอธิบายสถานการณ์ที่แต่ละแบบเหมาะสม</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ตัวอย่างพารามิเตอร์คือ mean และ variance ของการแจกแจงปกติ การทดสอบทั้งหมดที่ผ่านมา (t, z, χ², F) เป็น parametric</li>
+<li>ใช้ได้เมื่อสมมติฐานของ parametric ไม่เป็นจริง หรือสิ่งที่สนใจไม่ใช่พารามิเตอร์</li>
+<li>ค่าเฉลี่ยเดี่ยว (t/z) → Wilcoxon signed-rank test · ผลต่างค่าเฉลี่ย (t) → Mann–Whitney U test (Wilcoxon rank sum) · ผลต่างรายคู่ (t) → Wilcoxon signed-rank test หรือ sign test</li>
+<li>(1) ข้อมูลไม่เป็นไปตามสมมติการแจกแจง (2) มีค่าสุดโต่ง (outliers) (3) ข้อมูลเป็นอันดับ/ordinal (4) สมมติฐานไม่เกี่ยวกับพารามิเตอร์</li>
+<li>ต้องดูตารางพิเศษหาจุดปฏิเสธในตัวอย่างเล็ก และตีความ H₀ เป็นเรื่องของ rank หรือ sign; ตัวอย่าง: ทดสอบมัธยฐานแทนค่าเฉลี่ยเมื่อมี outlier</li>
+<li>runs test ใช้ทดสอบว่าลำดับเป็นแบบสุ่มหรือไม่ (เช่นทฤษฎี random walk ของราคาหุ้น) และมีวิธีทดสอบว่าตัวอย่างมาจากการแจกแจงใดหรือไม่</li>
+<li>เพื่อดูว่าข้อสรุปไวต่อสมมติฐานแค่ไหน แต่ถ้าสมมติของ parametric เป็นจริง ให้ใช้ parametric เพราะมี power สูงกว่า</li>
+<li>pooled estimator → ผลต่างค่าเฉลี่ยสองประชากรปกติ ความแปรปรวนไม่ทราบแต่เท่ากัน · ตัวอย่างไม่อิสระ → paired comparisons · variance เดียว → χ² · สองความแปรปรวน → F · ข้อมูลอันดับ → nonparametric</li>
+<li>ตัวอย่างเล็กและไม่ปกติ → ใช้ nonparametric เท่านั้น เช่น Mann–Whitney U test</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Parametric alternatives (means)</td><td>t-test / z-test</td><td>The parametric tests of means are the t-test and the z-test.</td></tr>
+<tr><td>Nonparametric alternatives</td><td>Wilcoxon signed-rank · Mann–Whitney U · Sign test</td><td>The nonparametric alternatives include the Wilcoxon signed-rank test, the Mann-Whitney U test, and the sign test.</td></tr>
+<tr><td>Power comparison</td><td>parametric power &gt; nonparametric power (when assumptions hold)</td><td>When the assumptions hold, the parametric test has more power.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ข้อมูลอันดับหรือตัวอย่างเล็กที่ไม่ปกติ → nonparametric เท่านั้น</li>
+<li>กับดักข้อสอบ: ถ้าสมมติของ parametric เป็นจริง ให้ใช้ parametric (power สูงกว่า)</li>
+<li>กับดักข้อสอบ: เตรียมจับคู่ Wilcoxon signed-rank (ค่าเฉลี่ยเดี่ยว/รายคู่) กับ Mann–Whitney U (สองกลุ่มอิสระ)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>parametric test</td><td>การทดสอบแบบพาราเมตริก</td></tr>
+<tr><td>nonparametric test</td><td>การทดสอบแบบนอนพาราเมตริก</td></tr>
+<tr><td>rank</td><td>อันดับ</td></tr>
+<tr><td>ordinal scale</td><td>มาตรวัดแบบอันดับ</td></tr>
+<tr><td>outlier</td><td>ค่าสุดโต่ง</td></tr>
+<tr><td>runs test</td><td>การทดสอบ runs (ความสุ่ม)</td></tr>
+<tr><td>random walk</td><td>การเดินแบบสุ่ม</td></tr>
+<tr><td>sign test</td><td>การทดสอบเครื่องหมาย</td></tr>
+</table></div>
+
+<p><a href="lm8-l5.html">← LM8-L5</a> <a href="lm9-l1.html">LM9-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

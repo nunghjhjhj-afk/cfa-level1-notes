@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L6 Kurtosis &amp; Fat Tails</title>
+<meta name="description" content="Kurtosis, excess kurtosis และการแจกแจงหางอ้วน">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l6.html">
+<link rel="alternate" type="text/markdown" href="lm3-l6.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l6.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L6 · Kurtosis &amp; Fat Tails</h1>
+<p class="m">Kurtosis, excess kurtosis และการแจกแจงหางอ้วน</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ตีความ kurtosis เพื่อประเมินโอกาสเกิดผลตอบแทนสุดโต่ง</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Kurtosis วัดน้ำหนักรวมของ “หาง” ทั้งสองข้างเทียบกับส่วนที่เหลือ: fatter than normal = leptokurtic (fat-tailed), thinner = platykurtic (thin-tailed), เทียบเท่า normal = mesokurtic</li>
+<li>Normal มี kurtosis = 3 ดังนั้น excess kurtosis = kurtosis − 3: normal = 0, fat-tailed &gt; 0, thin-tailed &lt; 0 โปรแกรมสถิติหลายตัวรายงาน excess kurtosis โดยเรียกสั้นๆ ว่า “kurtosis”</li>
+<li>Fat-tailed ที่ mean, SD และ skewness เท่ากับ normal จะมีค่าใกล้ mean มากกว่า มีค่าที่หางมากกว่า และมีค่าในช่วงระหว่างกลางกับหางน้อยกว่า</li>
+<li>ความเสี่ยงของแบบจำลอง: ผลตอบแทนหุ้นส่วนใหญ่เป็น fat-tailed ถ้าใช้แบบจำลองที่ไม่คิดเรื่องนี้ จะประเมินโอกาสเกิดผลดีมากหรือแย่มากต่ำเกินไป</li>
+<li>EAA index: excess kurtosis 3.7962 → fat-tailed | ปริมาณซื้อขายรายวันของหุ้น: skewness 2.1090 และ excess kurtosis 5.2151 | ตัวอย่างสุ่ม 252 หุ้น: skewness 0.704, excess kurtosis 0.503 → เบ้ขวาและหางอ้วน</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Sample excess kurtosis (9)</td><td>K_E ≈ [ (1/n) · Σ(Xᵢ − X̄)⁴ / s⁴ ] − 3</td><td>K sub E is approximately, one over n, times the sum of X sub i minus X-bar to the fourth power, divided by s to the fourth, all minus three.</td></tr>
+<tr><td>Excess kurtosis</td><td>K_E = kurtosis − 3</td><td>Excess kurtosis equals kurtosis minus three.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ระวังคำว่า “kurtosis” ในหนังสือ: บางที่คือ kurtosis จริง (normal = 3) บางที่คือ excess kurtosis (normal = 0) ดูตัวเลขแล้วเทียบกับ 3 หรือ 0 ให้ถูกกรณี</li>
+<li>กับดักข้อสอบ: Fat-tailed ≠ SD สูง: Exhibit 18 ใช้ mean, SD, skewness เท่ากับ normal แต่หางหนากว่า</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>kurtosis</td><td>เคอร์โทซิส (ความหนาของหาง)</td></tr>
+<tr><td>leptokurtic / fat-tailed</td><td>หางอ้วน</td></tr>
+<tr><td>platykurtic / thin-tailed</td><td>หางบาง</td></tr>
+<tr><td>mesokurtic</td><td>หางเท่าแบบปกติ</td></tr>
+<tr><td>excess kurtosis</td><td>kurtosis ส่วนเกิน (kurtosis − 3)</td></tr>
+<tr><td>deviation from the mean</td><td>ส่วนเบี่ยงเบนจากค่าเฉลี่ย</td></tr>
+<tr><td>to underestimate</td><td>ประเมินต่ำเกินไป</td></tr>
+<tr><td>tail region</td><td>บริเวณหาง</td></tr>
+</table></div>
+
+<p><a href="lm3-l5.html">← LM3-L5</a> <a href="lm3-l7.html">LM3-L7 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

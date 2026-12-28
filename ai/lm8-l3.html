@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM8-L3 Tests of a Single Mean and a Single Variance: Sendar Equity Fund</title>
+<meta name="description" content="การทดสอบค่าเฉลี่ยเดี่ยว (t) และความแปรปรวนเดี่ยว (χ²) ด้วยกองทุน Sendar">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l3.html">
+<link rel="alternate" type="text/markdown" href="lm8-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM8 Hypothesis Testing · <a href="lm8-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM8-L3 · Tests of a Single Mean and a Single Variance: Sendar Equity Fund</h1>
+<p class="m">การทดสอบค่าเฉลี่ยเดี่ยว (t) และความแปรปรวนเดี่ยว (χ²) ด้วยกองทุน Sendar</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>สร้างและตีความการทดสอบค่าเฉลี่ยเดี่ยวและความแปรปรวนเดี่ยว</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เมื่อไม่รู้ σ ของประชากร (เกือบทุกกรณี) ตัวอย่างเฉลี่ยแจกแจงแบบ t · ถ้ารู้ σ จะแจกแจงปกติ (z) หนังสือเน้น t-statistic</li>
+<li>H₀: μ = 1.1% versus Hₐ: μ ≠ 1.1% · t, df = 24 − 1 = 23 · α = 5% สองหาง</li>
+<li>ค่าวิกฤติหาได้จาก T.INV(0.025, 23) และ T.INV(0.975, 23) (หรือ t.ppf ใน Python)</li>
+<li>fail to reject H₀ — หลักฐานไม่พอว่าค่าเฉลี่ยรายเดือนต่างจาก 1.10%</li>
+<li>1.5 ± 2.069(3.6/√24) = 1.5 ± 1.5204 = (−0.0204, 3.0204) → 1.1% อยู่ในช่วง จึง fail to reject</li>
+<li>ใช้ χ² = (n − 1)s²/σ₀² ของประชากรเดียวที่ปกติ · σ₀² = 16 (เพราะ 4% = 0.04 → 0.0016 หรือ 16 ในหน่วย %²) df = 23</li>
+<li>ค่าวิกฤติทางซ้าย 5% df = 23 คือ 13.09051 (CHISQ.INV(0.05, 23))</li>
+<li>18.63 &gt; 13.09 → ไม่ตกใน rejection region ทางซ้าย → fail to reject (p ≈ 0.278) — ข้อควรระวัง: ในหนังสือฉบับที่ถ่ายมา บรรทัดสรุปเขียนว่า reject และกฎ “reject ถ้า χ² มากกว่า 13.09” ซึ่งขัดกับตรรกะของการทดสอบหางซ้าย ในข้อสอบให้ใช้กฎหางซ้ายที่ถูกต้อง</li>
+<li>χ² = 9 × 15²/400 = 5.0625 · หนังสือเขียน reject แต่ตามกฎหางซ้าย 5.06 &gt; 3.325 ต้องเป็น fail to reject (p = 0.171) — เป็นจุดผิดพลาดของหนังสืออีกแห่ง</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>t-test of a single mean</td><td>t = (x̄ − μ₀)/(s/√n),  df = n − 1</td><td>T equals x bar minus mu zero, over s divided by the square root of n.</td></tr>
+<tr><td>95% confidence interval for the mean</td><td>x̄ ± t(α/2) × s/√n</td><td>The interval equals x bar plus or minus the critical t times the standard error.</td></tr>
+<tr><td>Chi-square test of a single variance</td><td>χ² = (n − 1)s²/σ₀²,  df = n − 1</td><td>Chi-square equals n minus one times s squared, over sigma zero squared.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: left-tail χ² → reject เฉพาะเมื่อสถิติ “ต่ำกว่า” ค่าวิกฤติ (หนังสือหน้า 224 และ 232 เขียนผลกลับด้าน)</li>
+<li>กับดักข้อสอบ: เทียบหน่วยให้ตรงกัน (σ₀² = 16 ในหน่วย %² เมื่อ s² = 12.96)</li>
+<li>กับดักข้อสอบ: อ่านค่าวิกฤติจาก df และจำนวนหางให้ถูก (T.INV(0.025,23) = −2.069)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>mutual fund</td><td>กองทุนรวม</td></tr>
+<tr><td>mean monthly return</td><td>ผลตอบแทนเฉลี่ยรายเดือน</td></tr>
+<tr><td>sample standard deviation</td><td>ส่วนเบี่ยงเบนมาตรฐานตัวอย่าง</td></tr>
+<tr><td>population variance</td><td>ความแปรปรวนของประชากร</td></tr>
+<tr><td>trigger level</td><td>ระดับที่กำหนด</td></tr>
+<tr><td>left tail</td><td>หางซ้าย</td></tr>
+<tr><td>confidence interval</td><td>ช่วงความเชื่อมั่น</td></tr>
+<tr><td>within the bounds</td><td>อยู่ภายในขอบเขต</td></tr>
+</table></div>
+
+<p><a href="lm8-l2.html">← LM8-L2</a> <a href="lm8-l4.html">LM8-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM9-L6 Practice Problems and Choosing the Right Test</title>
+<meta name="description" content="โจทย์ท้ายบท (Practice Problems 1–2) และสรุปการเลือกสถิติทดสอบ">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l6.html">
+<link rel="alternate" type="text/markdown" href="lm9-l6.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM9 Parametric and Non-Parametric Tests of Independence · <a href="lm9-l6.md">Markdown</a></span></header>
+<main>
+<h1>LM9-L6 · Practice Problems and Choosing the Right Test</h1>
+<p class="m">โจทย์ท้ายบท (Practice Problems 1–2) และสรุปการเลือกสถิติทดสอบ</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ตัดสินว่าสหสัมพันธ์ต่างจากศูนย์อย่างมีนัยสำคัญหรือไม่ และเลือกข้อความที่ถูกต้องเกี่ยวกับ chi-square test of independence</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เป็นการทดสอบ H₀: ρ = 0 สองด้านที่ 5%</li>
+<li>df = 248 − 2 = 246 (ตรวจด้วยโปรแกรม ค่าวิกฤตที่แน่นอนประมาณ 1.9697) ผลสรุปเหมือนกัน</li>
+<li>B พูดว่า |t| ต่ำกว่าค่าวิกฤต ซึ่งหมายถึงไม่มีนัยสำคัญ C พูดว่า insignificant ทั้งที่ t อยู่นอกช่วง</li>
+<li>ตัวเลือกที่ถูกคือ A</li>
+<li>B ผิดเพราะ H₀ คือ “เป็นอิสระ” ไม่ใช่ “พึ่งพากัน” C ผิดเพราะ 3 ระดับ × 3 ระดับ มี df = 4 (ไม่ใช่ 6)</li>
+<li>ทั้งสามแบบมีหลักเดียวกัน: เทียบสถิติที่คำนวณได้กับค่าวิกฤต หรือเทียบ p-value กับระดับนัยสำคัญ</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Correlation t-statistic (Solution 1)</td><td>t = −0.1452√248−2 / √(1 − 0.1452²) = −2.30177</td><td>T equals r times the square root of n minus two over the square root of one minus r squared.</td></tr>
+<tr><td>Critical value pair (two-sided, 5%)</td><td>±1.96 (approx., df = 246)</td><td>The critical values are approximately plus and minus 1.96.</td></tr>
+<tr><td>Independence test df</td><td>df = (r − 1)(c − 1) = (3 − 1)(3 − 1) = 4</td><td>Degrees of freedom equal r minus one times c minus one.</td></tr>
+<tr><td>Independence rejection rule</td><td>reject H₀ if χ² &gt; critical value (one side, right)</td><td>Reject the null hypothesis if the chi-square statistic is greater than the critical value.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ตัดสินจาก |t| เทียบค่าวิกฤต ถ้า |t| ใหญ่กว่า → ปฏิเสธ → significant</li>
+<li>กับดักข้อสอบ: H₀ ของ chi-square test of independence คือเป็นอิสระ ไม่ใช่พึ่งพากัน</li>
+<li>กับดักข้อสอบ: สองหมวด หมวดละ 3 ระดับ → df = 4 ไม่ใช่ 6</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>Consumer Price Index</td><td>ดัชนีราคาผู้บริโภค</td></tr>
+<tr><td>statistical relationship</td><td>ความสัมพันธ์ทางสถิติ</td></tr>
+<tr><td>significant</td><td>มีนัยสำคัญทางสถิติ</td></tr>
+<tr><td>insignificant</td><td>ไม่มีนัยสำคัญ</td></tr>
+<tr><td>outside the bounds</td><td>อยู่นอกช่วง</td></tr>
+<tr><td>one-sided rejection region</td><td>เขตปฏิเสธด้านเดียว</td></tr>
+<tr><td>levels or groups</td><td>ระดับหรือกลุ่ม</td></tr>
+<tr><td>incorrect</td><td>ไม่ถูกต้อง</td></tr>
+</table></div>
+
+<p><a href="lm9-l5.html">← LM9-L5</a> <a href="lm10-l1.html">LM10-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

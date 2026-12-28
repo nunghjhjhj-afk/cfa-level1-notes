@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L5 Skewness</title>
+<meta name="description" content="ความเบ้ของการแจกแจงผลตอบแทน">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l5.html">
+<link rel="alternate" type="text/markdown" href="lm3-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L5 · Skewness</h1>
+<p class="m">ความเบ้ของการแจกแจงผลตอบแทน</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ตีความความเบ้ของผลตอบแทนและความสัมพันธ์ของ mean–median–mode</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Normal distribution สมมาตรรูประฆัง mean = median = mode และอธิบายได้ครบด้วย 2 พารามิเตอร์คือ mean กับ variance</li>
+<li>Positive skew: ขาดทุนเล็กๆ บ่อย แต่กำไรมหาศาลน้อยครั้ง หางยาวทางขวา; Negative skew: กำไรเล็กๆ บ่อย แต่ขาดทุนรุนแรงน้อยครั้ง หางยาวทางซ้าย</li>
+<li>ลำดับค่ากลาง (unimodal ต่อเนื่อง): positive skew → mode &lt; median &lt; mean; negative skew → mean &lt; median &lt; mode นักลงทุนมักชอบ positive skew เพราะขาลงจำกัด แต่ขาขึ้นแทบไม่จำกัด</li>
+<li>Sample skewness ≈ ค่าเฉลี่ยของส่วนเบี่ยงเบนยกกำลังสาม หารด้วย s³ (เมื่อ n ≥ 100) การยกกำลังสามรักษาเครื่องหมายไว้ และหารด้วย s³ ทำให้ไร้สเกล ค่า &gt; 0 เบ้ขวา, &lt; 0 เบ้ซ้าย, = 0 สมมาตร</li>
+<li>EAA Equity Index (Example 6): mean 0.0347%, SD 0.8341%, skewness −0.4260 → เบ้ซ้าย และ mode &gt; mean เพราะผลตอบแทนบวกถูกชดเชยด้วยค่าติดลบสุดโต่ง</li>
+<li>ปริมาณซื้อขายรายวันของหุ้น: skewness = 2.1090 (เบ้ขวา) เพราะปริมาณติดลบไม่ได้ (ถูกตัดที่ศูนย์) และบางวันมีข่าวเฉพาะบริษัททำให้ซื้อขายสูงผิดปกติ</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Sample skewness (8)</td><td>Skewness ≈ (1/n) · Σ(Xᵢ − X̄)³ / s³</td><td>Skewness is approximately one over n, times the sum of X sub i minus X-bar, cubed, divided by s cubed.</td></tr>
+<tr><td>Order of averages, positive skew</td><td>mode &lt; median &lt; mean</td><td>In positive skew, the mode is less than the median, which is less than the mean.</td></tr>
+<tr><td>Order of averages, negative skew</td><td>mean &lt; median &lt; mode</td><td>In negative skew, the mean is less than the median, which is less than the mode.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ทิศของ skew ตามทิศของ “หางยาว” ไม่ใช่ตำแหน่งที่ข้อมูลกระจุก: หางขวา = positive skew</li>
+<li>กับดักข้อสอบ: ลำดับ mean/median/mode เป็นกฎของ unimodal ต่อเนื่อง ไม่ใช่กฎตายตัวทุกกรณี</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>skewed (adj.) / skewness (n.)</td><td>เบ้ / ความเบ้</td></tr>
+<tr><td>symmetrical</td><td>สมมาตร</td></tr>
+<tr><td>tail</td><td>หาง</td></tr>
+<tr><td>extreme gains / losses</td><td>กำไร/ขาดทุนสุดโต่ง</td></tr>
+<tr><td>truncated at zero</td><td>ถูกตัดที่ศูนย์</td></tr>
+<tr><td>to preserve the sign</td><td>รักษาเครื่องหมายไว้</td></tr>
+<tr><td>free of scale</td><td>ไม่ขึ้นกับสเกล</td></tr>
+<tr><td>offset</td><td>ชดเชย/หักล้าง</td></tr>
+</table></div>
+
+<p><a href="lm3-l4.html">← LM3-L4</a> <a href="lm3-l6.html">LM3-L6 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

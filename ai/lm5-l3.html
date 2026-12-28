@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM5-L3 Correlation &amp; Joint Probability Functions</title>
+<meta name="description" content="สหสัมพันธ์ การพยากรณ์ด้วยฟังก์ชันความน่าจะเป็นร่วม และความเป็นอิสระ">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l3.html">
+<link rel="alternate" type="text/markdown" href="lm5-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM5 Portfolio Mathematics · <a href="lm5-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM5-L3 · Correlation &amp; Joint Probability Functions</h1>
+<p class="m">สหสัมพันธ์ การพยากรณ์ด้วยฟังก์ชันความน่าจะเป็นร่วม และความเป็นอิสระ</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความ covariance และ correlation จากฟังก์ชันความน่าจะเป็นร่วมของผลตอบแทน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ρ(Rᵢ,Rⱼ) = Cov(Rᵢ,Rⱼ) / [σ(Rᵢ)σ(Rⱼ)] ไม่มีหน่วย อยู่ระหว่าง −1 ถึง +1 วัดความสัมพันธ์เชิงเส้น เขียนได้อีกแบบ Corr(Rᵢ,Rⱼ) หรือ ρᵢⱼ</li>
+<li>ใกล้ +1 = เชิงเส้นบวกแรง · ใกล้ −1 = เชิงเส้นลบแรง · ใกล้ 0 = เชิงเส้นอ่อนหรือไม่มี ยิ่งใกล้ 0 ยิ่งอ่อน (−0.1 อ่อนกว่า 0.6)</li>
+<li>ρ = 110 / (16 × 9) = 110/144 = 0.7639 ≈ 0.764 · ถ้า σ² = 256 ต้องถอดรากก่อน (√256 = 16) และ √81 = 9</li>
+<li>P(X = 3, Y = 2) คือความน่าจะเป็นที่ X = 3 และ Y = 2 พร้อมกัน ใช้พยากรณ์ covariance ในอนาคตเมื่อไม่มีข้อมูลในอดีต</li>
+<li>Cov(Rₐ,R_b) = ΣᵢΣⱼ P(Rₐᵢ,R_bⱼ)(Rₐᵢ − ERₐ)(R_bⱼ − ER_b)</li>
+<li>BankCorp: 25%, 12%, 10% → E = 14% · NewBank: 20%, 16%, 10% → E = 15% · cross-products: 11(5) = 55, (−2)(1) = −2, (−4)(−5) = 20</li>
+<li>Cov = 0.20(55) + 0.50(−2) + 0.30(20) = 11 − 1 + 6 = 16 · σ²(BankCorp) = 31 → σ = 5.57 · σ²(NewBank) = 13 → σ = 3.61 · ρ = 16/(5.57 × 3.61) = 0.797</li>
+<li>X และ Y เป็นอิสระต่อกันก็ต่อเมื่อ P(X,Y) = P(X)P(Y) สำหรับทุกคู่ · อิสระ → uncorrelated แต่ uncorrelated ไม่จำเป็นต้องอิสระ เพราะ correlation วัดเฉพาะความสัมพันธ์เชิงเส้น</li>
+<li>E(XY) = E(X)E(Y) ใช้ได้เมื่อ X, Y uncorrelated (หรืออิสระ) เช่น รายได้ = ราคา × ปริมาณ ทำให้การพยากรณ์ง่ายขึ้น</li>
+<li>Cov = 0.24(0.64)(0.56) = 0.0860</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Correlation</td><td>ρ(Rᵢ,Rⱼ) = Cov(Rᵢ,Rⱼ) / [σ(Rᵢ) σ(Rⱼ)]</td><td>Rho of R i and R j equals the covariance, divided by sigma of R i times sigma of R j.</td></tr>
+<tr><td>Covariance from a joint probability function</td><td>Cov(Rₐ,R_b) = Σᵢ Σⱼ P(Rₐᵢ,R_bⱼ)(Rₐᵢ − ERₐ)(R_bⱼ − ER_b)</td><td>Covariance equals the sum over all pairs of the joint probability times the deviation of R A times the deviation of R B.</td></tr>
+<tr><td>Independence</td><td>P(X,Y) = P(X) P(Y)</td><td>P of X and Y equals P of X times P of Y.</td></tr>
+<tr><td>Product of uncorrelated variables</td><td>E(XY) = E(X) E(Y)</td><td>E of X times Y equals E of X times E of Y.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: โจทย์ให้ variance (σ²) ไม่ใช่ SD ต้องถอดรากก่อนหาร (256 → 16, 81 → 9)</li>
+<li>กับดักข้อสอบ: correlation ที่ติดลบมากไม่ได้แปลว่าอ่อน — ดูขนาด |ρ| ไม่ใช่เครื่องหมาย</li>
+<li>กับดักข้อสอบ: uncorrelated ≠ independent (เช่น ความสัมพันธ์แบบโค้งอาจมี ρ = 0 แต่ไม่อิสระ)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>correlation</td><td>สหสัมพันธ์</td></tr>
+<tr><td>linear association</td><td>ความสัมพันธ์เชิงเส้น</td></tr>
+<tr><td>joint probability function</td><td>ฟังก์ชันความน่าจะเป็นร่วม</td></tr>
+<tr><td>forward-looking</td><td>มองไปข้างหน้า</td></tr>
+<tr><td>uncorrelated</td><td>ไม่มีสหสัมพันธ์</td></tr>
+<tr><td>independent</td><td>เป็นอิสระต่อกัน</td></tr>
+<tr><td>pure number</td><td>ตัวเลขไม่มีหน่วย</td></tr>
+<tr><td>industry conditions</td><td>ภาวะอุตสาหกรรม</td></tr>
+</table></div>
+
+<p><a href="lm5-l2.html">← LM5-L2</a> <a href="lm5-l4.html">LM5-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

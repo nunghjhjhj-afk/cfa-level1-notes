@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L1 Mean, Median, Mode &amp; Outliers</title>
+<meta name="description" content="ค่ากลางและการจัดการค่าสุดโต่ง">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l1.html">
+<link rel="alternate" type="text/markdown" href="lm3-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L1 · Mean, Median, Mode &amp; Outliers</h1>
+<p class="m">ค่ากลางและการจัดการค่าสุดโต่ง</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณ ตีความ และประเมินค่ากลางและค่าตำแหน่ง เพื่อแก้โจทย์การลงทุน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ค่ากลาง (central tendency) บอกว่าข้อมูลกระจุกตัวอยู่ตรงไหน สำหรับผลตอบแทนคือการประเมิน “ผลตอบแทนที่คาดหวัง” จากตัวอย่างที่สังเกตได้ ส่วน measures of location กว้างกว่านั้น เช่น quartile และ percentile</li>
+<li>Arithmetic mean = ผลรวมหารจำนวนข้อมูล ใช้บ่อยที่สุด แต่ไวต่อค่าสุดโต่ง เพราะทุกค่ามีน้ำหนักเท่ากัน</li>
+<li>Median = ค่ากลางหลังเรียงข้อมูล n คี่ใช้ตำแหน่ง (n+1)/2 ส่วน n คู่เฉลี่ยตำแหน่ง n/2 กับ (n+2)/2 ไม่ถูกดึงด้วยค่าสุดโต่ง แต่ไม่ได้ใช้ขนาดของข้อมูลทุกตัว</li>
+<li>Mode = ค่าที่พบบ่อยที่สุด มีได้หลายค่า (unimodal / bimodal / trimodal) หรือไม่มีเลย ข้อมูลต่อเนื่องใช้ modal interval คือแท่งที่สูงสุดใน histogram (EAA: ช่วง 0.0–1.0% มี 555 จาก 1,258 วัน) และเป็นค่ากลางเดียวที่ใช้กับข้อมูลเชิงกลุ่ม (nominal) ได้</li>
+<li>เจอค่าสุดโต่ง: ตรวจก่อนว่าไม่ใช่ข้อมูลผิดพลาด แล้วเลือก 3 ทาง (1) ไม่ทำอะไร ถ้าข้อมูลถูกจริง (2) ตัดทิ้ง ได้ trimmed mean (3) แทนที่ด้วยค่าอื่น ได้ winsorized mean</li>
+<li>Trimmed mean 5% = ตัด 2.5% ล่างและ 2.5% บนทิ้ง แล้วเฉลี่ย 95% ที่เหลือ (จำนวนข้อมูลลดลง) ส่วน Winsorized mean 95% = แทนค่าต่ำสุด 2.5% ด้วยค่า percentile ที่ 2.5 และค่าสูงสุด 2.5% ด้วย percentile ที่ 97.5 (จำนวนข้อมูลเท่าเดิม)</li>
+<li>ตัวอย่าง EAA Equity Index 1,258 วัน: mean 0.035%, trimmed 0.048% (เหลือ 1,194 ค่า), winsorized 0.038% (ยัง 1,258 ค่า) ทั้งสองสูงกว่า mean ปกติ แสดงว่าในข้อมูลมีผลตอบแทนติดลบรุนแรงอยู่</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Sample mean (1)</td><td>X̄ = ΣXᵢ / n</td><td>X-bar equals the sum of X sub i, from i equals one to n, divided by n.</td></tr>
+<tr><td>Median position, n odd</td><td>(n + 1) / 2</td><td>The median sits in position n plus one, over two.</td></tr>
+<tr><td>Median positions, n even</td><td>n/2 and (n + 2)/2</td><td>Average the values in positions n over two, and n plus two, over two.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ข้อผิดพลาดในหนังสือ: Exhibit 7 (หน้า 97) พิมพ์ชื่อว่า “S&amp;P 50 Index” แต่โจทย์เขียน S&amp;P 500 ใช้ 500</li>
+<li>ข้อผิดพลาดในหนังสือ: หน้า 99 harmonic mean หนังสือได้ 2.9442% (ปัดตัวส่วนเป็น 9.714) ค่าละเอียด ≈ 2.9431% ตัวเลือก A ยังถูกเหมือนเดิม</li>
+<li>เนื้อหาที่ไฟล์ไม่มี: นิยาม weighted / geometric / harmonic mean ไม่มีในไฟล์ (เห็นเฉพาะในเฉลยหน้า 99 และ 110) ดูสรุปที่ LM1 ช่วง 3</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>central tendency</td><td>แนวโน้มสู่ค่ากลาง</td></tr>
+<tr><td>arithmetic mean</td><td>ค่าเฉลี่ยเลขคณิต</td></tr>
+<tr><td>outlier</td><td>ค่าสุดโต่ง</td></tr>
+<tr><td>median</td><td>มัธยฐาน</td></tr>
+<tr><td>mode</td><td>ฐานนิยม</td></tr>
+<tr><td>trimmed mean</td><td>ค่าเฉลี่ยตัดปลาย</td></tr>
+<tr><td>winsorized mean</td><td>ค่าเฉลี่ยแบบ winsorize</td></tr>
+<tr><td>ascending / descending order</td><td>เรียงน้อย→มาก / มาก→น้อย</td></tr>
+<tr><td>nominal (categorical) data</td><td>ข้อมูลเชิงกลุ่ม</td></tr>
+<tr><td>mathematically tractable</td><td>จัดการทางคณิตศาสตร์ได้ง่าย</td></tr>
+</table></div>
+
+<p><a href="lm2-l6.html">← LM2-L6</a> <a href="lm3-l2.html">LM3-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

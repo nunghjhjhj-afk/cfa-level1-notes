@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM9-L5 Worked Examples: ESG Ratings and the Dividend–Leverage Question Set</title>
+<meta name="description" content="ตัวอย่างทำตามขั้น: Example 4 (ESG 500 บริษัท) และชุดโจทย์ dividend–financial leverage (250 บริษัท)">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l5.html">
+<link rel="alternate" type="text/markdown" href="lm9-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM9 Parametric and Non-Parametric Tests of Independence · <a href="lm9-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM9-L5 · Worked Examples: ESG Ratings and the Dividend–Leverage Question Set</h1>
+<p class="m">ตัวอย่างทำตามขั้น: Example 4 (ESG 500 บริษัท) และชุดโจทย์ dividend–financial leverage (250 บริษัท)</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการทดสอบความเป็นอิสระและตัดสินว่าปฏิเสธสมมติฐานเรื่องความเป็นอิสระหรือไม่</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Exhibit 11: Progressive 35, 40, 5 (รวม 80) · Average 80, 130, 50 (รวม 260) · Poor 40, 60, 60 (รวม 160) · คอลัมน์รวม 155, 230, 115 · ทั้งหมด 500</li>
+<li>ทำซ้ำทุกช่อง (Exhibit 12 Panel A): 24.8, 36.8, 18.4 · 80.6, 119.6, 59.8 · 49.6, 73.6, 36.8</li>
+<li>Panel B ของ Exhibit 12 เก็บค่า (O−E)²/E ทุกช่อง เช่น 0.278, 9.759, 0.004, 0.904, 1.606, 1.858, 2.513, 14.626</li>
+<li>ปฏิเสธ H₀ ถ้า χ² ที่คำนวณ &gt; 9.487729</li>
+<li>รวมค่าใน Panel B ได้ 35.74415 (ตรวจด้วยโปรแกรมแล้วตรงกัน)</li>
+<li>ตาราง: leverage 1 → 40, 40, 40 · leverage 2 → 30, 10, 20 · leverage 3 → 10, 50, 10 (รวม 120, 60, 70 = 250; คอลัมน์ 80, 100, 70)</li>
+<li>expected: 38.4, 48, 33.6 · 19.2, 24, 16.8 · 22.4, 28, 19.6</li>
+<li>ค่า scaled squared deviation: 0.06667, 1.33333, 1.21905 · 6.07500, 8.16667, 0.60952 · 6.86429, 17.28571, 4.70204</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Expected frequency</td><td>E_ij = (Total row i × Total column j) / Overall total  → 155 × 80 / 500 = 24.80</td><td>E i j equals the row total times the column total over the overall total.</td></tr>
+<tr><td>Scaled squared deviation</td><td>(35 − 24.8)² / 24.8 = 4.195</td><td>The scaled squared deviation is the squared difference divided by the expected frequency.</td></tr>
+<tr><td>Chi-square statistic</td><td>χ² = Σ (O − E)² / E  = 35.74415 (ESG)</td><td>Chi-square equals the sum of the scaled squared deviations.</td></tr>
+<tr><td>Decision rule (df = 4, 5%)</td><td>reject H₀ if χ² &gt; 9.4877 (9.487729)</td><td>Reject the null hypothesis if chi-square exceeds the critical value.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ค่าที่แสดงใน Panel B (scaled squared deviation) คือ (O−E)²/E ซึ่งรวมกันแล้วเท่ากับ χ² ไม่ใช่ E</li>
+<li>กับดักข้อสอบ: ตรวจรวมแถวและคอลัมน์ให้ครบก่อนคำนวณ E (เช่น 250 บริษัท รวม 120 + 60 + 70)</li>
+<li>กับดักข้อสอบ: ปฏิเสธ H₀ แปลว่า “ไม่เป็นอิสระ/สัมพันธ์กัน” ไม่ใช่ “เป็นอิสระ”</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>environmental rating</td><td>คะแนนด้านสิ่งแวดล้อม</td></tr>
+<tr><td>governance rating</td><td>คะแนนด้านธรรมาภิบาล</td></tr>
+<tr><td>randomly selected</td><td>สุ่มเลือก</td></tr>
+<tr><td>scaled squared deviation</td><td>ผลต่างยกกำลังสองที่ปรับสเกลแล้ว</td></tr>
+<tr><td>dividend payment history</td><td>ประวัติการจ่ายเงินปันผล</td></tr>
+<tr><td>financial leverage</td><td>ระดับหนี้/ภาระทางการเงิน</td></tr>
+<tr><td>corporate governance</td><td>ธรรมาภิบาลของบริษัท</td></tr>
+<tr><td>groupings</td><td>กลุ่มที่จัดไว้</td></tr>
+</table></div>
+
+<p><a href="lm9-l4.html">← LM9-L4</a> <a href="lm9-l6.html">LM9-L6 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

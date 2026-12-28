@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L3 Range, MAD, Variance &amp; SD</title>
+<meta name="description" content="ความกระจายของข้อมูล: range, MAD, variance, SD">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l3.html">
+<link rel="alternate" type="text/markdown" href="lm3-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L3 · Range, MAD, Variance &amp; SD</h1>
+<p class="m">ความกระจายของข้อมูล: range, MAD, variance, SD</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณ ตีความ และประเมินมาตรวัดการกระจายตัวของผลตอบแทน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Dispersion = ความแปรผันรอบค่ากลาง ถ้า mean บอก “รางวัล” dispersion บอก “ความเสี่ยงและความไม่แน่นอน” กลุ่มนี้เป็น absolute dispersion คือไม่เทียบกับเกณฑ์ใดๆ</li>
+<li>Range = ค่าสูงสุด − ค่าต่ำสุด คำนวณง่าย แต่ใช้ข้อมูลเพียง 2 ค่า ไวต่อ outlier และบอกรูปทรงของการแจกแจงไม่ได้</li>
+<li>ส่วนเบี่ยงเบนรอบค่าเฉลี่ยรวมกันได้ 0 เสมอ จึงต้องใช้ค่าสัมบูรณ์ (MAD) หรือยกกำลังสอง (variance) MAD ใช้ทุกค่า ดีกว่า range แต่จัดการทางคณิตศาสตร์ยากกว่า variance</li>
+<li>Sample variance หารด้วย n − 1 (degrees of freedom): เมื่อใช้ข้อมูลหา mean แล้ว เหลือข้อมูลอิสระ n − 1 ค่า การหาร n−1 ทำให้ตัวประมาณมีคุณสมบัติทางสถิติดีขึ้น</li>
+<li>SD = รากที่สองของ variance อยู่ในหน่วยเดียวกับข้อมูล (variance เป็นหน่วยยกกำลังสอง) ปกติรายงาน mean คู่กับ SD และถ้าเป็นอนุกรมเวลาของร้อยละการเปลี่ยนแปลง ควรรายงาน geometric mean ด้วย</li>
+<li>MSCI World ปีที่ 6–10: mean 16.40%, MAD = 50.98/5 = 10.20% | กองทุน ABC / XYZ / PQR มี MAD 14.4% / 9.8% / 8.8% → ABC กระจายสูงสุด</li>
+<li>ความกระจายสูง → ช่องว่างระหว่าง arithmetic mean กับ geometric mean กว้างขึ้น: Portfolio A (AM 3%, GM 2.85%, SD 4%) และ B (AM 3%, SD 6%) → GM ของ B ต่ำกว่า 2.85%</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Range (2)</td><td>Range = Max − Min</td><td>Range equals the maximum value minus the minimum value.</td></tr>
+<tr><td>MAD (3)</td><td>MAD = Σ|Xᵢ − X̄| / n</td><td>MAD equals the sum of the absolute value of X sub i minus X-bar, divided by n.</td></tr>
+<tr><td>Sample variance (4)</td><td>s² = Σ(Xᵢ − X̄)² / (n − 1)</td><td>s squared equals the sum of X sub i minus X-bar, all squared, divided by n minus one.</td></tr>
+<tr><td>Sample SD (5)</td><td>s = √[ Σ(Xᵢ − X̄)² / (n − 1) ]</td><td>s equals the square root of the sum of squared deviations, divided by n minus one.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: MAD หารด้วย n แต่ sample variance / SD หารด้วย n − 1 โจทย์มักวางกับดักที่ตรงนี้</li>
+<li>กับดักข้อสอบ: หน่วยของ variance เป็น percent² ไม่ใช่ percent ถ้าโจทย์ถามเป็นหน่วยเดียวกับผลตอบแทน ให้ตอบ SD</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>dispersion</td><td>การกระจายตัว</td></tr>
+<tr><td>absolute dispersion</td><td>การกระจายสัมบูรณ์</td></tr>
+<tr><td>range</td><td>พิสัย</td></tr>
+<tr><td>mean absolute deviation (MAD)</td><td>ส่วนเบี่ยงเบนสัมบูรณ์เฉลี่ย</td></tr>
+<tr><td>variance</td><td>ความแปรปรวน</td></tr>
+<tr><td>standard deviation</td><td>ส่วนเบี่ยงเบนมาตรฐาน</td></tr>
+<tr><td>deviation from the mean</td><td>ส่วนเบี่ยงเบนจากค่าเฉลี่ย</td></tr>
+<tr><td>degrees of freedom</td><td>องศาอิสระ</td></tr>
+<tr><td>cancel out</td><td>หักล้างกัน</td></tr>
+</table></div>
+
+<p><a href="lm3-l2.html">← LM3-L2</a> <a href="lm3-l4.html">LM3-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

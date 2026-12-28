@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQ1-L8 Orders: Execution, Validity and Clearing Instructions</title>
+<meta name="description" content="คำสั่งซื้อขาย: market/limit/marketable limit, order book, making/taking a market, hidden/iceberg, day/GTC/IOC/on-close, stop order และ clearing instruction">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l8.html">
+<link rel="alternate" type="text/markdown" href="eq1-l8.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· EQ1 Market Organization and Structure · <a href="eq1-l8.md">Markdown</a></span></header>
+<main>
+<h1>EQ1-L8 · Orders: Execution, Validity and Clearing Instructions</h1>
+<p class="m">คำสั่งซื้อขาย: market/limit/marketable limit, order book, making/taking a market, hidden/iceberg, day/GTC/IOC/on-close, stop order และ clearing instruction</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบ execution, validity และ clearing instructions และเปรียบเทียบคำสั่ง market กับ limit</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>3 กลุ่ม: execution · validity · clearing</li>
+<li>“What’s the market?” = best bid และ best offer</li>
+<li>คนมักเข้าใจผิดว่า limit ระบุราคาที่จะ trade</li>
+<li>trade-off: ความแน่นอนของการ trade vs ราคา</li>
+<li>adverse selection ของ limit order</li>
+<li>ศัพท์ในหนังสือ: makes a new market, makes market, behind the market</li>
+<li>Example 21</li>
+<li>ความเร็ว = ราคาที่แย่ลง</li>
+<li>traders เรียนรู้ hidden size ได้เมื่อ trade ไปแล้วเท่านั้น</li>
+<li>display size</li>
+<li>ดีกว่าที่จะไม่ trade ดีกว่า trade ที่ราคาขาดทุน</li>
+<li>algorithmic trading ส่ง IOC จำนวนมากเพื่อหา liquidity</li>
+<li>ซื้อ put option ถ้าต้องการรับประกันราคา</li>
+<li>จริยธรรมเชื่อมกับ Standard V(A)</li>
+<li>จำต่างกัน: limit = ราคาที่ยอมรับ · stop = เมื่อไรจึงมีผล</li>
+<li>give up the trade ให้ prime broker</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Market versus limit order</td><td>Market: best price available now · Limit: best price, never worse than the limit</td><td>A limit order never accepts a price worse than the limit.</td></tr>
+<tr><td>Bid-ask spread</td><td>Spread = best offer − best bid</td><td>The spread is the best offer minus the best bid.</td></tr>
+<tr><td>Limit buy relative to the market</td><td>Above best offer: marketable · Between bid and offer: makes new market · At bid: makes market · Below bid: behind the market</td><td>A buy limit above the best offer is marketable.</td></tr>
+<tr><td>Stop trigger</td><td>Stop-sell: valid after trade ≤ stop · Stop-buy: valid after trade ≥ stop</td><td>A stop sell becomes valid after a trade at or below the stop price.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: limit order ไม่ได้ระบุราคาที่จะ trade แต่ระบุราคาที่แย่ที่สุดที่ยอมรับ ราคาที่ดีกว่าต้องรับ</li>
+<li>กับดักข้อสอบ: stop-loss ไม่รับประกันว่าจะขายที่ราคา stop เพราะกลายเป็น market order เมื่อเงื่อนไขเป็นจริง</li>
+<li>กับดักข้อสอบ: marketable limit order เป็นการ take market ไม่ใช่ make market</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>bid-ask spread</td><td>ส่วนต่างราคาเสนอซื้อ-เสนอขาย</td></tr>
+<tr><td>limit order</td><td>คำสั่งที่กำหนดราคา</td></tr>
+<tr><td>marketable limit order</td><td>limit order ที่ trade ได้ทันที</td></tr>
+<tr><td>standing limit order</td><td>limit order ที่รอจับคู่</td></tr>
+<tr><td>hidden order</td><td>คำสั่งซ่อน</td></tr>
+<tr><td>iceberg order</td><td>คำสั่ง iceberg (แสดงบางส่วน)</td></tr>
+<tr><td>good-till-cancelled</td><td>มีผลจนกว่าจะยกเลิก (GTC)</td></tr>
+<tr><td>stop price</td><td>ราคาที่เริ่มให้คำสั่งมีผล</td></tr>
+</table></div>
+
+<p><a href="eq1-l7.html">← EQ1-L7</a> <a href="eq1-l9.html">EQ1-L9 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

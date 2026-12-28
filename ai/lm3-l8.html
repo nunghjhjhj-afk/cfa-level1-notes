@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM3-L8 Correlation Between Two Variables</title>
+<meta name="description" content="สหสัมพันธ์: scatter plot, covariance, correlation coefficient, ข้อจำกัด, spurious correlation และ Anscombe's quartet">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l8.html">
+<link rel="alternate" type="text/markdown" href="lm3-l8.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM3 Statistical Measures of Asset Returns · <a href="lm3-l8.md">Markdown</a></span></header>
+<main>
+<h1>LM3-L8 · Correlation Between Two Variables</h1>
+<p class="m">สหสัมพันธ์: scatter plot, covariance, correlation coefficient, ข้อจำกัด, spurious correlation และ Anscombe's quartet</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความ covariance/correlation ระหว่างสองตัวแปร และอธิบายข้อจำกัดของการวิเคราะห์สหสัมพันธ์</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>รูปแบบของจุดอาจแสดง ไม่มีความสัมพันธ์ ความสัมพันธ์เชิงเส้น หรือไม่เชิงเส้น และความแข็งแรงดูจากว่าจุดอยู่ใกล้เส้นตรงที่ลากผ่านข้อมูลแค่ไหน</li>
+<li>จุดที่อยู่ปลายแกนบอกช่วงของข้อมูล และจุดผิดปกติมองเห็นได้ทันที (เช่น ลูกศรใน Exhibit 24) การค้นพบและจัดการค่าสุดโต่งเป็นส่วนสำคัญของการสร้างแบบจำลองการเงิน</li>
+<li>Exhibit 24: จุดของ IT รวมกลุ่มแน่นตามเส้นลาดขึ้น · Exhibit 25: จุดของ utilities เทียบ S&amp;P 500 กระจายไม่เป็นรูปแบบชัดเจน (ไม่มีความสัมพันธ์ที่ชัด)</li>
+<li>s_XY = Σ(Xᵢ − X̄)(Yᵢ − Ȳ)/(n − 1) · เป็นค่าเฉลี่ยของผลคูณของส่วนเบี่ยงเบนจากค่าเฉลี่ย (ใช้ n − 1 เป็นตัวประมาณไม่เอนเอียง) · ถ้าผลตอบแทน หน่วยคือ returns²</li>
+<li>เคลื่อนที่ทิศเดียวกัน (X สูงกว่าค่าเฉลี่ยเมื่อ Y สูงกว่าค่าเฉลี่ย) → covariance บวก · เคลื่อนที่สวนทาง → ลบ · แต่ขนาดของ covariance ตีความยากเพราะหน่วยเป็นกำลังสอง และขึ้นกับขนาดของตัวแปร</li>
+<li>ได้ค่าไม่มีหน่วย และวัดความแข็งแรงของความสัมพันธ์เชิงเส้น (linear) ระหว่างสองตัวแปรสุ่มเท่านั้น</li>
+<li>(1) −1 ≤ r ≤ +1 · (2) r = 0 (uncorrelated) = ไม่มีความสัมพันธ์เชิงเส้น · (3) r ใกล้ +1 = เชิงเส้นบวกแข็งแรง และ r = +1 = เส้นตรงสมบูรณ์ · (4) r ใกล้ −1 = เชิงเส้นลบแข็งแรง และ r = −1 = เส้นตรงสมบูรณ์แบบผกผัน</li>
+<li>A: r = +1 ทุกจุดอยู่บนเส้นตรงลาดขึ้น (X เพิ่ม 1 หน่วย Y เพิ่ม 2 หน่วย; ความชันเปลี่ยนก็ยังเป็น +1) · B: r = −1 · C: r = 0 ไม่มีความสัมพันธ์เชิงเส้น · D: สัมพันธ์ไม่เชิงเส้นชัดเจน จึงไม่เหมาะจะใช้ค่า correlation</li>
+<li>correlation วัดเฉพาะความสัมพันธ์เชิงเส้น (Panel D) · ตัวอย่างของผม: X = −3…3 และ Y = X² มีความสัมพันธ์สมบูรณ์แต่ r = 0</li>
+<li>ต้องใช้วิจารณญาณว่าค่าสุดโต่งเป็นข้อมูลจริงที่ควรคงไว้หรือเป็นสัญญาณรบกวนที่ควรตัดออก ถ้าตัดออกใช้ trimming หรือ winsorizing</li>
+<li>สองตัวแปรสัมพันธ์สูงไม่ได้แปลว่าตัวหนึ่งเป็นสาเหตุของอีกตัว และแม้กราฟ scatter plot ก็อาจชวนให้เข้าใจเหตุผลผิดโดยไม่รู้ตัว</li>
+<li>(1) ความสัมพันธ์บังเอิญในชุดข้อมูล · (2) ถูกทำให้เกิดจากการคำนวณที่ผสมตัวแปรสองตัวกับตัวที่สาม · (3) เกิดจากทั้งคู่สัมพันธ์กับตัวแปรที่สาม ตัวอย่างหนังสือ: ยอดขายเบียร์/ไวน์/สุราในสหรัฐกับระดับ CO₂ (r = 0.824), เงินปันผลกับสินทรัพย์รวมที่หารด้วย market cap, ส่วนสูงกับคลังคำศัพท์ที่จริงสัมพันธ์กับอายุ</li>
+<li>X เฉลี่ย 9.00 SD 3.32, Y เฉลี่ย 7.50 SD 2.03, r = 0.82 ทั้งสี่ชุด แต่ I = เชิงเส้นโดยประมาณ, II = โค้ง (curvilinear), III = เส้นตรงยกเว้นค่าสุดโต่งหนึ่งจุด, IV = X คงที่ยกเว้นหนึ่งจุด → ต้องดูกราฟควบคู่</li>
+<li>covariance พอร์ต–bond = +18.9 → r บวก · พอร์ต–real estate = −55.9 → r ลบ · ค่าเฉลี่ยติดลบของตัวแปรไม่เปลี่ยนเครื่องหมายของ r · ตัวเลข r ที่คำนวณต่อเอง: SD พอร์ต 8.2, bond 3.4, real estate 10.3 → r ≈ 0.68 และ −0.66</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Sample covariance</td><td>s_XY = Σ(Xᵢ − X̄)(Yᵢ − Ȳ) / (n − 1)</td><td>The sample covariance equals the sum of the products of deviations from the means, divided by n minus one.</td></tr>
+<tr><td>Sample correlation coefficient</td><td>r_XY = s_XY / (s_X · s_Y)</td><td>The correlation coefficient equals the covariance divided by the product of the two standard deviations.</td></tr>
+<tr><td>Range of correlation</td><td>−1 ≤ r_XY ≤ +1</td><td>The correlation coefficient always lies between minus one and plus one.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: correlation วัดเฉพาะ “เชิงเส้น” — r = 0 ไม่ได้แปลว่าไม่มีความสัมพันธ์ใดเลย</li>
+<li>กับดักข้อสอบ: เครื่องหมายของ correlation = เครื่องหมายของ covariance (ค่าเฉลี่ยติดลบไม่เกี่ยว)</li>
+<li>กับดักข้อสอบ: correlation สูง ≠ causation และอาจเป็น spurious หรือมาจาก outlier</li>
+<li>หมายเหตุ: หน้า 115–117 (บทนำ scatter plot และ Exhibit 24) ไม่อยู่ในไฟล์ที่ถ่ายมา ช่วงนี้ครอบคลุมตั้งแต่หน้า 118</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>scatter plot</td><td>แผนภาพการกระจาย</td></tr>
+<tr><td>covariance</td><td>ความแปรปรวนร่วม</td></tr>
+<tr><td>correlation coefficient</td><td>สัมประสิทธิ์สหสัมพันธ์</td></tr>
+<tr><td>linear relationship</td><td>ความสัมพันธ์เชิงเส้น</td></tr>
+<tr><td>nonlinear</td><td>ไม่เชิงเส้น</td></tr>
+<tr><td>uncorrelated</td><td>ไม่มีสหสัมพันธ์</td></tr>
+<tr><td>spurious correlation</td><td>สหสัมพันธ์ลวง</td></tr>
+<tr><td>causation</td><td>ความเป็นเหตุเป็นผล</td></tr>
+</table></div>
+
+<p><a href="lm3-l7.html">← LM3-L7</a> <a href="lm4-l1.html">LM4-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L5 Testing the Slope and Intercept, Indicator Variables, and p-Values</title>
+<meta name="description" content="ทดสอบ slope และ intercept ด้วย t-test, ตัวแปร indicator (dummy), ค่า p-value และกรณี outlier">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l5.html">
+<link rel="alternate" type="text/markdown" href="lm10-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L5 · Testing the Slope and Intercept, Indicator Variables, and p-Values</h1>
+<p class="m">ทดสอบ slope และ intercept ด้วย t-test, ตัวแปร indicator (dummy), ค่า p-value และกรณี outlier</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ตั้งและประเมินการทดสอบสัมประสิทธิ์ถดถอย รวมถึงตัวแปร indicator และตีความ p-value</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>B₁ คือค่าที่เราตั้งสมมติฐาน (มักเป็น 0 หรือ 1) ปฏิเสธเมื่อ t อยู่นอกค่าวิกฤตทั้งสองหาง (หรือด้านเดียวถ้าเป็นการทดสอบทางเดียว)</li>
+<li>s_e คือ standard error of the estimate (บทเรียนที่ 6) ถ้า X กระจายมากขึ้น เราประมาณ slope ได้แม่นขึ้น</li>
+<li>ใช้ H₀: b₁ = 1 เมื่อถามว่า 'ความสัมพันธ์เป็นแบบหนึ่งต่อหนึ่งหรือไม่'</li>
+<li>สรุปว่า CAPEX อธิบาย ROA ได้อย่างมีนัยสำคัญที่ระดับ 5%</li>
+<li>4.00131² = 16.0104 ตรงกับ F ใน ANOVA (หน้าที่ 287 พิมพ์ 4.00163 เพราะปัดค่า r)</li>
+<li>ไม่ปฏิเสธ แปลว่าข้อมูลไม่ขัดกับ slope = 1 · ถ้าเป็นการทดสอบ H₀: b₁ ≤ 0 เทียบ Hₐ: b₁ &gt; 0 ใช้ค่าวิกฤตด้านบวก +2.132</li>
+<li>ROA: H₀: b₀ ≤ 3% เทียบ Hₐ: b₀ &gt; 3%; t = 1.875 / (3.4596 × 0.68562) = 0.7905 &lt; 2.132 จึงไม่ปฏิเสธ</li>
+<li>โมเดล RET = b₀ + b₁EARN + ε (30 เดือน) intercept = ค่าเฉลี่ยของเดือนที่ไม่มีประกาศ และ slope = ผลต่างของค่าเฉลี่ยทั้งสองกลุ่ม</li>
+<li>ผลต่าง 1.7727 − 0.5629 = 1.2098 และการทดสอบ slope = 0 เทียบเท่าการทดสอบว่าค่าเฉลี่ยสองกลุ่มเท่ากัน</li>
+<li>ROA slope t = 4.00131 ให้ p = 0.016 (1.6%) · ถ้า p ต่ำกว่าระดับนัยสำคัญที่เลือก → ปฏิเสธ H₀</li>
+<li>ซอฟต์แวร์รายงาน p-value สำหรับ H₀: พารามิเตอร์ = 0 เทียบ ≠ 0 โดยปริยาย</li>
+<li>Σ(X − X̄)² = 0.70² × 1,199 = 587.51 ค่าวิกฤต ±1.96</li>
+<li>outlier สร้างภาพลวงของความพอดีที่ดีเกินจริง และเปลี่ยนค่า slope ที่ประมาณได้</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>t-statistic for the slope</td><td>t = (b̂₁ − B₁) / s_b̂₁,  df = n − 2</td><td>t equals the estimated slope minus the hypothesized slope, divided by its standard error.</td></tr>
+<tr><td>Standard error of the slope</td><td>s_b̂₁ = s_e / √Σ(Xᵢ − X̄)²</td><td>The standard error of the slope equals s e over the square root of the variation in X.</td></tr>
+<tr><td>t-statistic from the correlation</td><td>t = r√(n − 2) / √(1 − r²)</td><td>t equals r times the square root of n minus two, over the square root of one minus r squared.</td></tr>
+<tr><td>Standard error of the intercept</td><td>s_b̂₀ = s_e √(1/n + X̄² / Σ(Xᵢ − X̄)²)</td><td>The standard error of the intercept equals s e times the square root of one over n plus X bar squared over the variation in X.</td></tr>
+<tr><td>t-statistic for the intercept</td><td>t = (b̂₀ − B₀) / s_b̂₀</td><td>t equals the estimated intercept minus the hypothesized intercept, over its standard error.</td></tr>
+<tr><td>Regression with an indicator variable</td><td>RETᵢ = b₀ + b₁EARNᵢ + εᵢ,  EARN ∈ {0, 1}</td><td>Return equals b zero plus b one times the earnings indicator plus error.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ระวังค่าที่ตั้งใน H₀ — slope = 0 และ slope = 1 ให้ t ต่างกัน (4.00 vs 0.80) อ่านโจทย์ให้ครบ</li>
+<li>กับดักข้อสอบ: ซอฟต์แวร์รายงาน t และ p สำหรับ H₀: พารามิเตอร์ = 0 เท่านั้น ถ้าโจทย์ถามค่าอื่นต้องคำนวณเอง</li>
+<li>กับดักข้อสอบ: indicator variable — intercept = กลุ่มที่ X = 0, slope = ผลต่างระหว่างกลุ่ม ไม่ใช่ค่าเฉลี่ยของกลุ่มที่ X = 1</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>hypothesis test</td><td>การทดสอบสมมติฐาน</td></tr>
+<tr><td>standard error</td><td>ค่าคลาดเคลื่อนมาตรฐาน</td></tr>
+<tr><td>fail to reject</td><td>ไม่ปฏิเสธ</td></tr>
+<tr><td>significance level</td><td>ระดับนัยสำคัญ</td></tr>
+<tr><td>indicator variable</td><td>ตัวแปรอินดิเคเตอร์ (0/1)</td></tr>
+<tr><td>p-value</td><td>ค่า p</td></tr>
+<tr><td>Type I error</td><td>ความผิดพลาดชนิดที่ 1</td></tr>
+<tr><td>Type II error</td><td>ความผิดพลาดชนิดที่ 2</td></tr>
+</table></div>
+
+<p><a href="lm10-l4.html">← LM10-L4</a> <a href="lm10-l6.html">LM10-L6 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

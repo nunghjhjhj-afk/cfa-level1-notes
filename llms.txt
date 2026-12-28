@@ -1,0 +1,151 @@
+# CFA Level I Study Notes
+
+> สรุปเนื้อหา CFA Level I ภาษาไทย 14 โมดูล 100 บท: สรุป สูตร กับดักข้อสอบ และคำศัพท์อังกฤษ-ไทย
+
+สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ
+
+## LM1 Rates and Returns
+
+- [LM1-L1 Interest Rates & Their Components](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l1.md): อัตราดอกเบี้ย = real risk-free + พรีเมียมความเสี่ยง
+- [LM1-L2 Holding Period & Arithmetic Mean](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l2.md): ผลตอบแทนช่วงถือครอง และค่าเฉลี่ยเลขคณิต
+- [LM1-L3 Geometric, Harmonic & Other Means](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l3.md): ค่าเฉลี่ยเรขาคณิต ฮาร์โมนิก และการเลือกใช้
+- [LM1-L4 Money-Weighted vs Time-Weighted](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l4.md): ผลตอบแทนถ่วงเงิน (IRR) กับถ่วงเวลา
+- [LM1-L5 Annualized & Continuously Compounded](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l5.md): ผลตอบแทนต่อปี และทบต้นแบบต่อเนื่อง
+- [LM1-L6 Gross, Net, After-Tax, Real & Leveraged](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l6.md): ผลตอบแทนรวม สุทธิ หลังภาษี ที่แท้จริง และใช้เลเวอเรจ
+
+## LM2 Time Value of Money in Finance
+
+- [LM2-L1 PV, FV and Discount Bonds](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l1.md): มูลค่าปัจจุบัน มูลค่าอนาคต และพันธบัตรส่วนลด
+- [LM2-L2 Coupon Bonds and Yield to Maturity](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l2.md): พันธบัตรจ่ายดอกเบี้ย และ YTM
+- [LM2-L3 Annuity Loans and Perpetual Bonds](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l3.md): สินเชื่อผ่อนเท่ากันทุกงวด และพันธบัตรไม่มีวันครบกำหนด
+- [LM2-L4 Valuing Shares: Constant and Changing Growth](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l4.md): มูลค่าหุ้นจากเงินปันผล: โตคงที่และโตเปลี่ยนแปลง
+- [LM2-L5 Implied Return and Implied Growth](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l5.md): ผลตอบแทนและอัตราเติบโตที่ซ่อนอยู่ในราคา
+- [LM2-L6 Cash Flow Additivity and No-Arbitrage](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l6.md): หลักการบวกกระแสเงินสดและไม่มีส่วนต่างราคา
+
+## LM3 Statistical Measures of Asset Returns
+
+- [LM3-L1 Mean, Median, Mode & Outliers](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l1.md): ค่ากลางและการจัดการค่าสุดโต่ง
+- [LM3-L2 Quantiles, IQR & Box Plots](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l2.md): ควอนไทล์ ช่วงระหว่างควอร์ไทล์ และ box plot
+- [LM3-L3 Range, MAD, Variance & SD](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l3.md): ความกระจายของข้อมูล: range, MAD, variance, SD
+- [LM3-L4 Downside Deviation & CV](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l4.md): ความเสี่ยงด้านลบ (target semideviation) และ coefficient of variation
+- [LM3-L5 Skewness](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l5.md): ความเบ้ของการแจกแจงผลตอบแทน
+- [LM3-L6 Kurtosis & Fat Tails](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l6.md): Kurtosis, excess kurtosis และการแจกแจงหางอ้วน
+- [LM3-L7 Choosing the Right Statistic](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l7.md): สรุปทั้ง module: เลือกสถิติให้ตรงโจทย์ และตัวอย่าง Exhibit
+- [LM3-L8 Correlation Between Two Variables](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm3-l8.md): สหสัมพันธ์: scatter plot, covariance, correlation coefficient, ข้อจำกัด, spurious correlation และ Anscombe's quartet
+
+## LM4 Probability Trees and Conditional Expectations
+
+- [LM4-L1 Expected Value, Variance & SD](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l1.md): ค่าคาดหวัง ความแปรปรวน และส่วนเบี่ยงเบนมาตรฐานของตัวแปรสุ่ม
+- [LM4-L2 Probability Trees & Conditional Probability](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l2.md): ต้นไม้ความน่าจะเป็น ความน่าจะเป็นแบบมีเงื่อนไข และกฎความน่าจะเป็นรวม
+- [LM4-L3 Conditional Expected Value & Variance](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l3.md): ค่าคาดหวังและความแปรปรวนแบบมีเงื่อนไข
+- [LM4-L4 Bayes' Formula & Updating Probabilities](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l4.md): สูตรของเบย์ส: ปรับความน่าจะเป็นเมื่อมีข้อมูลใหม่
+- [LM4-L5 Applying Bayes: Tests, Ratings & Events](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l5.md): ประยุกต์ Bayes กับโจทย์ข้อสอบ: การทดสอบ เรตติ้ง และเหตุการณ์หายาก
+
+## LM5 Portfolio Mathematics
+
+- [LM5-L1 Portfolio Expected Return & Covariance](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l1.md): ผลตอบแทนคาดหวังของพอร์ตและโคแวเรียนซ์
+- [LM5-L2 Portfolio Variance & Diversification](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l2.md): ความแปรปรวนของพอร์ตและประโยชน์ของการกระจายความเสี่ยง
+- [LM5-L3 Correlation & Joint Probability Functions](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l3.md): สหสัมพันธ์ การพยากรณ์ด้วยฟังก์ชันความน่าจะเป็นร่วม และความเป็นอิสระ
+- [LM5-L4 Shortfall Risk & Roy's Safety-First Criterion](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l4.md): ความเสี่ยงต่ำกว่าเป้าและเกณฑ์ safety-first ของรอย
+- [LM5-L5 Portfolio Mathematics: Practice & Review](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l5.md): โจทย์รวมและสรุปบททั้งหมดของ LM5
+
+## LM6 Simulation Methods
+
+- [LM6-L1 Continuously Compounded Returns & i.i.d. Returns](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l1.md): ผลตอบแทนแบบทบต้นต่อเนื่อง และสมมติฐาน i.i.d.
+- [LM6-L2 The Lognormal Distribution](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l2.md): การแจกแจงแบบ lognormal และเหตุที่ใช้กับราคาสินทรัพย์
+- [LM6-L3 Monte Carlo Simulation](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l3.md): การจำลองแบบมอนติคาร์โลและการนำไปใช้ในการลงทุน
+- [LM6-L4 Bootstrap Resampling](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l4.md): การสุ่มซ้ำแบบ bootstrap ด้วยข้อมูลที่สังเกตได้
+- [LM6-L5 Monte Carlo vs Bootstrap: Practice & Review](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l5.md): เปรียบเทียบสองวิธี และโจทย์รวม LM6
+
+## LM7 Estimation and Inference
+
+- [LM7-L1 Sampling, Parameters & Sampling Error](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l1.md): ประชากร ตัวอย่าง พารามิเตอร์ สถิติ และ sampling error
+- [LM7-L2 Simple Random, Stratified, Cluster, Convenience & Judgmental Sampling](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l2.md): วิธีการสุ่มตัวอย่าง 5 แบบ และการเลือกใช้
+- [LM7-L3 Central Limit Theorem & Standard Error](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l3.md): ทฤษฎีบทขีดจำกัดกลางและ standard error ของค่าเฉลี่ยตัวอย่าง
+- [LM7-L4 Resampling: Bootstrap & Jackknife](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l4.md): การสุ่มซ้ำ: bootstrap, standard error จาก resample และ jackknife
+- [LM7-L5 Sampling Issues in Practice & Review](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l5.md): ปัญหาการสุ่มในทางปฏิบัติ และโจทย์ทบทวน LM7
+
+## LM8 Hypothesis Testing
+
+- [LM8-L1 Introduction and the Six Steps of Hypothesis Testing](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l1.md): บทนำ: การทดสอบสมมติฐานคืออะไร 6 ขั้นตอน การตั้ง H₀/Hₐ และเลือกสถิติทดสอบ
+- [LM8-L2 Level of Significance, Errors, Power and the Decision Rule](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l2.md): ระดับนัยสำคัญ Type I/II กำลังการทดสอบ ค่าวิกฤติ และ p-value
+- [LM8-L3 Tests of a Single Mean and a Single Variance: Sendar Equity Fund](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l3.md): การทดสอบค่าเฉลี่ยเดี่ยว (t) และความแปรปรวนเดี่ยว (χ²) ด้วยกองทุน Sendar
+- [LM8-L4 Differences Between Means: Independent and Paired Samples](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l4.md): ผลต่างของค่าเฉลี่ย: ตัวอย่างอิสระ (pooled) และตัวอย่างจับคู่ (paired)
+- [LM8-L5 Testing the Equality of Two Variances: the F-Test](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l5.md): การทดสอบความแปรปรวนสองกลุ่มด้วย F: Volatility and Regulation
+- [LM8-L6 Parametric Versus Nonparametric Tests and Practice Problems](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm8-l6.md): การทดสอบ parametric vs nonparametric และสรุปข้อสอบท้ายบท
+
+## LM9 Parametric and Non-Parametric Tests of Independence
+
+- [LM9-L1 Introduction: Correlation, Independence, and Types of Tests](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l1.md): บทนำ: ทดสอบสหสัมพันธ์และความเป็นอิสระ รูปแบบสมมติฐาน และ parametric vs nonparametric
+- [LM9-L2 Parametric Test of a Correlation](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l2.md): การทดสอบ correlation แบบ parametric (Pearson): สถิติ t, ขนาดตัวอย่าง, ตัวอย่างหนังสือ 1–2
+- [LM9-L3 Non-Parametric Test of Correlation: The Spearman Rank Correlation](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l3.md): การทดสอบ nonparametric: Spearman rank correlation ขั้นตอนการจัดอันดับ ตัวอย่างอัตราแลกเปลี่ยนและ alpha กับค่าธรรมเนียม
+- [LM9-L4 Tests of Independence Using Contingency Table Data](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l4.md): ตาราง contingency และ chi-square test of independence: ค่าคาดหวัง สถิติ χ² และ standardized residual
+- [LM9-L5 Worked Examples: ESG Ratings and the Dividend–Leverage Question Set](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l5.md): ตัวอย่างทำตามขั้น: Example 4 (ESG 500 บริษัท) และชุดโจทย์ dividend–financial leverage (250 บริษัท)
+- [LM9-L6 Practice Problems and Choosing the Right Test](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l6.md): โจทย์ท้ายบท (Practice Problems 1–2) และสรุปการเลือกสถิติทดสอบ
+
+## LM10 Simple Linear Regression
+
+- [LM10-L1 Introduction: What Simple Linear Regression Does](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l1.md): บทนำ: regression คืออะไร ตัวแปรตาม/ตัวแปรอิสระ ตัวอย่าง ROA กับ CAPEX และโมเดล Yᵢ = b₀ + b₁Xᵢ + εᵢ
+- [LM10-L2 Estimating the Regression Line: Least Squares](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l2.md): ประมาณเส้นถดถอยด้วยกำลังสองน้อยที่สุด (OLS): slope, intercept, residual, r และตัวอย่าง ROA / NPM
+- [LM10-L3 The Four Assumptions and Residual Plots](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l3.md): สมมติฐาน 4 ข้อของ SLR: linearity, homoskedasticity, independence, normality และการดูกราฟ residual
+- [LM10-L4 Analysis of Variance, R², and the F-Test](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l4.md): แยกความแปรผัน SST = SSR + SSE, สัมประสิทธิ์กำหนด R², MSR/MSE และ F-test ของโมเดล
+- [LM10-L5 Testing the Slope and Intercept, Indicator Variables, and p-Values](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l5.md): ทดสอบ slope และ intercept ด้วย t-test, ตัวแปร indicator (dummy), ค่า p-value และกรณี outlier
+- [LM10-L6 ANOVA Table, Standard Error of Estimate, and Prediction Intervals](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l6.md): ตาราง ANOVA, standard error of the estimate, ค่าพยากรณ์ Ŷf และช่วงพยากรณ์ (prediction interval)
+- [LM10-L7 Functional Forms: Log-Lin, Lin-Log, and Log-Log](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l7.md): รูปแบบฟังก์ชันเมื่อความสัมพันธ์ไม่เป็นเส้นตรง: log-lin, lin-log, log-log และการเลือกรูปแบบที่ดีที่สุด
+- [LM10-L8 Practice Problems: Putting It All Together](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l8.md): โจทย์ฝึกของบท (ข้อ 1–38) และเฉลย: ทำนาย, indicator, R², t/F-test, ความไม่เอนเอียง, prediction interval และ log-lin
+
+## LM11 Introduction to Big Data Techniques
+
+- [LM11-L1 Fintech and Why It Matters for Quantitative Investing](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l1.md): fintech คืออะไร เปลี่ยนวงการลงทุนอย่างไร และสองด้านที่เกี่ยวกับการวิเคราะห์เชิงปริมาณ: ชุดข้อมูลขนาดใหญ่กับเครื่องมือ AI
+- [LM11-L2 Big Data: Volume, Velocity, Variety and Veracity](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l2.md): Big Data คืออะไร ข้อมูลแบบดั้งเดิมกับข้อมูลทางเลือก สาม V คือ volume, velocity, variety, V ที่สี่ veracity และข้อมูลแบบ structured, semistructured, unstructured
+- [LM11-L3 Sources of Big Data, Alternative Data and Their Challenges](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l3.md): แหล่งข้อมูล Big Data ห้าแหล่ง ข้อมูลทางเลือกสามกลุ่ม (บุคคล กระบวนการธุรกิจ เซนเซอร์) Internet of Things ประเด็นกฎหมายและจริยธรรม และความท้าทายด้านคุณภาพข้อมูล
+- [LM11-L4 Artificial Intelligence, Machine Learning and Model Fit](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l4.md): AI และ machine learning คืออะไร การแบ่งข้อมูลเป็น training, validation, test และปัญหา overfitting, underfitting กับโมเดลแบบ black box
+- [LM11-L5 Types of Machine Learning, Neural Networks and Applications](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l5.md): supervised, unsupervised และ deep learning, neural network ตั้งแต่ปี 1958, ความก้าวหน้าของ AI นอกวงการการเงิน และการใช้ ML วิเคราะห์ข้อมูลทางเลือก
+- [LM11-L6 Data Science: Processing Methods and Visualization](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l6.md): data science คืออะไร วิธีประมวลผลข้อมูลห้าแบบ (capture, curation, storage, search, transfer) low-latency เทียบ high-latency และเทคนิคแสดงภาพข้อมูล เช่น tag cloud
+- [LM11-L7 Text Analytics, NLP, Programming Languages and Practice Problems](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm11-l7.md): text analytics และ natural language processing ตัวอย่างใช้งานในการลงทุน ภาษาโปรแกรมและฐานข้อมูลที่ใช้ใน data science และโจทย์ท้ายบท 3 ข้อพร้อมเฉลย
+
+## EQ1 Market Organization and Structure
+
+- [EQ1-L1 The Functions of the Financial System](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l1.md): หกวัตถุประสงค์ที่คนใช้ระบบการเงิน สามหน้าที่หลัก อัตราดอกเบี้ยดุลยภาพ และการจัดสรรทุนอย่างมีประสิทธิภาพ พร้อมแยก investor ออกจาก information-motivated trader
+- [EQ1-L2 Classifying Assets and Markets, and the Main Securities](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l2.md): การแบ่งประเภทสินทรัพย์และตลาด (public/private, primary/secondary, money/capital, traditional/alternative) และหลักทรัพย์หลัก: ตราสารหนี้ หุ้น และกองทุนรวม
+- [EQ1-L3 ETFs, Hedge Funds, Currencies, Commodities and Real Assets](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l3.md): ETF กับ authorized participant, ABS และ tranche, hedge fund, สกุลเงินและตลาด spot, สินค้าโภคภัณฑ์ และสินทรัพย์จริง (REIT, MLP)
+- [EQ1-L4 Contracts: Forwards, Futures, Swaps, Options and Insurance](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l4.md): สัญญา forward, futures (clearinghouse และ margin), swap, option, CFD, insurance และ CDS พร้อมตัวอย่างคำนวณ margin call ของ futures
+- [EQ1-L5 Financial Intermediaries I: Brokers, Exchanges, Dealers and Arbitrageurs](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l5.md): ตัวกลางทางการเงินที่เชื่อมผู้ซื้อกับผู้ขาย: broker, block broker, investment bank, exchange, ATS/dark pool, dealer, arbitrageur และความต่างระหว่าง dealer กับ arbitrageur
+- [EQ1-L6 Financial Intermediaries II: Securitizers, Banks, Insurers, Clearing and Custody](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l6.md): securitization และ SPV, depository institution, บริษัทประกัน (fraud, moral hazard, adverse selection), clearinghouse, custodian และสรุปบทบาทของตัวกลาง
+- [EQ1-L7 Positions, Short Selling and Leveraged Positions](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l7.md): ตำแหน่ง long/short, การขายชอร์ต (rebate rate, on special), leverage ratio, ผลตอบแทนจากการซื้อด้วย margin และราคาที่โดน margin call
+- [EQ1-L8 Orders: Execution, Validity and Clearing Instructions](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l8.md): คำสั่งซื้อขาย: market/limit/marketable limit, order book, making/taking a market, hidden/iceberg, day/GTC/IOC/on-close, stop order และ clearing instruction
+- [EQ1-L9 Primary Security Markets: IPOs, Underwriting and Other Offerings](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l9.md): ตลาดแรก: IPO, book building, underwritten vs best efforts, ค่าธรรมเนียม ~7%, private placement, shelf registration, DRP, rights offering และการประมูลพันธบัตรรัฐบาล
+- [EQ1-L10 Secondary Markets: Sessions, Quote-Driven, Order-Driven and Brokered Markets](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l10.md): ตลาดรอง: call vs continuous, quote-driven/order-driven/brokered, order precedence, uniform/discriminatory/derivative pricing และ transparency
+- [EQ1-L11 Well-Functioning Financial Systems and Market Regulation](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l11.md): ระบบการเงินที่ทำงานดี (complete, operationally efficient, informationally efficient), วัตถุประสงค์ 6 ข้อของการกำกับดูแลตลาด, SRO และสรุปบท
+- [EQ1-L12 End-of-Reading Practice Problems and Solutions](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq1-l12.md): ข้อสอบท้ายบท 37 ข้อ — เลือกข้อที่ใช้ทดสอบแนวคิดหลักและคำนวณ พร้อมเฉลยและวิธีคิดตามหนังสือ
+
+## EQ2 Security Market Indexes
+
+- [EQ2-L1 What a Security Market Index Is: Price Return, Total Return and the Divisor](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l1.md): ที่มาของดัชนีตลาดหลักทรัพย์ นิยาม ดัชนี price return vs total return และตัวหาร (divisor)
+- [EQ2-L2 Index Construction Decisions and Price Weighting](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l2.md): การเลือก target market จำนวนหลักทรัพย์ กฎการคัดเลือก และวิธีถ่วงน้ำหนักแบบ price weighting (Exhibit 1–2: การแตกพาร์ divisor)
+- [EQ2-L3 Equal Weighting and Market-Capitalization Weighting](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l3.md): การถ่วงน้ำหนักแบบเท่ากัน และแบบ market cap (Exhibit 3–4) เปรียบเทียบผลตอบแทนและน้ำหนักของหลักทรัพย์ A
+- [EQ2-L4 Float-Adjusted Market-Cap Weighting and Fundamental Weighting](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l4.md): การถ่วงน้ำหนักแบบ float-adjusted market cap (Exhibit 5) และแบบ fundamental พร้อมผลต่อ momentum/value tilt
+- [EQ2-L5 Index Management: Rebalancing and Reconstitution](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l5.md): การปรับน้ำหนัก (rebalancing) vs การเปลี่ยนองค์ประกอบ (reconstitution) ผลต่อ turnover และตัวอย่าง Russell 2000
+- [EQ2-L6 Uses of Security Market Indexes](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l6.md): การใช้ดัชนี: วัดความเชื่อมั่นตลาด, proxy สำหรับผลตอบแทน/ความเสี่ยง/alpha, proxy ของ asset class, benchmark และพอร์ตต้นแบบของ ETF
+- [EQ2-L7 Equity Indexes: Broad Market, Multi-Market, Sector and Style](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l7.md): ดัชนีหุ้น 4 แบบ: broad market, multi-market (MSCI, GDP-weighted), sector และ style (ขนาด, value/growth, turnover จากการย้ายกลุ่ม)
+- [EQ2-L8 Fixed-Income Indexes: Challenges and Types](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l8.md): ดัชนีตราสารหนี้: ปัญหาการสร้าง/จำลอง (จำนวนหลักทรัพย์ ราคา สภาพคล่อง) และประเภทดัชนี (aggregate, sector, style, specialized)
+- [EQ2-L9 Indexes for Alternative Investments and Representative Indexes Worldwide](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l9.md): ดัชนีสินทรัพย์ทางเลือก: commodity (futures, roll yield), real estate, hedge fund (survivorship bias) และตารางดัชนีตัวแทนทั่วโลก + สรุปบท
+- [EQ2-L10 Practice Problems and Worked Solutions](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq2-l10.md): โจทย์ท้ายบท 34 ข้อ (หน้า 111–117) และเฉลยละเอียด: ผลตอบแทนดัชนีแต่ละวิธี และดัชนีแต่ละประเภท
+
+## EQ3 Market Efficiency
+
+- [EQ3-L1 Why Market Efficiency Matters and What an Efficient Market Is](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l1.md): ทำไมนักลงทุน ผู้กำกับดูแล และผู้จัดการกองทุนต้องสนใจ market efficiency · นิยามตลาดมีประสิทธิภาพ กรอบเวลาของการปรับราคา และเฉพาะข่าว 'ที่ไม่ได้คาดไว้'
+- [EQ3-L2 Market Value versus Intrinsic Value](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l2.md): market value vs intrinsic value (fundamental value) · undervalued / overvalued · ผลต่อ active และ passive · ตัวอย่างที่ 3
+- [EQ3-L3 Factors Affecting Efficiency: Participants, Information and Regulation](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l3.md): ปัจจัยที่เพิ่ม/ลดประสิทธิภาพ: จำนวนผู้ร่วมตลาด การเข้าถึงข้อมูลและการเปิดเผย กฎห้าม insider trading และ Regulation FD
+- [EQ3-L4 Factors Affecting Efficiency: Limits to Trading and Trading Costs](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l4.md): อุปสรรคต่อ arbitrage และ short selling ต้นทุนธุรกรรมและต้นทุนหาข้อมูล (Grossman–Stiglitz) และมุมมองสมัยใหม่ว่าตลาด 'ไม่มีประสิทธิภาพ' เมื่อไร
+- [EQ3-L5 Forms of Market Efficiency: Fama's Framework and the Weak Form](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l5.md): กรอบสามรูปแบบของ Fama · นิยาม abnormal return · weak form, serial correlation, กฎการซื้อขายทางเทคนิค และ random walk
+- [EQ3-L6 Semi-Strong and Strong Forms, and the Event Study](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l6.md): semi-strong form (รวม weak form) · ขั้นตอน event study · ตัวอย่างข่าวและราคา (Example 6) · strong form และผลทดสอบ
+- [EQ3-L7 Implications of the Efficient Market Hypothesis](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l7.md): ผลต่อ fundamental analysis, technical analysis และการเลือก active หรือ passive · บทบาทของผู้จัดการกองทุน
+- [EQ3-L8 Market Anomalies: Concept, Data Mining and Time-Series Anomalies](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l8.md): anomaly คืออะไร · data mining · January effect, calendar anomalies, momentum และ overreaction
+- [EQ3-L9 Cross-Sectional and Other Anomalies, and What They Imply for Investors](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l9.md): size effect, value effect และแบบจำลอง Fama–French · closed-end fund discount, earnings surprise, IPO · การพยากรณ์ผลตอบแทน · บทสรุปเชิงปฏิบัติ
+- [EQ3-L10 Behavioral Finance and Market Anomalies](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l10.md): พฤติกรรมการลงทุน: loss aversion, herding, overconfidence, information cascades และอคติอื่น ๆ · behavioral finance กับตลาดมีประสิทธิภาพ · สรุปบท
+- [EQ3-L11 Practice Problems and Worked Solutions](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/eq3-l11.md): โจทย์ท้ายบท 26 ข้อ (หน้า 152–155) และเฉลย (หน้า 156–157): intrinsic/market value, ปัจจัยด้านประสิทธิภาพ, สามรูปแบบ, anomalies, behavioral finance
+
+## Optional
+
+- [ทุกบทในไฟล์เดียว](https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/llms-full.txt)

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM2-L4 Valuing Shares: Constant and Changing Growth</title>
+<meta name="description" content="มูลค่าหุ้นจากเงินปันผล: โตคงที่และโตเปลี่ยนแปลง">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l4.html">
+<link rel="alternate" type="text/markdown" href="lm2-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM2 Time Value of Money in Finance · <a href="lm2-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM2-L4 · Valuing Shares: Constant and Changing Growth</h1>
+<p class="m">มูลค่าหุ้นจากเงินปันผล: โตคงที่และโตเปลี่ยนแปลง</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความ PV ของตราสารหนี้และตราสารทุน (ช่วงนี้เน้นหุ้น)</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>หุ้นไม่มีวันครบกำหนด จึงตีมูลค่าด้วยผลรวม PV ของเงินปันผลที่คาดว่าจะได้ หรือเงินปันผลบวกราคาขายที่คาดไว้ตอนสิ้นสุดระยะลงทุน</li>
+<li>(1) เงินปันผลคงที่ (2) เงินปันผลโตด้วยอัตราคงที่ g (3) อัตราเติบโตเปลี่ยนแปลง เช่น โตเร็วก่อนแล้วชะลอ</li>
+<li>PV = D/r เหมือนพันธบัตรไม่มีวันครบกำหนด และใช้ได้กับหุ้นบุริมสิทธิ ตัวอย่าง Shipline PLC จ่าย GBP1.50 ต่อปี ผู้ถือต้องการผลตอบแทน 15% → GBP1.50/0.15 = GBP10.00</li>
+<li>D(t+1) = D(t)(1 + g) และรวมอนุกรมทุกงวดได้ PV = D₁/(r − g) = D₀(1 + g)/(r − g) โดยต้อง r &gt; g</li>
+<li>Shipline: D₀ = 1.50, g = 6%, r = 15% → D₁ = 1.59 → PV = 1.59/(0.15 − 0.06) = GBP17.67 เทียบกับ GBP10.00 เมื่อไม่โต</li>
+<li>โต g_S เป็นเวลา n ปี แล้วโต g_L ตลอดไป PV = Σ(เงินปันผลช่วงแรกที่คิดลด) + ค่าปลายทาง E(S_n) ที่คิดลดกลับมา โดย E(S_n) = D(n+1)/(r − g_L)</li>
+<li>ขั้นแรก: PV ของ D₁–D₃ = 1.383 + 1.274 + 1.175 ≈ 3.83 · ขั้นสอง: D₄ = 1.787 × 1.02 = 1.823 → ค่าปลายทาง = 1.823/0.13 = 14.02 → คิดลด 3 ปี = 9.22 → รวม GBP13.05</li>
+<li>ถ้า g_L = 0% ราคา ≈ 11.66 · 2% = 13.05 · 4% = 14.94 · 6% = 17.67 (เท่ากับกรณีโต 6% ตลอด) ยิ่งโตระยะยาวสูง ราคายิ่งไวต่อ r − g</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Constant dividend (10)</td><td>PV = D / r</td><td>P V equals D divided by r.</td></tr>
+<tr><td>Constant growth (14)</td><td>PV = D₁ / (r − g) = D₀(1 + g) / (r − g)</td><td>P V equals D one, divided by r minus g.</td></tr>
+<tr><td>Terminal value (17)</td><td>E(S_n) = D_{n+1} / (r − g_L)</td><td>The expected price at time n equals D sub n plus one, divided by r minus g sub L.</td></tr>
+<tr><td>Two-stage value (16)</td><td>PV = Σ D_t/(1+r)^t + E(S_n)/(1+r)^n</td><td>P V equals the sum of discounted dividends in stage one, plus the discounted terminal value.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>สูตรโตคงที่ใช้ D₁ (ปันผลงวดถัดไป) ไม่ใช่ D₀ ถ้าโจทย์ให้ปันผลที่เพิ่งจ่าย ต้องคูณ (1 + g) ก่อน</li>
+<li>ต้อง r &gt; g ถ้า g ≥ r สูตรใช้ไม่ได้ ในแบบสองช่วง ค่าปลายทางใช้ g ระยะยาว (g_L) และต้องคิดลดกลับ n ปี</li>
+<li>ราคาสองช่วงโต: อย่าลืมบวกส่วน PV ของปันผลช่วงแรกกับค่าปลายทางที่คิดลดแล้ว ผิดบ่อยที่สุดคือลืมคิดลดค่าปลายทาง</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>dividend</td><td>เงินปันผล</td></tr>
+<tr><td>preferred share</td><td>หุ้นบุริมสิทธิ</td></tr>
+<tr><td>constant growth rate</td><td>อัตราเติบโตคงที่</td></tr>
+<tr><td>in perpetuity</td><td>ตลอดไป</td></tr>
+<tr><td>terminal value</td><td>มูลค่าปลายทาง</td></tr>
+<tr><td>required return</td><td>ผลตอบแทนที่ผู้ลงทุนต้องการ</td></tr>
+<tr><td>share price</td><td>ราคาหุ้น</td></tr>
+<tr><td>geometric series</td><td>อนุกรมเรขาคณิต</td></tr>
+</table></div>
+
+<p><a href="lm2-l3.html">← LM2-L3</a> <a href="lm2-l5.html">LM2-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L3 The Four Assumptions and Residual Plots</title>
+<meta name="description" content="สมมติฐาน 4 ข้อของ SLR: linearity, homoskedasticity, independence, normality และการดูกราฟ residual">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l3.html">
+<link rel="alternate" type="text/markdown" href="lm10-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L3 · The Four Assumptions and Residual Plots</h1>
+<p class="m">สมมติฐาน 4 ข้อของ SLR: linearity, homoskedasticity, independence, normality และการดูกราฟ residual</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายสมมติฐานของโมเดล simple linear regression และอธิบายว่ากราฟ residual ช่วยชี้การละเมิดสมมติฐานได้อย่างไร</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ถ้าสมมติฐานถูกละเมิด การประมาณและการทดสอบจะเชื่อถือไม่ได้ กราฟ residual ที่ดีควรดูสุ่ม ไม่มีรูปแบบ</li>
+<li>Yᵢ = b₀e^(b₁Xᵢ) + εᵢ ไม่เป็นเชิงเส้นใน b₁ จึงใช้ simple linear regression ตรง ๆ ไม่ได้ ต้องแปลงรูปก่อน (ดูบทเรียน functional forms)</li>
+<li>กราฟ residual ที่โค้งขึ้นลงเป็นสัญญาณว่าไม่ linear เส้นตรงทำนายต่ำเกิน/สูงเกินเป็นช่วง ๆ</li>
+<li>ถ้าความกระจายของ residual เปลี่ยนไปตามค่า X หรือตามช่วงเวลา แสดงว่าละเมิดสมมติฐานนี้</li>
+<li>central bank ฝืนให้ดอกเบี้ยต่ำในช่วงหลัง จึงมีสองระบอบ (regime) กรอบ ±2 SD ของ Regime 2 กว้างกว่า Regime 1 มาก</li>
+<li>เส้นเดียวที่ใช้ทั้ง 16 ปีจึงเป็นค่าเฉลี่ยที่หลอกตา residual ที่แยกเป็นสองกลุ่มที่ความแปรปรวนต่างกันเป็นสัญญาณของ regime ที่ต่างกัน</li>
+<li>สมมติฐานนี้ยังจำเป็นต่อการประมาณความแปรปรวนของ b̂₀ และ b̂₁ ให้ถูกต้อง เพื่อใช้ในการทดสอบสมมติฐาน</li>
+<li>กราฟ residual กระโดดขึ้นทุกไตรมาส 4 แล้วลงกลับ ซึ่งเป็นรูปแบบ → ละเมิด independence</li>
+<li>ควรดูการแจกแจงของตัวแปรหา outlier และดู residual ด้วย histogram หรือ normal probability plot</li>
+<li>จึงสำคัญกับตัวอย่างเล็ก ๆ มากกว่า</li>
+<li>กราฟ residual เป็นรูปตัว U อาจมีทั้ง heteroskedasticity, ขาด independence และไม่ normal (n=15 เล็ก)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Homoskedasticity</td><td>E(εᵢ²) = σ²_ε  for i = 1, …, n</td><td>The expected squared error is the same constant sigma squared for every observation.</td></tr>
+<tr><td>Nonlinear (in the parameters) example</td><td>Yᵢ = b₀ e^(b₁Xᵢ) + εᵢ</td><td>This model is not linear in b one.</td></tr>
+<tr><td>Independence</td><td>residuals εᵢ are uncorrelated across observations</td><td>The residuals are uncorrelated across observations.</td></tr>
+<tr><td>Normality</td><td>εᵢ ~ Normal (the residuals, not Y or X)</td><td>The residuals are normally distributed.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: normality ใช้กับ residual / error term ไม่ใช่ตัวแปรตามหรือตัวแปรอิสระ</li>
+<li>กับดักข้อสอบ: 'linear' หมายถึงเป็นเชิงเส้นในพารามิเตอร์ b₀, b₁ (การแปลง log ของ X หรือ Y ยังใช้ได้ ดูบทเรียนที่ 7)</li>
+<li>กับดักข้อสอบ: residual เป็นกลุ่มที่ความกระจายต่างกัน = heteroskedasticity · residual ซ้ำตามฤดูกาล = autocorrelation</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>linearity</td><td>ความเป็นเส้นตรง</td></tr>
+<tr><td>homoskedasticity</td><td>ความแปรปรวนคงที่</td></tr>
+<tr><td>heteroskedasticity</td><td>ความแปรปรวนไม่คงที่</td></tr>
+<tr><td>autocorrelation</td><td>สหสัมพันธ์ในตัวเอง</td></tr>
+<tr><td>normality</td><td>การแจกแจงปกติ</td></tr>
+<tr><td>residual plot</td><td>กราฟ residual</td></tr>
+<tr><td>regime</td><td>ระบอบ/ช่วงนโยบาย</td></tr>
+<tr><td>outlier</td><td>ค่านอกแถว</td></tr>
+</table></div>
+
+<p><a href="lm10-l2.html">← LM10-L2</a> <a href="lm10-l4.html">LM10-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

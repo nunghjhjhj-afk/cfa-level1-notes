@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM6-L4 Bootstrap Resampling</title>
+<meta name="description" content="การสุ่มซ้ำแบบ bootstrap ด้วยข้อมูลที่สังเกตได้">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l4.html">
+<link rel="alternate" type="text/markdown" href="lm6-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM6 Simulation Methods · <a href="lm6-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM6-L4 · Bootstrap Resampling</h1>
+<p class="m">การสุ่มซ้ำแบบ bootstrap ด้วยข้อมูลที่สังเกตได้</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการใช้ bootstrap resampling ในการจำลองจากข้อมูลที่สังเกตได้</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Bootstrap ใช้คอมพิวเตอร์สุ่มซ้ำจากตัวอย่างเดิมเพื่อประมาณการแจกแจงของสถิติ โดยไม่ต้องมีสูตรเชิงวิเคราะห์เช่น z-statistic หรือ t-statistic</li>
+<li>เราไม่รู้หน้าตาของประชากร มีแค่ตัวอย่างขนาด n ที่สุ่มมา จึง “จำลองการสุ่มจากประชากร” ด้วยการสุ่มจากตัวอย่างนั้น</li>
+<li>ดึงทีละค่าแล้วใส่คืน (replacement) บางค่าจึงถูกเลือกซ้ำหลายครั้ง บางค่าไม่ถูกเลือกเลย ขนาดของ resample = n เท่าตัวอย่างเดิม</li>
+<li>คำนวณสถิติ (เช่น mean, median) จากทุก resample ทำซ้ำหลายพันครั้ง → ได้การแจกแจงของสถิตินั้น ใช้หา standard error (SD ของค่าประมาณ) และ confidence interval</li>
+<li>ค่าเฉลี่ยตัวอย่าง = 6 · resample ตัวอย่าง {4, 4, 8, 10, 10} มี mean 7.2 และ median 8 · จำนวน resample ที่เรียงลำดับได้ = 5⁵ = 3,125</li>
+<li>ต่างจาก Monte Carlo ที่ผู้วิเคราะห์ระบุการแจกแจงของ risk factor · ในการจำลองมูลค่า claim ด้วย bootstrap ขั้นตอนเหมือน Monte Carlo เกือบทั้งหมด ต่างแค่ที่มาของตัวแปรสุ่ม (สุ่มจากราคาที่เปลี่ยนในอดีต)</li>
+<li>ทำง่าย ไม่ต้องสมมติรูปการแจกแจงประชากร และประเมินสถิติที่ไม่มีสูตรได้ (เช่น median) จึงให้การประมาณที่ดีในหลายกรณี</li>
+<li>ได้ค่าประมาณทางสถิติ ไม่ใช่คำตอบแน่นอน · ถ้าตัวอย่างเดิมไม่สะท้อนประชากร (เช่น ไม่มีช่วงวิกฤต) ผลก็พลาดตามไปด้วย · ไม่สร้างเหตุการณ์ที่ไม่เคยอยู่ในข้อมูล</li>
+<li>โอกาสที่ค่าหนึ่งไม่ถูกเลือกเลยใน n ครั้ง = (1 − 1/n)ⁿ → 0.328 เมื่อ n = 5 และเข้าใกล้ 1/e ≈ 0.368 เมื่อ n ใหญ่ ดังนั้น ~63% ของค่าดั้งเดิมปรากฏอย่างน้อยหนึ่งครั้ง</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Bootstrap standard error</td><td>SE(θ̂) ≈ standard deviation of the B bootstrap estimates</td><td>The standard error is approximately the standard deviation of the B bootstrap estimates.</td></tr>
+<tr><td>Chance an item is left out of one resample</td><td>(1 − 1/n)ⁿ → 1/e ≈ 0.368</td><td>The chance that an item is never drawn is one minus one over n, to the power n.</td></tr>
+<tr><td>Number of ordered resamples</td><td>nⁿ</td><td>There are n to the power n ordered resamples of size n.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: bootstrap สุ่มจาก “ตัวอย่าง” ไม่ใช่จาก “ประชากร” และต้องใส่คืนเสมอ</li>
+<li>กับดักข้อสอบ: ขนาดของ resample = ขนาดตัวอย่างเดิม (ไม่เล็กกว่า)</li>
+<li>กับดักข้อสอบ: bootstrap ไม่สร้างเหตุการณ์ที่ไม่เคยเกิดในข้อมูล (ต่างจาก Monte Carlo ที่กำหนดการแจกแจงได้)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>bootstrap</td><td>บูตสแตรป (สุ่มซ้ำจากตัวอย่าง)</td></tr>
+<tr><td>resample</td><td>ตัวอย่างที่สุ่มซ้ำ</td></tr>
+<tr><td>with replacement</td><td>แบบใส่คืน</td></tr>
+<tr><td>empirical distribution</td><td>การแจกแจงเชิงประจักษ์</td></tr>
+<tr><td>sampling distribution</td><td>การแจกแจงของสถิติตัวอย่าง</td></tr>
+<tr><td>representative</td><td>เป็นตัวแทนที่ดี</td></tr>
+<tr><td>standard error</td><td>ค่าคลาดเคลื่อนมาตรฐาน</td></tr>
+<tr><td>to mimic</td><td>เลียนแบบ</td></tr>
+</table></div>
+
+<p><a href="lm6-l3.html">← LM6-L3</a> <a href="lm6-l5.html">LM6-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

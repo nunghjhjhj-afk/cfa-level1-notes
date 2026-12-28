@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM5-L2 Portfolio Variance &amp; Diversification</title>
+<meta name="description" content="ความแปรปรวนของพอร์ตและประโยชน์ของการกระจายความเสี่ยง">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l2.html">
+<link rel="alternate" type="text/markdown" href="lm5-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM5 Portfolio Mathematics · <a href="lm5-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM5-L2 · Portfolio Variance &amp; Diversification</h1>
+<p class="m">ความแปรปรวนของพอร์ตและประโยชน์ของการกระจายความเสี่ยง</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความ variance และ SD ของผลตอบแทนพอร์ต</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>σ²(Rp) = Σᵢ Σⱼ wᵢ wⱼ Cov(Rᵢ,Rⱼ) ทุกคู่ (i, j) รวมคู่ i = j ซึ่งก็คือ wᵢ²σᵢ²</li>
+<li>σ²(Rp) = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov(R₁,R₂) และใช้ Cov = ρσ₁σ₂ ได้ถ้าโจทย์ให้ correlation</li>
+<li>E₁ = 4%, E₂ = 8%, σ₁ = 6%, σ₂ = 15%, ρ = 0.30 → Cov = 0.30(6)(15) = 27 · E(Rp) = 0.40(4) + 0.60(8) = 6.4% · σ² = 0.16(36) + 0.36(225) + 2(0.40)(0.60)(27) = 5.76 + 81 + 12.96 = 99.72 → σ = 9.99%</li>
+<li>σ²(Rp) = w₁²σ₁² + w₂²σ₂² + w₃²σ₃² + 2w₁w₂Cov₁₂ + 2w₁w₃Cov₁₃ + 2w₂w₃Cov₂₃ ตัวคูณ 2 มาจากคู่ที่นับสองทิศ</li>
+<li>ความแปรปรวน 400, 81, 441 · Cov(S&amp;P,Bonds) = 45, Cov(S&amp;P,EAFE) = 189, Cov(Bonds,EAFE) = 38 → 100 + 5.0625 + 27.5625 + 11.25 + 47.25 + 4.75 = 195.875 → σ = 13.99%</li>
+<li>เทอม variance เพียงสามเทอมรวม 100 + 5.0625 + 27.5625 = 132.625 (σ = 11.52%) ถ้า covariance เป็น 0 ความเสี่ยงจะลดลงเหลือ 11.52% และถ้า covariance เป็นลบ ความเสี่ยงจะลดลงอีก</li>
+<li>ผลตอบแทนคาดหวังคงเดิม แต่ความเสี่ยงของพอร์ตลดลงเมื่อ covariance (หรือ correlation) ต่ำลง นี่คือแก่นของ modern portfolio theory</li>
+<li>σ² = 0.04(196) + 0.09(225) + 0.25(400) + 2(0.20)(0.30)(105) + 2(0.20)(0.50)(140) + 2(0.30)(0.50)(150) = 7.84 + 20.25 + 100 + 12.6 + 28 + 45 = 213.69</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Two-asset portfolio variance</td><td>σ²(Rp) = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov(R₁,R₂)</td><td>Sigma squared of R p equals w one squared sigma one squared, plus w two squared sigma two squared, plus two w one w two times the covariance.</td></tr>
+<tr><td>General portfolio variance</td><td>σ²(Rp) = Σᵢ Σⱼ wᵢ wⱼ Cov(Rᵢ,Rⱼ)</td><td>Sigma squared of R p equals the double sum of w i, w j and the covariance of R i and R j.</td></tr>
+<tr><td>Covariance from correlation</td><td>Cov(R₁,R₂) = ρ σ₁ σ₂</td><td>Covariance equals rho times sigma one times sigma two.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ลืมยกกำลังสองของ weight (w², ไม่ใช่ w) และลืมตัวคูณ 2 หน้าเทอม covariance</li>
+<li>กับดักข้อสอบ: ผลลัพธ์ของสูตรคือ variance ถ้าโจทย์ถาม SD ต้องถอดราก (195.875 → 13.99%)</li>
+<li>กับดักข้อสอบ: ถ้าโจทย์ให้ correlation ต้องแปลงเป็น covariance ด้วย Cov = ρσ₁σ₂ ก่อนใส่สูตร</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>diversification</td><td>การกระจายความเสี่ยง</td></tr>
+<tr><td>decompose</td><td>แยกส่วนประกอบ</td></tr>
+<tr><td>compact</td><td>กระชับ</td></tr>
+<tr><td>cross-product</td><td>ผลคูณไขว้</td></tr>
+<tr><td>all else equal</td><td>เมื่อปัจจัยอื่นคงที่</td></tr>
+<tr><td>contribution</td><td>ส่วนที่มีผล</td></tr>
+<tr><td>square root</td><td>รากที่สอง</td></tr>
+<tr><td>perfectly</td><td>อย่างสมบูรณ์</td></tr>
+</table></div>
+
+<p><a href="lm5-l1.html">← LM5-L1</a> <a href="lm5-l3.html">LM5-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

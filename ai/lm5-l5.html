@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM5-L5 Portfolio Mathematics: Practice &amp; Review</title>
+<meta name="description" content="โจทย์รวมและสรุปบททั้งหมดของ LM5">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l5.html">
+<link rel="alternate" type="text/markdown" href="lm5-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM5 Portfolio Mathematics · <a href="lm5-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM5-L5 · Portfolio Mathematics: Practice &amp; Review</h1>
+<p class="m">โจทย์รวมและสรุปบททั้งหมดของ LM5</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>ทบทวนทั้งบท: ผลตอบแทน ความเสี่ยง correlation และ safety-first</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>เลือกใช้ % ทั้งหมดหรือทศนิยมทั้งหมด ผลลัพธ์เท่ากัน (variance 400%² = 0.0400) แต่อย่าสลับกลางทาง</li>
+<li>ขั้นตอน: (1) E(Rp) = Σ wE (2) Cov = ρσ₁σ₂ (3) σ² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov (4) σ = √σ²</li>
+<li>ตัวอย่าง w = 0.60/0.40, σ = 20%/10%: ρ = 1 → σp = 16% (ค่าเฉลี่ยถ่วง) · ρ = 0.5 → 14.42% · ρ = 0 → 12.65% · ρ = −1 → |12 − 4| = 8%</li>
+<li>ρ = +1 → σp = w₁σ₁ + w₂σ₂ ไม่มีประโยชน์จากการกระจาย · ยิ่ง ρ ลดลง ประโยชน์ยิ่งมาก</li>
+<li>Cov = 0.20(12)(25) = 60 · นำไปใส่สูตร variance พอร์ต (ต้องรู้ weights)</li>
+<li>ลบ 5 เส้นทแยง = 20 · สมมาตร → 10 ค่าที่ไม่ซ้ำ</li>
+<li>(1) หา R_L = ถอน ÷ มูลค่าพอร์ต (2) SFR = (E − R_L)/σ ทุกพอร์ต (3) เลือกสูงสุด (4) ถ้าถามความน่าจะเป็น ใช้ N(−SFR)</li>
+<li>σ² = 213.69 → σ = 14.62% (ตรวจด้วยเทอม variance 128.09 และเทอม covariance 85.6)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Perfectly correlated assets (ρ = +1)</td><td>σp = w₁σ₁ + w₂σ₂</td><td>Sigma p equals w one sigma one plus w two sigma two.</td></tr>
+<tr><td>Perfectly negatively correlated (ρ = −1)</td><td>σp = |w₁σ₁ − w₂σ₂|</td><td>Sigma p equals the absolute value of w one sigma one minus w two sigma two.</td></tr>
+<tr><td>Safety-first probability</td><td>P(Rp &lt; R_L) = N(−SFRatio)</td><td>The shortfall probability equals the standard normal CDF of minus the ratio.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ตรวจหน่วยให้ตรงกัน (% กับทศนิยม) และถอดรากเมื่อโจทย์ถาม SD</li>
+<li>กับดักข้อสอบ: ρ = −1 ไม่ได้ทำให้ความเสี่ยงเป็นศูนย์เสมอไป (ต้องมีน้ำหนักและ σ ที่หักล้างกันพอดี)</li>
+<li>กับดักข้อสอบ: อย่าสับสนระหว่าง SFRatio (ใช้ R_L) กับ Sharpe (ใช้ risk-free) — เหมือนกันเฉพาะเมื่อ R_L = Rf</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>perfect correlation</td><td>สหสัมพันธ์สมบูรณ์</td></tr>
+<tr><td>upper bound</td><td>ขอบเขตบน</td></tr>
+<tr><td>recipe</td><td>ขั้นตอน/สูตรทำ</td></tr>
+<tr><td>units</td><td>หน่วย</td></tr>
+<tr><td>diagonal</td><td>เส้นทแยงมุม</td></tr>
+<tr><td>consistent</td><td>สอดคล้อง/ไม่สลับ</td></tr>
+<tr><td>estimate</td><td>ประมาณการ</td></tr>
+<tr><td>interpret</td><td>ตีความ</td></tr>
+</table></div>
+
+<p><a href="lm5-l4.html">← LM5-L4</a> <a href="lm6-l1.html">LM6-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

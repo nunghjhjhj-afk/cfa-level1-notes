@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM4-L2 Probability Trees &amp; Conditional Probability</title>
+<meta name="description" content="ต้นไม้ความน่าจะเป็น ความน่าจะเป็นแบบมีเงื่อนไข และกฎความน่าจะเป็นรวม">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm4-l2.html">
+<link rel="alternate" type="text/markdown" href="lm4-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM4 Probability Trees and Conditional Expectations · <a href="lm4-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM4-L2 · Probability Trees &amp; Conditional Probability</h1>
+<p class="m">ต้นไม้ความน่าจะเป็น ความน่าจะเป็นแบบมีเงื่อนไข และกฎความน่าจะเป็นรวม</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เขียนโจทย์การลงทุนเป็น probability tree และอธิบายการใช้ค่าคาดหวังแบบมีเงื่อนไข</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ต้นไม้ความน่าจะเป็นวาดผลของเหตุการณ์ตั้งแต่สองเหตุการณ์ขึ้นไป แต่ละกิ่งมีความน่าจะเป็น และเมื่อคูณตามกิ่งจะได้ความน่าจะเป็นร่วม (joint probability) ที่ปลายกิ่ง</li>
+<li>เมื่อมีข้อมูลใหม่ เรามัก “ปรับ” ค่าคาดหวังตามข้อมูลนั้น ค่าคาดหวังที่ปรับแล้วเรียกว่า conditional expected value เขียนเป็น E(X | S) คือค่าคาดหวังของ X เมื่อรู้ว่าเกิดเหตุการณ์ S</li>
+<li>P(A | B) = P(AB) / P(B), เมื่อ P(B) ≠ 0 อ่านว่า “ความน่าจะเป็นของ A เมื่อกำหนดว่า B เกิด” และ P(AB) คือความน่าจะเป็นที่ทั้ง A และ B เกิด</li>
+<li>ถ้า S₁ ถึง Sₙ เป็นเหตุการณ์ที่ไม่ซ้อนกัน (mutually exclusive) และครบทุกกรณี (exhaustive) แล้ว P(A) = P(A|S₁)P(S₁) + P(A|S₂)P(S₂) + … + P(A|Sₙ)P(Sₙ)</li>
+<li>P(อัตราดอกเบี้ยลดลง) = 0.60, P(คงที่) = 0.40 · ถ้าลดลง: EPS 2.60 ด้วย 0.25 และ 2.45 ด้วย 0.75 · ถ้าคงที่: EPS 2.20 ด้วย 0.60 และ 2.00 ด้วย 0.40</li>
+<li>0.60 × 0.25 = 0.15 (EPS 2.60) · 0.60 × 0.75 = 0.45 (EPS 2.45) · 0.40 × 0.60 = 0.24 (EPS 2.20) · 0.40 × 0.40 = 0.16 (EPS 2.00) ตรงกับการแจกแจงของ Example 1 พอดี และรวมกันได้ 1</li>
+<li>ความน่าจะเป็นแบบ unconditional ที่ได้จากต้นไม้ต้องตรงกับที่ได้จากตารางตรงๆ และค่าคาดหวังที่ได้จากต้นไม้ก็ต้องตรงกันด้วย (ต้นไม้เป็นเพียงอีกวิธีจัดข้อมูล ไม่ได้เพิ่มข้อมูลใหม่)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Conditional probability</td><td>P(A | B) = P(AB) / P(B),  P(B) ≠ 0</td><td>P of A given B equals P of A and B, over P of B, where P of B is not zero.</td></tr>
+<tr><td>Joint probability (multiplication)</td><td>P(AB) = P(A | B) P(B)</td><td>P of A and B equals P of A given B, times P of B.</td></tr>
+<tr><td>Total probability rule</td><td>P(A) = Σ P(A | Sᵢ) P(Sᵢ)</td><td>P of A equals the sum of P of A given S sub i, times P of S sub i.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ความน่าจะเป็นที่ปลายกิ่งคือ “ผลคูณ” ตามกิ่ง ไม่ใช่ผลบวก และรวมทุกปลายกิ่งต้องได้ 1</li>
+<li>กับดักข้อสอบ: P(A | B) ไม่เท่ากับ P(B | A) ตัวหารต่างกัน (P(B) ต่อ P(A))</li>
+<li>กับดักข้อสอบ: total probability rule ใช้ได้เมื่อ scenario ไม่ซ้อนกันและครอบคลุมทั้งหมดเท่านั้น</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>probability tree</td><td>ต้นไม้ความน่าจะเป็น</td></tr>
+<tr><td>branch / node</td><td>กิ่ง / จุดแตกกิ่ง</td></tr>
+<tr><td>conditional probability</td><td>ความน่าจะเป็นแบบมีเงื่อนไข</td></tr>
+<tr><td>joint probability</td><td>ความน่าจะเป็นร่วม</td></tr>
+<tr><td>unconditional probability</td><td>ความน่าจะเป็นแบบไม่มีเงื่อนไข</td></tr>
+<tr><td>mutually exclusive</td><td>ไม่เกิดพร้อมกัน</td></tr>
+<tr><td>exhaustive</td><td>ครอบคลุมทุกกรณี</td></tr>
+<tr><td>interest rate environment</td><td>สภาพแวดล้อมอัตราดอกเบี้ย</td></tr>
+</table></div>
+
+<p><a href="lm4-l1.html">← LM4-L1</a> <a href="lm4-l3.html">LM4-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

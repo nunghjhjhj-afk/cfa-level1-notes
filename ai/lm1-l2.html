@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM1-L2 Holding Period &amp; Arithmetic Mean</title>
+<meta name="description" content="ผลตอบแทนช่วงถือครอง และค่าเฉลี่ยเลขคณิต">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l2.html">
+<link rel="alternate" type="text/markdown" href="lm1-l2.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM1 Rates and Returns · <a href="lm1-l2.md">Markdown</a></span></header>
+<main>
+<h1>LM1-L2 · Holding Period &amp; Arithmetic Mean</h1>
+<p class="m">ผลตอบแทนช่วงถือครอง และค่าเฉลี่ยเลขคณิต</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความวิธีวัดผลตอบแทนข้ามเวลา พร้อมอธิบายว่าแต่ละวิธีเหมาะกับงานแบบไหน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>สินทรัพย์ให้ผลตอบแทน 2 แบบ (1) รายได้เป็นงวด เช่น ปันผลหรือดอกเบี้ย (2) กำไร/ขาดทุนจากราคา บางตัวให้แบบเดียว เช่น หุ้นไม่จ่ายปันผลได้เฉพาะจากราคา กองทุนบำนาญมีแต่รายได้</li>
+<li>HPR คือผลตอบแทนจากถือสินทรัพย์ช่วงเวลาเดียว ซื้อที่ 100 ขายที่ 105 ไม่มีปันผล = 5% ถ้ามีรายได้ 2 หน่วยตอนสิ้นงวด = 7% แยกเป็น capital gain 5% + income yield 2%</li>
+<li>ถ้ารับรายได้ก่อนสิ้นงวดแล้วนำไปลงทุนซ้ำ HPR อาจสูงกว่านี้ · ผลตอบแทนเขียนเป็นทศนิยม (0.07) เศษส่วน (7/100) หรือ % (7%) ก็เท่ากัน</li>
+<li>HPR หลายงวดใช้การทบต้น ไม่ใช่การบวก: R = [(1+R₁)(1+R₂)(1+R₃)] − 1 ตัวอย่าง Example 3: 14%, −10%, −2% → 1.14×0.90×0.98 − 1 = 0.55%</li>
+<li>Arithmetic mean = ผลรวมผลตอบแทนทุกงวดหารจำนวนงวด ตัวอย่าง −50%, 35%, 27% เฉลี่ย 4% ต่อปี แต่ไม่ได้บอกว่าเงินงอกเงยจริงเท่าไร (ดูช่วงที่ 3)</li>
+<li>Example 2: ซื้อ 100 หุ้นที่ 34.50 ขายที่ 30.50 หลังได้ปันผล 51.55 → HPR = (3,050 − 3,450 + 51.55)/3,450 = −10.1% แยกเป็น dividend yield +1.49% และ capital loss −11.59%</li>
+<li>Example 8 (Rhein Valley Fund): 15%, −5%, 10%, 15%, 3% HPR 5 ปี = 1.15×0.95×1.10×1.15×1.03 − 1 = 42.35% · arithmetic mean = 7.60% ต่อปี (เทียบกับ geometric 7.32%)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Holding period return (1)</td><td>R = (P₁ − P₀ + I₁) / P₀</td><td>R equals P one minus P zero plus I one, all over P zero.</td></tr>
+<tr><td>Multi-period HPR</td><td>R = [(1+R₁)(1+R₂)…(1+R_T)] − 1</td><td>R equals the product of one plus R one, one plus R two, and so on, minus one.</td></tr>
+<tr><td>Arithmetic mean return (2)</td><td>R̄ = (1/T) Σ R_t</td><td>R-bar equals one over T, times the sum of R sub t, from t equals one to T.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ข้อผิดพลาดในหนังสือ: Example 2 (หน้า 11) เขียนว่า “Applying Equation 2” แต่ HPR คือสมการ (1) ส่วนสมการ (2) คือ arithmetic mean · การอ้างเลขสมการใน Example 4 และ 6 ก็คลาดเคลื่อน 1 เลขเช่นกัน ถืออ้างเลขที่ติดกับสมการเป็นหลัก</li>
+<li>ข้อผิดพลาดในหนังสือ: Example 14 (หน้า 35) พิมพ์ “15 percent% investor return” มี % ซ้ำ ความหมายคือ 15%</li>
+<li>หลายงวดต้อง compound ไม่ใช่บวกกัน: 14%, −10%, −2% รวมกันไม่ใช่ 2% แต่ได้ 0.55%</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>holding period return</td><td>ผลตอบแทนช่วงถือครอง</td></tr>
+<tr><td>capital gain / loss</td><td>กำไร/ขาดทุนจากราคา</td></tr>
+<tr><td>income yield</td><td>อัตรารายได้ (ปันผล/ดอกเบี้ย)</td></tr>
+<tr><td>compound (v.)</td><td>ทบต้น</td></tr>
+<tr><td>arithmetic mean</td><td>ค่าเฉลี่ยเลขคณิต</td></tr>
+<tr><td>normalize returns</td><td>ปรับผลตอบแทนให้อยู่ฐานเวลาเดียวกัน</td></tr>
+<tr><td>aggregate (v.)</td><td>รวมข้อมูล/ผลตอบแทน</td></tr>
+<tr><td>reinvest</td><td>นำไปลงทุนซ้ำ</td></tr>
+</table></div>
+
+<p><a href="lm1-l1.html">← LM1-L1</a> <a href="lm1-l3.html">LM1-L3 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

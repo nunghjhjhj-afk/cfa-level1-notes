@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM7-L3 Central Limit Theorem &amp; Standard Error</title>
+<meta name="description" content="ทฤษฎีบทขีดจำกัดกลางและ standard error ของค่าเฉลี่ยตัวอย่าง">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm7-l3.html">
+<link rel="alternate" type="text/markdown" href="lm7-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM7 Estimation and Inference · <a href="lm7-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM7-L3 · Central Limit Theorem &amp; Standard Error</h1>
+<p class="m">ทฤษฎีบทขีดจำกัดกลางและ standard error ของค่าเฉลี่ยตัวอย่าง</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบาย CLT และความสำคัญต่อการแจกแจงและ standard error ของ sample mean</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ประชากรใดก็ได้ที่มี mean μ และ variance σ² จำกัด เมื่อสุ่มตัวอย่างขนาด n ใหญ่ x̄ จะมีการแจกแจงประมาณปกติ โดยมี mean = μ และ variance = σ²/n</li>
+<li>CLT ใช้กับการแจกแจงใดก็ได้ (ไม่ต้องปกติ) แต่ต้องมี n ใหญ่ และการสุ่มต้องเป็น random sample</li>
+<li>σ²/n เล็กลงเมื่อ n โตขึ้น จึงโอกาสน้อยลงที่ x̄ จะห่างจาก μ มาก ตัวอย่างใหญ่ขึ้นลด sampling error</li>
+<li>standard error ของ x̄ = σ/√n เมื่อรู้ σ ของประชากร หรือ s/√n เมื่อไม่รู้ σ (ซึ่งเป็นกรณีปกติ) s = รากของ sample variance</li>
+<li>SD วัดการกระจายของ “ข้อมูล” รอบค่าเฉลี่ย · standard error วัดความไม่แน่นอนของ “ค่าประมาณ” (เช่น x̄) ที่มาจากการสุ่มตัวอย่าง</li>
+<li>SE = σ/√n → 1% = 6%/√n → √n = 6 → n = 36 · ถ้าต้องการ SE = 0.25% → √n = 24 → n = 576 (ใหญ่ขึ้น 16 เท่า เพราะ SE แปรผกผันกับ √n)</li>
+<li>SE = √(2.45/40) = √0.06125 = 0.2475 ≈ 0.25</li>
+<li>SE ∝ 1/√n: ต้องการ SE ลดครึ่ง → เพิ่ม n ขึ้น 4 เท่า (n = 100 → 400: SE จาก 1.0 เป็น 0.5 เมื่อ σ = 10)</li>
+<li>ความเสี่ยงของพอร์ตไม่ได้ลดเหลือศูนย์เมื่อกระจายลงทุนมากขึ้น เพราะผลตอบแทนหลักทรัพย์ไม่อิสระต่อกัน (มี covariance) และ CLT เป็นเรื่องของ x̄ ไม่ใช่ความเสี่ยงของพอร์ต</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>CLT: distribution of the sample mean</td><td>x̄ ~ approximately Normal(μ, σ²/n)</td><td>X bar is approximately normal with mean mu and variance sigma squared over n.</td></tr>
+<tr><td>Standard error (σ known)</td><td>σ_x̄ = σ / √n</td><td>The standard error equals sigma divided by the square root of n.</td></tr>
+<tr><td>Standard error (σ unknown)</td><td>s_x̄ = s / √n</td><td>The estimated standard error equals s divided by the square root of n.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: variance ของ x̄ = σ²/n แต่ standard error = σ/√n (ต้องถอดราก)</li>
+<li>กับดักข้อสอบ: CLT ไม่ต้องการประชากรปกติ แต่ต้องการตัวอย่าง “สุ่ม” และ n ใหญ่พอ</li>
+<li>กับดักข้อสอบ: อย่าใช้ CLT สรุปว่าการกระจายลงทุนทำให้ SD ของพอร์ตเป็นศูนย์</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>central limit theorem</td><td>ทฤษฎีบทขีดจำกัดกลาง</td></tr>
+<tr><td>standard error</td><td>ค่าคลาดเคลื่อนมาตรฐาน</td></tr>
+<tr><td>approximately normal</td><td>ใกล้เคียงปกติ</td></tr>
+<tr><td>finite variance</td><td>ความแปรปรวนจำกัด</td></tr>
+<tr><td>dispersion</td><td>การกระจาย</td></tr>
+<tr><td>inaccuracy</td><td>ความไม่แม่นยำ</td></tr>
+<tr><td>cross-sectional</td><td>ข้ามหน่วยในเวลาเดียวกัน</td></tr>
+<tr><td>distinct</td><td>แตกต่างกัน</td></tr>
+</table></div>
+
+<p><a href="lm7-l2.html">← LM7-L2</a> <a href="lm7-l4.html">LM7-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM2-L6 Cash Flow Additivity and No-Arbitrage</title>
+<meta name="description" content="หลักการบวกกระแสเงินสดและไม่มีส่วนต่างราคา">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l6.html">
+<link rel="alternate" type="text/markdown" href="lm2-l6.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM2 Time Value of Money in Finance · <a href="lm2-l6.md">Markdown</a></span></header>
+<main>
+<h1>LM2-L6 · Cash Flow Additivity and No-Arbitrage</h1>
+<p class="m">หลักการบวกกระแสเงินสดและไม่มีส่วนต่างราคา</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายหลักการบวกกระแสเงินสด ความสำคัญต่อเงื่อนไขไม่มี arbitrage และการใช้คำนวณอัตราดอกเบี้ยล่วงหน้า อัตราแลกเปลี่ยนล่วงหน้า และมูลค่าออปชัน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Cash flow additivity: มูลค่าของกระแสเงินสดสองชุดรวมกันเท่ากับผลรวมของมูลค่าแต่ละชุด ถ้าเงินเข้าออกวันเดียวกัน จึงเอาสองกลยุทธ์มาลบกันได้</li>
+<li>สองตราสารที่ให้กระแสเงินสดเหมือนกันทุกสถานการณ์ต้องมีราคาเท่ากัน ถ้าต่างกันจะมีกำไรไร้ความเสี่ยง (arbitrage) ตลาดจึงถูกปรับราคา</li>
+<li>ถ้าลบกระแสเงินสดสองกลยุทธ์แล้ว PV ของผลต่าง = 0 สองกลยุทธ์เท่ากันทางเศรษฐศาสตร์ ผู้ลงทุนไม่ต้องกังวลว่าจะเลือกแบบไหน</li>
+<li>ลงทุนสองปีที่ r₂ เทียบกับลงทุนหนึ่งปี (r₁) แล้วต่ออีกหนึ่งปีที่ F(1,1): (1 + r₂)² = (1 + r₁)(1 + F) → F(1,1) = (1 + r₂)²/(1 + r₁) − 1 (Eq 25)</li>
+<li>GBP100 → 107.12 ใน 2 ปี และ 100 × 1.025 × (1 + F) = 107.12 → F = 4.51% ถ้าตลาดเสนอ 5% จะ arbitrage: กู้ 100 สองปีที่ 3.5% ต้องคืน 107.12 ลงทุนที่ 2.5% แล้ว 5% ได้ 107.63 กำไร GBP0.51 โดยไม่ต้องลงเงิน</li>
+<li>F(1,1) คืออัตราที่ทำให้ผู้ลงทุนไม่ต่างกันระหว่างล็อกสองปีกับม้วนหนึ่งปีสองครั้ง Example 13: หลังเฟดขึ้นดอกเบี้ยแรงกว่าที่ตลาดคาด F(1,1) เพิ่มจาก 3.069% เป็น 3.689% (62 bp) ซึ่งสะท้อนว่าตลาดคาดว่าดอกเบี้ยจะสูงขึ้นอีก</li>
+<li>USD1,000 ลงทุนที่ USD 2.00% หกเดือน (ทบต้นต่อเนื่อง) ได้ 1,010.05 หรือแลกเป็น JPY ที่ 134.40 ลงทุนที่ JPY 0.05% แล้วแลกกลับที่ฟอร์เวิร์ด 133.096 ก็ได้ 1,010.05 เท่ากัน ดังนั้นฟอร์เวิร์ดคือ 134.40·e^((0.0005 − 0.02)×0.5) = 133.096</li>
+<li>Example 14: สปอต USD/GBP 1.2602 คงที่ ฟอร์เวิร์ด 1 ปี = 1.2693 (USD 2.012%, GBP 1.291%) แล้วเป็น 1.2742 (USD 2.667%, GBP 1.562%) ดอลลาร์อ่อนค่าบนฐานฟอร์เวิร์ดเมื่อส่วนต่างดอกเบี้ยกว้างขึ้น</li>
+<li>S₀ = 40 อาจขึ้นเป็น 56 หรือลงเป็น 32 call strike 50 ได้ 6 หรือ 0 ขาย call หนึ่งตัว ซื้อหุ้น 0.25 หน่วย (hedge ratio) พอร์ตมีค่า 8 ทั้งสองกรณี ดังนั้น 0.25 × 40 − c₀ = 8/1.05 → c₀ = 2.38</li>
+<li>put strike 50 ได้ 0 หรือ 18 ซื้อหุ้น 0.75 หน่วยและซื้อ put พอร์ตมีค่า 42 ทั้งสองกรณี → 0.75 × 40 + p₀ = 42/1.05 → p₀ = 10.00 put มีค่าเมื่อราคาหุ้นลง</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Implied forward rate (25)</td><td>F(1,1) = (1 + r₂)² / (1 + r₁) − 1</td><td>F one comma one equals one plus r two squared, divided by one plus r one, minus one.</td></tr>
+<tr><td>Forward exchange rate (continuous compounding)</td><td>F = S₀ · e^((r_quote − r_base)T)</td><td>The forward rate equals the spot rate times e to the power of the quote rate minus the base rate, times T.</td></tr>
+<tr><td>Hedge ratio</td><td>h = (V_up − V_down) / (S_up − S_down)</td><td>h equals the change in option value, divided by the change in stock price.</td></tr>
+<tr><td>Call value (replicating portfolio)</td><td>c₀ = h·S₀ − PV(riskless payoff)</td><td>c zero equals h times S zero, minus the present value of the riskless payoff.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>สูตร forward ใช้การคูณ (ทบต้น) ไม่ใช่การลบหรือหาค่าเฉลี่ย: 2% และ 3% ให้ 4.01% ไม่ใช่ 4%</li>
+<li>ฟอร์เวิร์ดแลกเปลี่ยนต้องดูว่าราคา quote เป็นสกุลไหนต่อสกุลไหน สกุลที่ดอกเบี้ยสูงกว่าอ่อนค่าบนฐานฟอร์เวิร์ด</li>
+<li>ตัวอย่าง option ในโมดูลนี้เป็นแบบ binomial หนึ่งงวด และรายละเอียดอยู่ในโมดูลอนุพันธ์ภายหลัง ข้อสอบเน้นแนวคิด replicating portfolio ที่ได้ค่าเท่ากันทุกกรณี</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>arbitrage</td><td>การทำกำไรไร้ความเสี่ยงจากส่วนต่างราคา</td></tr>
+<tr><td>no-arbitrage condition</td><td>เงื่อนไขที่ไม่มีช่องทางทำกำไรไร้ความเสี่ยง</td></tr>
+<tr><td>forward rate</td><td>อัตราดอกเบี้ยล่วงหน้า</td></tr>
+<tr><td>spot rate</td><td>อัตราปัจจุบัน (ณ ตอนนี้)</td></tr>
+<tr><td>exchange rate</td><td>อัตราแลกเปลี่ยน</td></tr>
+<tr><td>call option</td><td>ออปชันซื้อ</td></tr>
+<tr><td>put option</td><td>ออปชันขาย</td></tr>
+<tr><td>hedge ratio</td><td>สัดส่วนการป้องกันความเสี่ยง</td></tr>
+</table></div>
+
+<p><a href="lm2-l5.html">← LM2-L5</a> <a href="lm3-l1.html">LM3-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

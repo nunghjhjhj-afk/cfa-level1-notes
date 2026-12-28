@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM1-L5 Annualized &amp; Continuously Compounded</title>
+<meta name="description" content="ผลตอบแทนต่อปี และทบต้นแบบต่อเนื่อง">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l5.html">
+<link rel="alternate" type="text/markdown" href="lm1-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM1 Rates and Returns · <a href="lm1-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM1-L5 · Annualized &amp; Continuously Compounded</h1>
+<p class="m">ผลตอบแทนต่อปี และทบต้นแบบต่อเนื่อง</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความผลตอบแทนต่อปีและผลตอบแทนทบต้นแบบต่อเนื่อง พร้อมอธิบายว่าเหมาะกับงานแบบไหน</p>
+<h2>กับดักที่ต้องระวังก่อน</h2>
+<p>ระวังสับสน EAR กับ Stated Rate — ถ้าทบต้นบ่อยขึ้น EAR จะสูงขึ้นเสมอ</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ช่วงเวลาที่คิดผลตอบแทนต่างกัน (3 เดือน ไตรมาสหน้า) จึงมักแปลงเป็นรายปีเพื่อเทียบกัน และสูตรหลายสูตร เช่น Black–Scholes ต้องใช้ผลตอบแทนและเวลาเป็นรายปี</li>
+<li>ดอกเบี้ยจ่ายมากกว่าปีละครั้ง: PV = FV_N × (1 + R_s/m)^(−mN) โดย m = จำนวนงวดทบต้นต่อปี Example 11: ต้องการ CAD 5,000,000 ในอีก 10 ปี อัตรา 6% ทบต้นรายเดือน → PV = 5,000,000 × (1.005)^(−120) = CAD 2,748,163.67</li>
+<li>R_annual = (1 + R_period)^c − 1 โดย c = จำนวนงวดต่อปี รายสัปดาห์ c = 52, เดือน 12, ไตรมาส 4, 15 วัน c = 365/15 ตัวอย่าง: 0.2% ต่อสัปดาห์ → 10.95% · 0.4% ใน 15 วัน → 10.20% · 20% ใน 18 เดือน (c = 2/3) → 12.92%</li>
+<li>แปลงข้ามฐานเวลาใช้สูตรเดียวกัน เช่น รายวัน → รายสัปดาห์ c = 5 (วันซื้อขาย); รายปี → รายสัปดาห์ c = 1/52 ส่วนวันที่ใช้ขึ้นกับ convention: 365 วันปฏิทิน หรือราว 250 วันซื้อขาย</li>
+<li>การทำให้เป็นรายปีสมมติว่าผลตอบแทนซ้ำได้เท่าเดิมและนำเงินไปลงทุนซ้ำได้ ซึ่งมักไม่จริง ได้ 5% ในหนึ่งสัปดาห์ไม่ได้แปลว่าจะได้ 5% ทุกสัปดาห์ (จะกลายเป็น 1,164.3% ต่อปี)</li>
+<li>Example 12: Security A 6.2% ใน 100 วัน → 24.55% · B 2% ใน 4 สัปดาห์ → 29.36% · C 5% ใน 3 เดือน → 21.55% · Example 13 (ETF): 4.61% ใน 146 วัน → 11.93% · 1.10% ใน 5 สัปดาห์ → 12.05% · 14.35% ใน 15 เดือน → 11.32% ETF 2 สูงสุด ทั้งที่ผลตอบแทนงวดต่ำสุด</li>
+<li>r = ln(1 + R) = ln(P_t+1 / P_t) ตัวอย่าง HPR รายสัปดาห์ 0.04 → ln(1.04) = 0.039221 · ซื้อ USD 30 ราคาต่อมา 34.50 → ln(1.15) = 0.139762 หรือ 13.98% ซึ่ง “น้อยกว่า” HPR 15%</li>
+<li>ช่วงยาว: r₀,T = ln(P_T / P₀) และ P_T = P₀ × exp(r₀,T) continuously compounded return ของหลายงวด “บวกกันได้” ต่างจาก HPR ที่ต้องคูณ</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Present value, non-annual compounding (7)</td><td>PV = FV_N (1 + R_s/m)^(−mN)</td><td>PV equals FV sub N, times one plus R sub s over m, all to the power of minus m times N.</td></tr>
+<tr><td>Annualizing a return (8)</td><td>R_annual = (1 + R_period)^c − 1</td><td>R annual equals one plus R period, to the power c, minus one.</td></tr>
+<tr><td>Continuously compounded return (10)</td><td>r = ln(P_t+1 / P_t) = ln(1 + R)</td><td>Little r equals the natural log of P at t plus one over P at t, which equals the natural log of one plus R.</td></tr>
+<tr><td>Ending price (11)</td><td>P_T = P₀ · exp(r₀,T)</td><td>P sub T equals P sub zero, times e to the power of r sub zero comma T.</td></tr>
+<tr><td>Effective Annual Rate (EAR)</td><td>EAR = (1 + r_s / m)^m - 1</td><td></td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>อย่าคูณอัตรารายงวดด้วยจำนวนงวดตรงๆ (0.2% × 52 = 10.4%) คำตอบที่ถูกต้องต้องทบต้น: (1.002)^52 − 1 = 10.95%</li>
+<li>การจัดอันดับหลัง annualize อาจสลับกับอันดับก่อน annualize: ETF 2 ได้ผลตอบแทนงวดต่ำสุด (1.10%) แต่ annualized สูงสุด (12.05%)</li>
+<li>โจทย์ continuously compounded ให้ใช้ ln ของราคาปลาย/ราคาต้น ไม่ใช่ HPR (208.25 → 186.75: HPR = −10.32% แต่ r = −10.90%)</li>
+<li>การจำลองและ lognormal distribution ที่ใช้ continuous compounding อยู่ใน Module 6 ไฟล์นี้มีแค่นิยามและสูตร</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>annualize</td><td>ทำให้เป็นรายปี</td></tr>
+<tr><td>compounding period</td><td>งวดการทบต้น</td></tr>
+<tr><td>periodic rate</td><td>อัตราต่องวด</td></tr>
+<tr><td>quoted annual rate</td><td>อัตราที่ประกาศเป็นรายปี</td></tr>
+<tr><td>reinvestment assumption</td><td>สมมติฐานการนำไปลงทุนซ้ำ</td></tr>
+<tr><td>natural logarithm (ln)</td><td>ลอการิทึมธรรมชาติ</td></tr>
+<tr><td>price relative</td><td>อัตราส่วนราคา (P₁/P₀)</td></tr>
+<tr><td>continuously compounded</td><td>ทบต้นแบบต่อเนื่อง</td></tr>
+<tr><td>effective annual rate (EAR)</td><td>อัตราดอกเบี้ยแท้จริงต่อปี</td></tr>
+</table></div>
+<h2>คำที่มักสับสน</h2>
+<div class="t"><table>
+<tr><th>คำ</th><th>ไม่เหมือนกับ</th><th>ต่างกันอย่างไร</th></tr>
+<tr><td>Effective Annual Rate</td><td>Nominal / Stated Rate</td><td>Stated Rate ยังไม่รวมผลของการทบต้น</td></tr>
+</table></div>
+<h2>บทที่เกี่ยวข้อง</h2>
+<ul>
+<li><a href="lm2-l1.html">LM2-L1 PV, FV and Discount Bonds</a></li>
+<li><a href="lm2-l2.html">LM2-L2 Coupon Bonds and Yield to Maturity</a></li>
+<li><a href="eq2-l1.html">EQ2-L1 What a Security Market Index Is: Price Return, Total Return and the Divisor</a></li>
+</ul>
+<p><a href="lm1-l4.html">← LM1-L4</a> <a href="lm1-l6.html">LM1-L6 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM5-L4 Shortfall Risk &amp; Roy's Safety-First Criterion</title>
+<meta name="description" content="ความเสี่ยงต่ำกว่าเป้าและเกณฑ์ safety-first ของรอย">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm5-l4.html">
+<link rel="alternate" type="text/markdown" href="lm5-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM5 Portfolio Mathematics · <a href="lm5-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM5-L4 · Shortfall Risk &amp; Roy's Safety-First Criterion</h1>
+<p class="m">ความเสี่ยงต่ำกว่าเป้าและเกณฑ์ safety-first ของรอย</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>นิยาม shortfall risk คำนวณ safety-first ratio และเลือกพอร์ตที่ดีที่สุดด้วยเกณฑ์ safety-first ของรอย</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>SD นับความผันผวนทั้งด้านบวกและลบ แต่นักลงทุนหลายคนกังวลเฉพาะ “ตกต่ำกว่าเป้า” Shortfall risk = ความเสี่ยงที่มูลค่า (หรือผลตอบแทน) ของพอร์ตจะต่ำกว่าระดับขั้นต่ำที่ยอมรับได้ในช่วงเวลาหนึ่ง เช่น สินทรัพย์ของกองทุนบำนาญต่ำกว่าหนี้สิน</li>
+<li>เลือกพอร์ตที่ทำให้ P(Rp &lt; R_L) ต่ำที่สุด โดย R_L (shortfall level / threshold) คือผลตอบแทนขั้นต่ำที่ยอมรับได้</li>
+<li>SFRatio = [E(Rp) − R_L] / σp บอกว่าค่าเฉลี่ยอยู่สูงกว่าเป้ากี่ SD ยิ่งสูงยิ่งดี (ข้อสมมติ: ผลตอบแทนแจกแจงปกติ)</li>
+<li>P(Rp &lt; R_L) = N(−SFRatio) = 1 − N(SFRatio) · วิธีเลือก: (1) คำนวณ SFRatio ทุกพอร์ต (2) เลือกพอร์ตที่ ratio สูงสุด</li>
+<li>SFR₁ = (12 − 2)/15 = 0.667 · SFR₂ = (14 − 2)/16 = 0.75 → Portfolio 2 ดีกว่า · P(R &lt; 2%) = N(−0.75) = 1 − 0.7734 = 0.2266 ≈ 23%</li>
+<li>ใส่ R_L = risk-free rate → SFRatio = Sharpe ratio ดังนั้นพอร์ตที่มี Sharpe สูงสุดคือพอร์ตที่ทำให้โอกาสได้ผลตอบแทนต่ำกว่า risk-free น้อยที่สุด (ภายใต้ normality)</li>
+<li>R_L = 30,000/800,000 = 3.75% · A: E 25%, σ 27% → (25 − 3.75)/27 = 0.787 · B: E 11%, σ 8% → 0.906 · C: E 14%, σ 20% → 0.5125 · B มี ratio สูงสุด</li>
+<li>P(R &lt; 3.75%) = N(−0.90625) = 0.1824 ≈ 18.2% (ถ้าปัดเป็น 0.91 ใช้ตารางได้ 1 − 0.8186 = 18.1%)</li>
+<li>พอร์ต GBP1,350,000 ถอน GBP50,000 → R_L = 3.7% · ถ้า E = 12%, σ = 17% → SFR = (12 − 3.7)/17 = 0.488 → P(shortfall) = N(−0.488) ≈ 31.3%</li>
+<li>VaR = ขาดทุนขั้นต่ำที่คาดว่าจะเกิดอย่างน้อยตามความน่าจะเป็นที่กำหนด ในช่วงเวลาหนึ่ง (เช่น 95% VaR รายวัน) ใช้ร่วมกับ stress test และ scenario analysis</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Safety-first ratio</td><td>SFRatio = [E(Rp) − R_L] / σp</td><td>The safety-first ratio equals the expected portfolio return minus the shortfall level, divided by the portfolio standard deviation.</td></tr>
+<tr><td>Probability of a shortfall (normal returns)</td><td>P(Rp &lt; R_L) = N(−SFRatio)</td><td>The probability of a shortfall equals the standard normal CDF of minus the safety-first ratio.</td></tr>
+<tr><td>Shortfall level from a withdrawal</td><td>R_L = Withdrawal / Portfolio value</td><td>The shortfall level equals the amount withdrawn divided by the portfolio value.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: ต้องลบ R_L (ไม่ใช่ risk-free เสมอไป) และหารด้วย σ ของพอร์ต ไม่ใช่ variance</li>
+<li>กับดักข้อสอบ: ผลตอบแทนคาดหวังสูงสุดไม่ได้แปลว่าดีที่สุด (พอร์ต A: E = 25% แต่ SFR ต่ำกว่า B เพราะ σ สูง)</li>
+<li>กับดักข้อสอบ: โอกาสพลาดคือ N(−SFRatio) ไม่ใช่ N(+SFRatio)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>shortfall risk</td><td>ความเสี่ยงต่ำกว่าเป้า</td></tr>
+<tr><td>threshold</td><td>ระดับเป้าหมายขั้นต่ำ</td></tr>
+<tr><td>safety-first ratio</td><td>อัตราส่วน safety-first</td></tr>
+<tr><td>Roy's criterion</td><td>เกณฑ์ของรอย</td></tr>
+<tr><td>invade principal</td><td>แตะเงินต้น</td></tr>
+<tr><td>liability</td><td>หนี้สิน/ภาระผูกพัน</td></tr>
+<tr><td>downside</td><td>ด้านลบ</td></tr>
+<tr><td>quasi-liability</td><td>ภาระกึ่งผูกพัน</td></tr>
+</table></div>
+
+<p><a href="lm5-l3.html">← LM5-L3</a> <a href="lm5-l5.html">LM5-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

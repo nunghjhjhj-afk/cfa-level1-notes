@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM9-L3 Non-Parametric Test of Correlation: The Spearman Rank Correlation</title>
+<meta name="description" content="การทดสอบ nonparametric: Spearman rank correlation ขั้นตอนการจัดอันดับ ตัวอย่างอัตราแลกเปลี่ยนและ alpha กับค่าธรรมเนียม">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm9-l3.html">
+<link rel="alternate" type="text/markdown" href="lm9-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM9 Parametric and Non-Parametric Tests of Independence · <a href="lm9-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM9-L3 · Non-Parametric Test of Correlation: The Spearman Rank Correlation</h1>
+<p class="m">การทดสอบ nonparametric: Spearman rank correlation ขั้นตอนการจัดอันดับ ตัวอย่างอัตราแลกเปลี่ยนและ alpha กับค่าธรรมเนียม</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายการทดสอบ Spearman rank correlation แบบ nonparametric และตัดสินว่าปฏิเสธ H₀ หรือไม่</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>คำนวณเหมือน Pearson แต่ใช้ “อันดับ” ของสองตัวแปรภายในตัวอย่างของตัวเอง ไม่ต้องสมมติว่าแจกแจงปกติ</li>
+<li>ตัวอย่างในหนังสือ ถ้าอันดับ 3 และ 4 เท่ากัน ให้ทั้งคู่ได้อันดับ 3.5</li>
+<li>d_i คือ rank ของ X ลบ rank ของ Y แล้วยกกำลังสอง</li>
+<li>สูตรนี้ใช้กับตัวอย่าง n คู่ ผลลัพธ์อยู่ระหว่าง −1 ถึง +1</li>
+<li>1 − 6(2,202)/[35(1,225 − 1)] = 0.6916</li>
+<li>ตัวอย่างนี้ df = 33 ค่าวิกฤตสองด้านที่ 5% = ±2.0345 คำนวณ t = 0.6916√33/√(1−0.6916²) = 5.5005 จึงปฏิเสธ H₀: r_S = 0</li>
+<li>เช่น EUR/USD กับ AUD/USD r_S = 0.6079 → t = 8.11040/0.79401 = 10.2144 ผลคือปฏิเสธ H₀ ทั้ง 10 คู่ (Exhibit 6, หน้า 251)</li>
+<li>Σd² = 144.5 (expense ratio 1.50 มีสองกองทุน จึงได้อันดับ 2.5 ทั้งคู่) สรุปว่าไม่มีหลักฐานว่า r_S ต่างจากศูนย์</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Spearman rank correlation (Eq. 3)</td><td>r_S = 1 − 6Σdᵢ² / [n(n² − 1)]</td><td>R S equals one minus six times the sum of squared rank differences, over n times n squared minus one.</td></tr>
+<tr><td>t-test for r_S (same as Eq. 2)</td><td>t = r_S√(n − 2) / √(1 − r_S²),  df = n − 2</td><td>T equals r S times the square root of n minus two, over the square root of one minus r S squared.</td></tr>
+<tr><td>Tied ranks</td><td>rank of ties = average of the ranks they occupy (ranks 3 and 4 → 3.5)</td><td>Tied observations receive the average of the ranks that they jointly occupy.</td></tr>
+<tr><td>Number of unique pairs</td><td>kC2 = k! / [2!(k − 2)!]  (5 currencies → 10)</td><td>Five choose two equals ten pairs.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: อันดับ 1 = ค่ามากที่สุด และค่าซ้ำต้องใช้ค่าเฉลี่ยของอันดับ</li>
+<li>กับดักข้อสอบ: ตัวอย่างขนาดเล็กต้องใช้ตารางค่าวิกฤตพิเศษ ส่วน n &gt; 30 ใช้ t-test df = n − 2</li>
+<li>กับดักข้อสอบ: เมื่อมีค่าซ้ำ สูตรจาก d² เป็นค่าโดยประมาณ (โปรแกรมคำนวณเต็มรูปแบบได้ประมาณ −0.2092) แต่ในข้อสอบให้ตอบตามหนังสือ −0.20417</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>Spearman rank correlation</td><td>สหสัมพันธ์อันดับของ Spearman</td></tr>
+<tr><td>rank</td><td>อันดับ</td></tr>
+<tr><td>tied observations</td><td>ข้อมูลที่ค่าซ้ำกัน</td></tr>
+<tr><td>squared difference</td><td>ผลต่างยกกำลังสอง</td></tr>
+<tr><td>departure from normality</td><td>ความไม่เป็นปกติ</td></tr>
+<tr><td>negative skewness</td><td>ความเบ้ลบ</td></tr>
+<tr><td>unique pair</td><td>คู่ที่ไม่ซ้ำกัน</td></tr>
+<tr><td>bounded</td><td>มีขอบเขต</td></tr>
+</table></div>
+
+<p><a href="lm9-l2.html">← LM9-L2</a> <a href="lm9-l4.html">LM9-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

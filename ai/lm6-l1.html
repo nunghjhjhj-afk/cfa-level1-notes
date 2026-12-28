@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM6-L1 Continuously Compounded Returns &amp; i.i.d. Returns</title>
+<meta name="description" content="ผลตอบแทนแบบทบต้นต่อเนื่อง และสมมติฐาน i.i.d.">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l1.html">
+<link rel="alternate" type="text/markdown" href="lm6-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM6 Simulation Methods · <a href="lm6-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM6-L1 · Continuously Compounded Returns &amp; i.i.d. Returns</h1>
+<p class="m">ผลตอบแทนแบบทบต้นต่อเนื่อง และสมมติฐาน i.i.d.</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>อธิบายผลตอบแทนแบบทบต้นต่อเนื่อง และสมมติฐานผลตอบแทนอิสระและแจกแจงเหมือนกัน (i.i.d.)</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>r₀,T = ln(P_T / P₀) และ P_T = P₀ × exp(r₀,T) เป็นผลตอบแทนที่ถือว่าทบต้นตลอดเวลา ใช้ log ธรรมชาติ (ln) ไม่ใช่ log ฐาน 10</li>
+<li>ผลตอบแทน cc ของ T ช่วงเวลา = ผลรวมของผลตอบแทน cc รายช่วง: r₀,T = r₀,₁ + r₁,₂ + … + r_T−1,T</li>
+<li>สัปดาห์ 1: ln(160/112) = 35.67% · สัปดาห์ 2: ln(120/160) = −28.77% · รวม = 6.90% ซึ่งเท่ากับ ln(120/112) = 6.90% โดยตรง</li>
+<li>r_cc = ln(1 + HPR) และ HPR = exp(r_cc) − 1 · ตัวอย่าง: HPR 5% → r_cc = 4.88% · r_cc 8% → HPR = 8.33%</li>
+<li>Independent = นักลงทุนใช้ผลตอบแทนในอดีตพยากรณ์ผลตอบแทนอนาคตไม่ได้ · Identically distributed = stationarity คือ mean และ variance ไม่เปลี่ยนตามเวลา</li>
+<li>E(r₀,T) = μT · Var(r₀,T) = σ²T · SD = σ√T ตัวอย่าง: μ = 0.5%/สัปดาห์, σ = 2%/สัปดาห์, T = 52 → mean 26%, SD = 2√52 = 14.42%</li>
+<li>ผลรวมเชิงเส้นของตัวแปรปกติเป็นปกติ และแม้ผลตอบแทนรายช่วงไม่ปกติ ผลรวมก็ใกล้ปกติตาม central limit theorem</li>
+<li>P_T สัมพันธ์กับ exp ของตัวแปรปกติ จึงมีการแจกแจงแบบ lognormal (ดูบทที่ 2)</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Continuously compounded return</td><td>r₀,T = ln(P_T / P₀)</td><td>R zero T equals the natural log of P T over P zero.</td></tr>
+<tr><td>Future price</td><td>P_T = P₀ exp(r₀,T)</td><td>P T equals P zero times e to the power r zero T.</td></tr>
+<tr><td>Mean and SD over T periods (i.i.d.)</td><td>E(r₀,T) = μT,  σ(r₀,T) = σ√T</td><td>The mean is mu times T and the standard deviation is sigma times the square root of T.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: SD ขยายตาม √T ไม่ใช่ T (variance ขยายตาม T)</li>
+<li>กับดักข้อสอบ: ใช้ ln ธรรมชาติ ไม่ใช่ log₁₀ และอย่าสับสน r_cc กับ HPR (HPR 20% ≠ r_cc 20%)</li>
+<li>กับดักข้อสอบ: i.i.d. ไม่ได้แปลว่าปกติ — ความปกติเป็นอีกสมมติฐาน (แต่ CLT ช่วยประมาณ)</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>continuously compounded return</td><td>ผลตอบแทนทบต้นต่อเนื่อง</td></tr>
+<tr><td>natural logarithm</td><td>ลอการิทึมธรรมชาติ</td></tr>
+<tr><td>exponential</td><td>เอกซ์โปเนนเชียล (e^x)</td></tr>
+<tr><td>i.i.d.</td><td>อิสระและแจกแจงเหมือนกัน</td></tr>
+<tr><td>stationarity</td><td>ความนิ่งของข้อมูล (mean/variance คงที่)</td></tr>
+<tr><td>scale with time</td><td>ขยายตามเวลา</td></tr>
+<tr><td>linear combination</td><td>ผลรวมเชิงเส้น</td></tr>
+<tr><td>horizon</td><td>ขอบเขตเวลา/ระยะเวลาลงทุน</td></tr>
+</table></div>
+
+<p><a href="lm5-l5.html">← LM5-L5</a> <a href="lm6-l2.html">LM6-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

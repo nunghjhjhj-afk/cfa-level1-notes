@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM6-L5 Monte Carlo vs Bootstrap: Practice &amp; Review</title>
+<meta name="description" content="เปรียบเทียบสองวิธี และโจทย์รวม LM6">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm6-l5.html">
+<link rel="alternate" type="text/markdown" href="lm6-l5.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM6 Simulation Methods · <a href="lm6-l5.md">Markdown</a></span></header>
+<main>
+<h1>LM6-L5 · Monte Carlo vs Bootstrap: Practice &amp; Review</h1>
+<p class="m">เปรียบเทียบสองวิธี และโจทย์รวม LM6</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>เปรียบเทียบ Monte Carlo กับ bootstrap และทบทวนโจทย์ทั้งบท</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>ทั้งสองวิธีใช้ขั้นตอนหลักเดียวกัน: ระบุปริมาณที่สนใจ → แบ่งเวลา → สร้างข้อมูลสุ่ม → คำนวณค่าและคิดลด → ทำซ้ำหลาย trial → เฉลี่ย ต่างกันที่ขั้นที่ 3</li>
+<li>Monte Carlo: สุ่มจากการแจกแจงที่ผู้วิเคราะห์กำหนด (parametric) · Bootstrap: สุ่มจาก empirical distribution ของข้อมูลจริงแบบใส่คืน (nonparametric)</li>
+<li>รู้หรือเชื่อรูปการแจกแจงของ risk factor → Monte Carlo · มีข้อมูลสังเกตและไม่อยากสมมติการแจกแจง → bootstrap · ทั้งสองไม่ให้คำตอบแน่นอน (statistical estimates)</li>
+<li>r_cc = ln(160/112) + ln(120/160) = 35.67% − 28.77% = 6.90% (HPR รวม = 120/112 − 1 = 7.14%)</li>
+<li>เพราะราคาติดลบไม่ได้ (ขอบล่าง 0) และเบ้ขวา ส่วนผลตอบแทน cc ใช้ normal ได้</li>
+<li>Monte Carlo (bootstrap ใช้ข้อมูลที่สังเกตได้)</li>
+<li>μ = 0.6%/เดือน, σ = 3.0%/เดือน, 12 เดือน → mean 7.2%, SD 10.39% · ตรวจสอบว่า SD ไม่ใช่ 36%</li>
+<li>r_cc = ln(P_T/P₀) · E(Y) = exp(μ + 0.5σ²) · SD ราย T ช่วง = σ√T · Δt = T/K · SE ≈ s/√trials</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Holding period return from r_cc</td><td>HPR = exp(r_cc) − 1</td><td>The holding period return equals e to the power r minus one.</td></tr>
+<tr><td>Lognormal mean</td><td>E(Y) = exp(μ + 0.5σ²)</td><td>The mean of Y equals e to the power mu plus one half sigma squared.</td></tr>
+<tr><td>Standard error of a simulated mean</td><td>SE = s / √I</td><td>The standard error equals the standard deviation divided by the square root of the number of trials.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: อย่าสับสน r_cc (6.90%) กับ HPR (7.14%) — ตัวเลือกหลอกมักใช้ตัวเลขของอีกตัว</li>
+<li>กับดักข้อสอบ: โจทย์ถาม “ใครต้องระบุการแจกแจง” = Monte Carlo ไม่ใช่ bootstrap</li>
+<li>กับดักข้อสอบ: SE ลดตาม √trials ไม่ใช่ตามจำนวน trials</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>parametric</td><td>อิงพารามิเตอร์/การแจกแจงที่กำหนด</td></tr>
+<tr><td>nonparametric</td><td>ไม่ระบุรูปการแจกแจง</td></tr>
+<tr><td>statistical estimate</td><td>ค่าประมาณทางสถิติ</td></tr>
+<tr><td>exact result</td><td>ผลลัพธ์แน่นอน</td></tr>
+<tr><td>trial</td><td>การทดลองหนึ่งรอบ</td></tr>
+<tr><td>assumption</td><td>สมมติฐาน</td></tr>
+<tr><td>insight</td><td>ความเข้าใจเชิงลึก</td></tr>
+<tr><td>complement</td><td>ส่วนเสริม</td></tr>
+</table></div>
+
+<p><a href="lm6-l4.html">← LM6-L4</a> <a href="lm7-l1.html">LM7-L1 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

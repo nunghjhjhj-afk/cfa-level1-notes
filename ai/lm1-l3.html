@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM1-L3 Geometric, Harmonic &amp; Other Means</title>
+<meta name="description" content="ค่าเฉลี่ยเรขาคณิต ฮาร์โมนิก และการเลือกใช้">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm1-l3.html">
+<link rel="alternate" type="text/markdown" href="lm1-l3.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM1 Rates and Returns · <a href="lm1-l3.md">Markdown</a></span></header>
+<main>
+<h1>LM1-L3 · Geometric, Harmonic &amp; Other Means</h1>
+<p class="m">ค่าเฉลี่ยเรขาคณิต ฮาร์โมนิก และการเลือกใช้</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความวิธีวัดผลตอบแทนข้ามเวลา พร้อมอธิบายว่าแต่ละวิธีเหมาะกับงานแบบไหน</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Arithmetic mean ถือว่าเงินลงทุนต้นงวดเท่าเดิมทุกปี แต่จริงๆ ฐานเงินเปลี่ยนทุกปีเพราะกำไรถูกทบต้น Geometric mean return จึงสะท้อนการเติบโตของมูลค่าพอร์ตได้ตรงกว่า</li>
+<li>−50%, 35%, 27% → arithmetic = 4% แต่ geometric = ³√(0.50 × 1.35 × 1.27) − 1 = −5.00% เงิน 1.0000 กลายเป็น 0.8573 จริง ส่วนถ้าใช้ 4% ต่อปีจะได้ 1.1249 สูงเกินจริง</li>
+<li>Geometric ≤ arithmetic เสมอ เท่ากันก็ต่อเมื่อข้อมูลทุกตัวเท่ากัน ยิ่งกระจายมาก ส่วนต่างยิ่งกว้าง · ประมาณผลตอบแทนงวดเดียวข้างหน้าใช้ arithmetic · ประมาณหลายงวดใช้ geometric</li>
+<li>ใช้กับอัตราส่วนหรือราคาต่อหน่วย (P/E, ราคาซื้อเฉลี่ยในวิธี cost averaging) ลงทุนเงินเท่ากันทุกครั้ง ซื้อที่ 10 และ 15 ราคาเฉลี่ยจริง = 2,000/166.67 = 12 = harmonic mean (ต่ำกว่า arithmetic 12.5)</li>
+<li>Harmonic mean ถ่วงน้ำหนักค่าสูงน้อยลง จึงลดอิทธิพลของ outlier: ข้อมูล 1–6 และ 1,000 harmonic = 2.8560 ขณะที่ arithmetic = 145.8571 · P/E 45, 15, 15: arithmetic 25 แต่ harmonic 19.3</li>
+<li>arithmetic &gt; geometric &gt; harmonic · harmonic ใช้ได้กับตัวเลขบวกเท่านั้น ถ้าเป็นผลตอบแทน % ให้แปลงเป็น (1+R) ก่อน แล้ว −1 ท้ายสุด</li>
+<li>Trimmed mean ตัดค่าสูงสุดต่ำสุดตามสัดส่วนออกแล้วเฉลี่ยที่เหลือ · Winsorized mean แทนค่าสุดโต่งด้วยค่าใกล้เคียงที่สุดทั้งสองด้าน (จำนวนข้อมูลไม่ลด)</li>
+<li>เลือกตามคำถาม 4 ข้อ (Exhibit 8): มี outlier ที่ต้องการรวมไหม · การแจกแจงสมมาตรไหม · มีการทบต้นไหม · มี outlier สุดโต่งไหม ทบต้น → geometric · รวมทุกค่า/สมมาตร → arithmetic · อัตราส่วน → harmonic · outlier สุดโต่ง → trimmed/winsorized</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Geometric mean return (3)</td><td>R_G = [ Π (1 + R_t) ]^(1/T) − 1</td><td>R sub G equals the T-th root of the product of one plus R sub t, minus one.</td></tr>
+<tr><td>Harmonic mean (4)</td><td>X̄_H = n / Σ (1/Xᵢ)</td><td>X-bar sub H equals n, divided by the sum of one over X sub i.</td></tr>
+<tr><td>Order of means</td><td>A ≥ G ≥ H</td><td>The arithmetic mean is greater than or equal to the geometric mean, which is greater than or equal to the harmonic mean.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ข้อผิดพลาดในหนังสือ: การอ้างเลขสมการคลาดเคลื่อน 1 เลข: Example 4 (หน้า 12) เขียน “Equation 4” แต่ geometric คือสมการ (3) และ Example 6 (หน้า 15) เขียน “Equation 5” แต่ harmonic คือสมการ (4) ข้อมูลส่วนนี้อ่านจาก OCR ควรเทียบกับหนังสือจริง</li>
+<li>Geometric เท่ากับ arithmetic ก็ต่อเมื่อค่าทุกค่าเท่ากัน ข้อสอบมักให้ข้อความว่า geometric มากกว่าเมื่อความแปรปรวนไม่เป็นศูนย์ (ผิด)</li>
+<li>Harmonic mean ราคาซื้อที่ลงทุนเงินเท่ากันทุกงวด ไม่ใช่ arithmetic: EUR 62, 76, 84, 90 → harmonic 76.48 ไม่ใช่ 78.00</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>geometric mean</td><td>ค่าเฉลี่ยเรขาคณิต</td></tr>
+<tr><td>harmonic mean</td><td>ค่าเฉลี่ยฮาร์โมนิก</td></tr>
+<tr><td>cost averaging</td><td>การลงทุนจำนวนเท่ากันเป็นงวด</td></tr>
+<tr><td>reciprocal</td><td>ส่วนกลับ</td></tr>
+<tr><td>variability</td><td>ความผันผวน / การกระจายตัว</td></tr>
+<tr><td>biased upward</td><td>เอนเอียงขึ้น (สูงเกินจริง)</td></tr>
+<tr><td>trimmed mean</td><td>ค่าเฉลี่ยตัดปลาย</td></tr>
+<tr><td>winsorized mean</td><td>ค่าเฉลี่ยแบบ winsorize</td></tr>
+</table></div>
+
+<p><a href="lm1-l2.html">← LM1-L2</a> <a href="lm1-l4.html">LM1-L4 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

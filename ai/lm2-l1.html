@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM2-L1 PV, FV and Discount Bonds</title>
+<meta name="description" content="มูลค่าปัจจุบัน มูลค่าอนาคต และพันธบัตรส่วนลด">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm2-l1.html">
+<link rel="alternate" type="text/markdown" href="lm2-l1.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM2 Time Value of Money in Finance · <a href="lm2-l1.md">Markdown</a></span></header>
+<main>
+<h1>LM2-L1 · PV, FV and Discount Bonds</h1>
+<p class="m">มูลค่าปัจจุบัน มูลค่าอนาคต และพันธบัตรส่วนลด</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความมูลค่าปัจจุบัน (PV) ของตราสารหนี้และตราสารทุน จากกระแสเงินสดที่คาดว่าจะได้รับในอนาคต</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>Time value of money คือการแลกเปลี่ยนระหว่างเงินวันนี้กับเงินวันหน้า ต้องใช้ discount rate r ที่ขึ้นกับชนิดตราสาร เวลา และความเสี่ยงของกระแสเงินสด</li>
+<li>FV = PV(1 + r)^t โดย r คืออัตราต่องวด และ t คือจำนวนงวดทบต้น เมื่อ t มากมหาศาลใช้ทบต้นต่อเนื่อง FV = PV·e^(rt) ส่วน PV = FV/(1 + r)^t คือการจัดสมการใหม่</li>
+<li>(1) Discount: จ่ายราคาวันนี้ ได้เงินก้อนเดียวตอนครบกำหนด (2) Coupon: ได้ดอกเบี้ยเป็นงวด และเงินต้นตอนครบกำหนด (3) Level payments: ได้เงินเท่ากันทุกงวด ซึ่งรวมทั้งดอกเบี้ยและเงินต้น</li>
+<li>PV = FV_t/(1 + r)^t ผลตอบแทนทั้งหมดมาจากส่วนต่างระหว่างราคาที่จ่ายกับมูลค่าที่ได้ตอนครบกำหนด จึงเรียกว่า zero-coupon bond ในอินเดียและอีกหลายประเทศ นักลงทุนซื้อขายเงินต้นหรือดอกเบี้ยแยกกัน (stripped)</li>
+<li>PV = 100/(1.067)^20 = INR27.33 ต่อเงินต้น INR100 และใน Excel ใช้ =PV(rate, nper, pmt, FV, type) ซึ่งให้ค่าติดลบ เพราะเป็นเงินที่จ่ายออก</li>
+<li>ผ่านไป 3 ปี (เหลือ 17 ปี) ราคา = 100/(1.067)^17 = INR33.21 เพิ่ม INR5.88 คือดอกเบี้ยแฝงที่ทยอยสะสม (accrete) จนเท่ากับ 100 ตอนครบกำหนด</li>
+<li>ถ้า YTM เพิ่ม 100 bp เป็น 7.70% ราคาตกเป็น 100/(1.077)^20 = INR22.68 ลดลง INR4.65 ย้อนกลับหา r ได้ด้วยสูตรหรือฟังก์ชัน RATE</li>
+<li>PV = 100/(1 − 0.0005)^10 = EUR100.50 นักลงทุนยอมจ่ายสูงกว่ามูลค่าหน้าตั๋ว จึงรับผลตอบแทนติดลบ ถ้าถือจนครบกำหนด</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Future value (1)</td><td>FV_t = PV (1 + r)^t</td><td>F V sub t equals P V times one plus r, to the power t.</td></tr>
+<tr><td>Continuous compounding</td><td>FV = PV · e^(rt)</td><td>F V equals P V times e to the power of r times t.</td></tr>
+<tr><td>Discount bond price (5)</td><td>PV = FV_t / (1 + r)^t</td><td>P V equals F V sub t, divided by one plus r, to the power t.</td></tr>
+<tr><td>Excel present value</td><td>= PV(rate, nper, pmt, FV, type)</td><td>Equals P V of rate, number of periods, payment, future value, type.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>ใช้ r เป็นอัตราต่องวด และ t เป็นจำนวนงวดเสมอ ถ้าทบต้นครึ่งปี ต้องหาร r ด้วย 2 และคูณ t ด้วย 2</li>
+<li>ราคากับ YTM สวนทางกัน และพันธบัตรส่วนลดที่ r เป็นบวกจะ “accrete” ขึ้นหา face value ข้อสอบมักสลับทิศ</li>
+<li>ผลลัพธ์ของฟังก์ชัน PV ใน Excel เป็นค่าติดลบ เพราะเป็นเงินที่จ่ายออก อย่าสับสนกับราคาที่เป็นบวก</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>present value (PV)</td><td>มูลค่าปัจจุบัน</td></tr>
+<tr><td>future value (FV)</td><td>มูลค่าอนาคต / มูลค่าที่จะได้ตอนครบกำหนด</td></tr>
+<tr><td>discount rate</td><td>อัตราคิดลด</td></tr>
+<tr><td>zero-coupon bond</td><td>พันธบัตรไม่จ่ายดอกเบี้ย</td></tr>
+<tr><td>strip (v.)</td><td>แยกกระแสเงินสดออกจากกัน</td></tr>
+<tr><td>accrete</td><td>ค่อยๆ เพิ่มขึ้นจนถึงมูลค่าหน้าตั๋ว</td></tr>
+<tr><td>principal (face value)</td><td>เงินต้น (มูลค่าหน้าตั๋ว)</td></tr>
+<tr><td>negative yield</td><td>ผลตอบแทนติดลบ</td></tr>
+</table></div>
+
+<p><a href="lm1-l6.html">← LM1-L6</a> <a href="lm2-l2.html">LM2-L2 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>

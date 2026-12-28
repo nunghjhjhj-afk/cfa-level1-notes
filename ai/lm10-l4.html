@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM10-L4 Analysis of Variance, R², and the F-Test</title>
+<meta name="description" content="แยกความแปรผัน SST = SSR + SSE, สัมประสิทธิ์กำหนด R², MSR/MSE และ F-test ของโมเดล">
+<link rel="canonical" href="https://nunghjhjhj-afk.github.io/cfa-level1-notes/ai/lm10-l4.html">
+<link rel="alternate" type="text/markdown" href="lm10-l4.md">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">CFA Level I Study Notes</a> <span class="m">· LM10 Simple Linear Regression · <a href="lm10-l4.md">Markdown</a></span></header>
+<main>
+<h1>LM10-L4 · Analysis of Variance, R², and the F-Test</h1>
+<p class="m">แยกความแปรผัน SST = SSR + SSE, สัมประสิทธิ์กำหนด R², MSR/MSE และ F-test ของโมเดล</p>
+<h2>เป้าหมายการเรียนรู้</h2>
+<p>คำนวณและตีความตัวชี้วัดความพอดีของโมเดล และตั้งและประเมินการทดสอบความพอดี</p>
+<h2>สรุปเนื้อหา</h2>
+<ul>
+<li>SST = ความแปรผันรวมของ Y · SSR = ส่วนที่อธิบายได้โดย regression · SSE = ส่วนที่อธิบายไม่ได้ (residual)</li>
+<li>ในหนังสือแสดงเป็นแผนผังต้นไม้ (Exhibit 19)</li>
+<li>ตัวเลขรายบริษัท: unexplained (Y−Ŷ)² = 0.063, 1.891, 15.016, 6.891, 23.766, 0.250 รวม 47.88</li>
+<li>ROA: 191.625 ÷ 239.50 = 0.8001 หรือ 80.01% ของความแปรผันของ ROA อธิบายได้ด้วย CAPEX</li>
+<li>ใช้ได้เฉพาะ simple regression ที่มี X ตัวเดียว</li>
+<li>F-test: H₀: b₁ = b₂ = … = b_k = 0 เทียบกับ Hₐ: อย่างน้อยหนึ่งตัวไม่เท่ากับศูนย์ ใน SLR คือ H₀: b₁ = 0 เทียบ Hₐ: b₁ ≠ 0</li>
+<li>MSR = mean square regression, MSE = mean square error: ผลรวมกำลังสองหารด้วยองศาอิสระ</li>
+<li>F ใหญ่ = ส่วนที่อธิบายได้ใหญ่เมื่อเทียบกับส่วนที่อธิบายไม่ได้ จึงปฏิเสธ H₀</li>
+<li>จึงปฏิเสธ H₀ ว่า slope = 0</li>
+<li>SSE = 140.58 − 60.16 = 80.42 และ MSE = 80.42 / 58 = 1.3866 · variance ของ Y = 140.58 / 59 = 2.3827 · sd = 1.544</li>
+</ul>
+<h2>สูตร</h2>
+<div class="t"><table>
+<tr><th>ชื่อ</th><th>สูตร</th><th>อ่านว่า</th></tr>
+<tr><td>Variance decomposition</td><td>SST = SSR + SSE</td><td>Total variation equals explained plus unexplained variation.</td></tr>
+<tr><td>Explained variation</td><td>SSR = Σ(Ŷᵢ − Ȳ)²</td><td>S S R equals the sum of Y hat minus Y bar, squared.</td></tr>
+<tr><td>Coefficient of determination</td><td>R² = SSR / SST = Σ(Ŷᵢ − Ȳ)² / Σ(Yᵢ − Ȳ)²</td><td>R squared equals S S R divided by S S T.</td></tr>
+<tr><td>Mean squares</td><td>MSR = SSR / k  ·  MSE = SSE / (n − k − 1)</td><td>M S R equals S S R over k; M S E equals S S E over n minus k minus one.</td></tr>
+<tr><td>F-statistic</td><td>F = MSR / MSE   (df = 1 and n − 2 in SLR)</td><td>F equals mean square regression over mean square error.</td></tr>
+</table></div>
+<h2>กับดักข้อสอบ</h2>
+<ul>
+<li>กับดักข้อสอบ: MSE = SSE/(n − 2) ใน SLR (df = n − k − 1 โดย k = 1) ไม่ใช่ n − 1</li>
+<li>กับดักข้อสอบ: R² = r² ใช้ได้เฉพาะ SLR และ R² เป็นตัวบรรยาย ไม่ใช่การทดสอบ F-test เป็นตัวทดสอบ</li>
+<li>กับดักข้อสอบ: F-test เป็นแบบหางขวา · ใน SLR ค่า F = t² ของ slope</li>
+</ul>
+<h2>คำศัพท์</h2>
+<div class="t"><table>
+<tr><th>English</th><th>ไทย</th></tr>
+<tr><td>analysis of variance</td><td>การวิเคราะห์ความแปรปรวน (ANOVA)</td></tr>
+<tr><td>explained variation</td><td>ความแปรผันที่อธิบายได้</td></tr>
+<tr><td>coefficient of determination</td><td>สัมประสิทธิ์กำหนด (R²)</td></tr>
+<tr><td>F-statistic</td><td>สถิติ F</td></tr>
+<tr><td>mean square</td><td>กำลังสองเฉลี่ย</td></tr>
+<tr><td>null hypothesis</td><td>สมมติฐานหลัก</td></tr>
+<tr><td>critical value</td><td>ค่าวิกฤต</td></tr>
+<tr><td>goodness of fit</td><td>ความพอดีของโมเดล</td></tr>
+</table></div>
+
+<p><a href="lm10-l3.html">← LM10-L3</a> <a href="lm10-l5.html">LM10-L5 →</a></p>
+</main>
+<footer>สรุปส่วนตัวสำหรับทบทวน ไม่ใช่เอกสารของ CFA Institute ควรตรวจกับหลักสูตรฉบับจริงก่อนสอบ</footer>
+</body>
+</html>
